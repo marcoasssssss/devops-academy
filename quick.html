@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#111216"><title>Команды · DevOps Academy</title>
+<link rel="icon" href="data:,">
+<style id="mini">
+body{margin:0;background:#101115;color:#f5f5f8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+#q{max-width:680px;margin:auto;padding:5vh 18px}
+#q header,#q footer,#q nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#q strong{font-size:20px;letter-spacing:-.7px}
+#q b{font:800 17px monospace;border-radius:8px;padding:6px;color:#16161a;background:#ff8954}
+#q form{background:#191a21;border:1px solid #34353d;padding:clamp(16px,4vw,36px);margin:5vh 0 15px;border-radius:18px}
+#q small,#q output,#q button{font-size:15px}
+#q small,#q footer{color:#bbbcca}
+#q h1{font-size:clamp(20px,4vw,27px);line-height:1.28;margin:20px 0}
+#q select,#q button{font:inherit;border:0;border-radius:9px;padding:10px 14px;background:#30313a;cursor:pointer}
+#q a,#q code{color:#ffac82}
+#q code{display:block;border-radius:10px;background:#0b0c10;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.5}
+#q input{padding:7px 4px;max-width:95%;font:16px monospace;border:1px solid #ff8954;background:#211e20;border-radius:6px;text-align:center;color:white}
+#q output{display:block;min-height:1.6em;margin:12px 0;color:#ffcb98;overflow-wrap:anywhere}
+#q button[type=submit]{background:#ff8954;font-weight:650;color:#19181d}
+#q footer{font-size:14px}#q progress{width:100%;height:7px;accent-color:#ff8954}
+#q a{font-size:14px;text-decoration:none;padding:7px 0}
+</style></head>
+<body><div id="q">
+<header><strong><b>&gt;_</b> DevOps Academy</strong><a id="openLab" href="./">К терминалу →</a></header>
+<form id="drill" autocomplete="off">
+<nav><select id="topic" aria-label="Тема"></select><small id="score">Разминка · 30 карточек</small></nav>
+<progress id="bar" max="30" value="0" aria-label="Выполнено"></progress>
+<h1 id="question">Выведи 10 последних строк журнала</h1>
+<small>Впиши пропущенную часть команды</small>
+<code>$ <span id="pre"></span><input id="word" placeholder="…" size="6" required maxlength="64" aria-label="Пропуск" spellcheck="false" autocapitalize="off" autocorrect="off"><span id="post"> -n 10 access.log</span></code>
+<output id="reply" aria-live="polite"></output>
+<footer><button type="button" id="clue">Подсказка</button><button type="submit" id="go">Проверить</button></footer>
+</form>
+<footer><button id="prev" aria-label="Назад">←</button><span id="pos">Карточка 1 / 30</span><button id="next" aria-label="Дальше">→</button></footer>
+<small id="info" style="display:block;margin-top:16px;text-align:center">Карточки для разминки · Прогресс хранится в браузере</small>
+<noscript>Для проверки команд нужен JavaScript. Пример решения — tail -n 10 access.log.</noscript>
+</div>
+<script>
+(function(){
+var names=['Linux','Сети','Git','Docker','GitLab CI/CD','Kubernetes'], cards=[
+['Выведи 10 последних строк журнала','{tail} -n 10 access.log'],
+['Найди строки с кодом 503','{grep} " 503 " access.log'],
+['Подсчитай строки в файле','wc {-l} access.log'],
+['Создай каталог reports','{mkdir} reports'],
+['Оставь чтение и запись только владельцу','chmod {600} errors.log'],
+['Покажи адреса интерфейса eth0','ip {addr} show eth0','a|address'],
+['Выведи таблицу маршрутов','ip {route}','r'],
+['Найди адрес api.internal','getent {hosts} api.internal'],
+['Покажи слушающие TCP-сокеты без подстановки имён','ss {-ltn}','-lnt|-ntl|-nlt|-tln|-tnl'],
+['Включи заголовки в ответ curl','curl {-i} http://api.internal/health','--include'],
+['Проверь состояние репозитория','git {status}'],
+['Создай ветку fix и переключись на неё','git switch {-c} fix','--create'],
+['Добавь config.json в индекс','git {add} config.json'],
+['Создай коммит с сообщением','git commit {-m} "Fix config"','--message'],
+['Влей ветку fix в текущую','git {merge} fix'],
+['Покажи в том числе остановленные контейнеры','docker ps {-a}','--all'],
+['Покажи пять последних строк логов api','docker logs {--tail} 5 api','-n'],
+['Собери образ из текущей папки','docker {build} -t pulse:v1 .'],
+['Запусти контейнер в фоне','docker run {-d} pulse:v1','--detach'],
+['Подними сервисы Compose в фоне','docker compose {up} -d'],
+['Открой основной файл GitLab CI','cat {.gitlab-ci.yml}'],
+['Проверь синтаксис конфигурации CI','glab ci {lint}'],
+['Узнай статус пайплайна','glab ci {status}'],
+['Открой лог задания 214','glab ci {trace} 214'],
+['Перезапусти задание 214','glab ci {retry} 214'],
+['Получи список подов','kubectl get {pods}','po|pod'],
+['Открой журнал пода pulse-b7','kubectl {logs} pulse-b7'],
+['Выведи детали сервиса pulse','kubectl {describe} svc pulse'],
+['Укажи число реплик Deployment','kubectl scale deployment pulse {--replicas}=3'],
+['Откати последнее обновление','kubectl rollout {undo} deployment/pulse']
+],root=document.getElementById('q'),$=function(s){return document.getElementById(s)},i=0,n,done={},good=false,tip=0;
+var topic=$('topic'),word=$('word'),msg=$('reply'),go=$('go'),key='pulse-quick-v1';
+try{var v=JSON.parse(localStorage.getItem(key));if(v&&Number.isInteger(v.i)&&cards[v.i]&&v.done&&typeof v.done==='object'){i=v.i;done=v.done}}catch(e){}
+function count(){var m=Object.keys(done).length;$('bar').value=m;$('score').textContent=m+' из 30 верно';try{localStorage.setItem(key,JSON.stringify({i:i,done:done}))}catch(e){}}
+function show(k){
+ i=(+k+30)%30;n=cards[i][1].split(/[{}]/);topic.selectedIndex=Math.floor(i/5);
+ $('pos').textContent='Разминка · '+(i+1)+' / 30';$('question').textContent=cards[i][0];
+ $('pre').textContent=n[0];$('post').textContent=n[2];word.value='';word.size=Math.max(6,n[1].length+1);word.readOnly=false;
+ msg.style.color='';good=false;tip=0;go.textContent='Проверить';msg.textContent=done[i]?'Уже решено. Можно повторить.':'';count()
+}
+names.forEach(function(a){topic.add(new Option(a))});topic.onchange=function(){show(topic.selectedIndex*5)};
+$('prev').onclick=function(){show(i-1)};$('next').onclick=function(){show(i+1)};
+$('clue').onclick=function(){if(!good)msg.textContent=tip++?'Ответ — '+n[1]:'Начинается с «'+n[1].slice(0,n[1][0]==='-'?2:1)+'». Нажми ещё раз для ответа.'};
+$('drill').onsubmit=function(e){
+ e.preventDefault();if(good){show(i+1);word.focus();return}
+ var x=word.value.trim(),alt=(n[1]+'|'+(cards[i][2]||'')).split('|');
+ if(!x||!alt.some(function(a){return a&&(a===x||n[0]+a+n[2]===x)})){msg.textContent='Проверь пропуск и регистр букв.';word.select();return}
+ good=true;done[i]=1;count();word.readOnly=true;go.textContent='Дальше →';
+ word.value=alt.find(function(a){return a&&(a===x||n[0]+a+n[2]===x)})||n[1];
+ msg.textContent=($('bar').value==30?'Все 30 решены! ':'Верно! ')+n[0]+word.value.trim()+n[2];msg.style.color='#81e6b3'
+};
+word.oninput=function(){msg.textContent='';msg.style.color=''};
+show(i);
+
+})();
+</script>
+
+</body></html>

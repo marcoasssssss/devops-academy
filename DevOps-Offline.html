@@ -1,0 +1,1415 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#111216"><title>Команды · DevOps Academy</title>
+<link rel="icon" href="data:,">
+<style id="mini">
+body{margin:0;background:#101115;color:#f5f5f8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+#q{max-width:680px;margin:auto;padding:5vh 18px}
+#q header,#q footer,#q nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#q strong{font-size:20px;letter-spacing:-.7px}
+#q b{font:800 17px monospace;border-radius:8px;padding:6px;color:#16161a;background:#ff8954}
+#q form{background:#191a21;border:1px solid #34353d;padding:clamp(16px,4vw,36px);margin:5vh 0 15px;border-radius:18px}
+#q small,#q output,#q button{font-size:15px}
+#q small,#q footer{color:#bbbcca}
+#q h1{font-size:clamp(20px,4vw,27px);line-height:1.28;margin:20px 0}
+#q select,#q button{font:inherit;border:0;border-radius:9px;padding:10px 14px;background:#30313a;cursor:pointer}
+#q a,#q code{color:#ffac82}
+#q code{display:block;border-radius:10px;background:#0b0c10;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.5}
+#q input{padding:7px 4px;max-width:95%;font:16px monospace;border:1px solid #ff8954;background:#211e20;border-radius:6px;text-align:center;color:white}
+#q output{display:block;min-height:1.6em;margin:12px 0;color:#ffcb98;overflow-wrap:anywhere}
+#q button[type=submit]{background:#ff8954;font-weight:650;color:#19181d}
+#q footer{font-size:14px}#q progress{width:100%;height:7px;accent-color:#ff8954}
+#q a{font-size:14px;text-decoration:none;padding:7px 0}
+</style></head>
+<body><div id="q">
+<header><strong><b>&gt;_</b> DevOps Academy</strong><a id="openLab" href="#">К терминалу →</a></header>
+<form id="drill" autocomplete="off">
+<nav><select id="topic" aria-label="Тема"></select><small id="score">Разминка · 30 карточек</small></nav>
+<progress id="bar" max="30" value="0" aria-label="Выполнено"></progress>
+<h1 id="question">Выведи 10 последних строк журнала</h1>
+<small>Впиши пропущенную часть команды</small>
+<code>$ <span id="pre"></span><input id="word" placeholder="…" size="6" required maxlength="64" aria-label="Пропуск" spellcheck="false" autocapitalize="off" autocorrect="off"><span id="post"> -n 10 access.log</span></code>
+<output id="reply" aria-live="polite"></output>
+<footer><button type="button" id="clue">Подсказка</button><button type="submit" id="go">Проверить</button></footer>
+</form>
+<footer><button id="prev" aria-label="Назад">←</button><span id="pos">Карточка 1 / 30</span><button id="next" aria-label="Дальше">→</button></footer>
+<small id="info" style="display:block;margin-top:16px;text-align:center">Карточки для разминки · Прогресс хранится в браузере</small>
+<noscript>Для проверки команд нужен JavaScript. Пример решения — tail -n 10 access.log.</noscript>
+</div>
+<script>
+(function(){
+var names=['Linux','Сети','Git','Docker','GitLab CI/CD','Kubernetes'], cards=[
+['Выведи 10 последних строк журнала','{tail} -n 10 access.log'],
+['Найди строки с кодом 503','{grep} " 503 " access.log'],
+['Подсчитай строки в файле','wc {-l} access.log'],
+['Создай каталог reports','{mkdir} reports'],
+['Оставь чтение и запись только владельцу','chmod {600} errors.log'],
+['Покажи адреса интерфейса eth0','ip {addr} show eth0','a|address'],
+['Выведи таблицу маршрутов','ip {route}','r'],
+['Найди адрес api.internal','getent {hosts} api.internal'],
+['Покажи слушающие TCP-сокеты без подстановки имён','ss {-ltn}','-lnt|-ntl|-nlt|-tln|-tnl'],
+['Включи заголовки в ответ curl','curl {-i} http://api.internal/health','--include'],
+['Проверь состояние репозитория','git {status}'],
+['Создай ветку fix и переключись на неё','git switch {-c} fix','--create'],
+['Добавь config.json в индекс','git {add} config.json'],
+['Создай коммит с сообщением','git commit {-m} "Fix config"','--message'],
+['Влей ветку fix в текущую','git {merge} fix'],
+['Покажи в том числе остановленные контейнеры','docker ps {-a}','--all'],
+['Покажи пять последних строк логов api','docker logs {--tail} 5 api','-n'],
+['Собери образ из текущей папки','docker {build} -t pulse:v1 .'],
+['Запусти контейнер в фоне','docker run {-d} pulse:v1','--detach'],
+['Подними сервисы Compose в фоне','docker compose {up} -d'],
+['Открой основной файл GitLab CI','cat {.gitlab-ci.yml}'],
+['Проверь синтаксис конфигурации CI','glab ci {lint}'],
+['Узнай статус пайплайна','glab ci {status}'],
+['Открой лог задания 214','glab ci {trace} 214'],
+['Перезапусти задание 214','glab ci {retry} 214'],
+['Получи список подов','kubectl get {pods}','po|pod'],
+['Открой журнал пода pulse-b7','kubectl {logs} pulse-b7'],
+['Выведи детали сервиса pulse','kubectl {describe} svc pulse'],
+['Укажи число реплик Deployment','kubectl scale deployment pulse {--replicas}=3'],
+['Откати последнее обновление','kubectl rollout {undo} deployment/pulse']
+],root=document.getElementById('q'),$=function(s){return document.getElementById(s)},i=0,n,done={},good=false,tip=0;
+var topic=$('topic'),word=$('word'),msg=$('reply'),go=$('go'),key='pulse-quick-v1';
+try{var v=JSON.parse(localStorage.getItem(key));if(v&&Number.isInteger(v.i)&&cards[v.i]&&v.done&&typeof v.done==='object'){i=v.i;done=v.done}}catch(e){}
+function count(){var m=Object.keys(done).length;$('bar').value=m;$('score').textContent=m+' из 30 верно';try{localStorage.setItem(key,JSON.stringify({i:i,done:done}))}catch(e){}}
+function show(k){
+ i=(+k+30)%30;n=cards[i][1].split(/[{}]/);topic.selectedIndex=Math.floor(i/5);
+ $('pos').textContent='Разминка · '+(i+1)+' / 30';$('question').textContent=cards[i][0];
+ $('pre').textContent=n[0];$('post').textContent=n[2];word.value='';word.size=Math.max(6,n[1].length+1);word.readOnly=false;
+ msg.style.color='';good=false;tip=0;go.textContent='Проверить';msg.textContent=done[i]?'Уже решено. Можно повторить.':'';count()
+}
+names.forEach(function(a){topic.add(new Option(a))});topic.onchange=function(){show(topic.selectedIndex*5)};
+$('prev').onclick=function(){show(i-1)};$('next').onclick=function(){show(i+1)};
+$('clue').onclick=function(){if(!good)msg.textContent=tip++?'Ответ — '+n[1]:'Начинается с «'+n[1].slice(0,n[1][0]==='-'?2:1)+'». Нажми ещё раз для ответа.'};
+$('drill').onsubmit=function(e){
+ e.preventDefault();if(good){show(i+1);word.focus();return}
+ var x=word.value.trim(),alt=(n[1]+'|'+(cards[i][2]||'')).split('|');
+ if(!x||!alt.some(function(a){return a&&(a===x||n[0]+a+n[2]===x)})){msg.textContent='Проверь пропуск и регистр букв.';word.select();return}
+ good=true;done[i]=1;count();word.readOnly=true;go.textContent='Дальше →';
+ word.value=alt.find(function(a){return a&&(a===x||n[0]+a+n[2]===x)})||n[1];
+ msg.textContent=($('bar').value==30?'Все 30 решены! ':'Верно! ')+n[0]+word.value.trim()+n[2];msg.style.color='#81e6b3'
+};
+word.oninput=function(){msg.textContent='';msg.style.color=''};
+show(i);
+window.pulseLoaded=0;
+$('openLab').hidden=true;$('openLab').href='#';
+$('info').textContent='Режим без интернета · Если терминал не открылся, попробуй Chrome или Edge.';
+window.pulseReady=function(start){start();$('openLab').hidden=false}
+})();
+</script>
+<script>
+'use strict';
+window.pulseStyles = ":root{color-scheme:dark;--page:#101115;--panel:#16171d;--stroke:#2b2d35;--dim:#a1a5b2;--fg:#f4f4f7;--accent:#ff844e;--gold:#ffbf55;--green:#68dca0;--side:clamp(266px,21vw,318px);--head:72px;--pad:clamp(26px,3vw,56px);--mono:'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace;font:16px -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif;background:var(--page);color:var(--fg);-webkit-font-smoothing:antialiased}\n*,*:before,*:after{box-sizing:border-box}\nbody,h1,h2,h3,p,form{margin:0}\nbody{min-width:320px}\nbutton,input,textarea{font:inherit;color:inherit}\nbutton{border:none;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:500;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap;touch-action:manipulation}\nbutton:hover{color:white}\nbutton:active{transform:translateY(1px)}\nbutton:focus-visible,summary:focus-visible,input:not(#command):focus-visible{outline:2px solid #ff985f;outline-offset:3px}\nsvg{display:block;flex-shrink:0}\ni{display:inline-flex;align-items:center;justify-content:center;font-style:normal}\n[hidden]{display:none!important}\n::selection{background:#ff935455;color:#fff}\n*{scrollbar-color:#3b3d47 transparent;scrollbar-width:thin}\n#top{height:var(--head);display:flex;align-items:center;background:#15161b;border-bottom:1px solid var(--stroke);position:relative;z-index:4}\n.brandbox{width:var(--side);padding:0 0 0 26px;display:flex;align-items:center;gap:14px;flex-shrink:0}\n.brand{font-size:1.28rem;letter-spacing:-.7px;font-weight:700;gap:11px}\n.brand>span>span{font-weight:400;color:#d4d5dc}\n#nav{display:flex;height:100%;margin-left:var(--pad);gap:clamp(22px,2.4vw,48px)}\n#nav button,#tabs button{position:relative;color:#acaebb;font-weight:500;font-size:.95rem;gap:9px}\n#nav button:hover,#tabs button:hover{color:white}\n#nav .current,#tabs .on{color:var(--accent);font-weight:600}\n#nav .current:after,#tabs .on:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent);border-radius:4px 4px 0 0}\n#account{display:flex;align-items:center;gap:21px;margin-left:auto;margin-right:var(--pad)}\n#xp{color:var(--gold);gap:6px;font-size:.94rem}\n#xp:hover{color:#ffdc95}\n#xp i svg{width:18px}\n.vsep{height:25px;border-left:1px solid var(--stroke)}\n#avatar{display:block;width:38px;height:38px;border-radius:50%;overflow:hidden;background:#3c3246;box-shadow:0 0 0 1px #685372;transition:box-shadow .2s}\n#profile{color:var(--dim);gap:10px}\n#profile:hover #avatar{box-shadow:0 0 0 2px var(--accent)}\n#profile i svg{width:16px}\n#shell{min-height:calc(100dvh - var(--head))}\n#sidebar{width:var(--side);background:#15161b;border-right:1px solid var(--stroke);position:fixed;top:var(--head);bottom:0;display:flex;flex-direction:column;z-index:3}\n#sidebarTop{padding:30px 26px 26px}\n.sidehead{display:flex;justify-content:space-between;align-items:center}\nh2{font-size:1.15rem;line-height:1.4;letter-spacing:-.45px}\n.stat{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:.865rem;margin-top:16px}\n.stat b{color:var(--accent);font-weight:600}\n.track{margin-top:11px;background:#303139;height:6px;border-radius:5px;overflow:hidden}\n.track div{width:0;height:100%;background:var(--accent);border-radius:5px;transition:width .25s}\n.sidebody{flex:1;overflow-y:auto;padding:0 14px;min-height:0}\n#course{border-top:1px solid var(--stroke);padding-top:12px;padding-bottom:16px}\n.module{margin:1px 0 3px}\n.modulehead{border-radius:8px;display:flex;justify-content:flex-start;gap:12px;padding:13px 10px 13px 11px;width:100%;font-size:1rem;font-weight:600;color:#e5e6eb;letter-spacing:-.25px}\n.modulehead .count{margin-left:auto;font-size:.82rem;font-weight:400;letter-spacing:0;color:#969baa;font-variant-numeric:tabular-nums}\n.modulehead .count.full{color:var(--green)}\n.modulehead>svg:last-child{width:16px;color:#969baa;transition:transform .18s}\n.modulehead[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}\n.modulehead:hover,.lesson:not(.active):hover,#utilities button:hover,.quiet:hover{background:#ffffff08;color:#fff}\n.lessons{padding:1px 0 6px;position:relative;display:grid;gap:1px}\n.lessons:before{content:'';position:absolute;top:22px;bottom:25px;left:22px;border-left:1px dashed #3e424b}\n.lesson{width:100%;min-height:43px;position:relative;color:#adb0bd;border-radius:8px;display:flex;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.4;font-size:.91rem;padding:9px 5px 9px 15px;gap:14px;letter-spacing:-.16px}\n.lesson.active{color:var(--accent);background:#352521;font-weight:600}\n.node{width:15px;height:15px;flex-shrink:0;border-radius:50%;border:1.5px solid #595c69;background:#15161b;display:inline-grid;place-items:center}\n.lesson.active .node{border-color:var(--accent);border-width:1.5px;background:#352521}\n.lesson.active .node:before{content:'';border-radius:50%;width:7px;height:7px;background:var(--accent)}\n.lesson .node.passed{border:0;background:var(--green);color:#08261c}\n.node.passed:before{display:none}\n.node.passed svg{stroke-width:3}\n#utilities{padding:12px 14px;border-top:1px solid var(--stroke);display:grid;gap:3px}\n#utilities button{color:var(--dim);border-radius:8px;justify-content:flex-start;padding:12px;font-size:.91rem;gap:12px}\n#utilities button:not(:last-child),#mobileMenu,#closeNav,#cover{display:none}\nmain{margin-left:var(--side);padding:clamp(22px,3.55vh,40px) var(--pad) 26px}\n#work{margin:auto;max-width:1260px}\n#hero{border-radius:15px;position:relative;isolation:isolate;overflow:hidden;background:#191821;height:clamp(155px,14vw,210px);display:flex;align-items:center}\n#hero:after{position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff12;content:'';border-radius:inherit;pointer-events:none}\n#vista,.shade{position:absolute;right:0;top:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}\n.heroinfo{padding-left:clamp(24px,2.4vw,40px);max-width:64%}\n.crumb,#meta,#meta span,.bar,.helpkeys,.helpkeys span,#actions{display:flex;align-items:center}\n.crumb{gap:12px;color:#b9b9c9;font-size:.9rem;letter-spacing:.05px}\n#modName{color:var(--accent);font-weight:600}\n.divide{color:#686774;font-weight:400}\nh1{font-size:clamp(2rem,2.8vw,2.75rem);letter-spacing:-1.3px;line-height:1.13;font-weight:700;margin:14px 0 20px;text-shadow:0 1px 5px #17152129}\n#meta{gap:19px;color:#dde0ea;line-height:1.4;font-size:.91rem}\n#meta span{gap:7px}\n#meta .reward{color:var(--gold);font-weight:600}\n#meta .reward svg{width:16px}\n#meta span:nth-child(2) svg{color:#b2b2bf}\n#meta span.finished{color:var(--green)}\n#meta .bars{height:15px;display:flex;align-items:flex-end;gap:3px}\n.bars b{display:block;width:3px;height:6px;border-radius:1px;background:currentColor}\n.bars b:nth-child(2){height:10px}\n.bars b:nth-child(3){height:14px}\n.bars.easy{color:#5add99}.bars.medium{color:#ffc361}.bars.hard{color:var(--accent)}\n.bars.easy b:not(:fir";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseStyles += "st-child),.bars.medium b:last-child{opacity:.38}\n#instructions{margin:clamp(14px,2.15vh,24px) 0 22px}\n.bar{height:54px;border-bottom:1px solid var(--stroke);justify-content:space-between}\n#tabs{display:flex;align-self:stretch;gap:30px}\n#tabs button{font-size:1rem;padding:0 2px}\n#hint{font-size:.885rem;background:#1e1e23;box-shadow:inset 0 0 0 1px #35363c;padding:9px 14px;border-radius:8px;color:#dedee5;gap:7px;margin-bottom:6px}\n#hint svg{color:#ffbf56;width:17px;height:17px}\n#hint:hover,#hint[aria-expanded=\"true\"]{color:#ffd590;background:#332a21;box-shadow:inset 0 0 0 1px #62472d}\n#description{font-size:1.045rem;color:#d7d9e1;line-height:1.66;margin-top:18px;max-width:1000px}\nstrong{font-weight:650;color:#fff}\ncode,kbd,.bash{font-family:var(--mono)}\ncode{color:#ffac82;background:#30231f;padding:2px 6px;font-size:.92em;border-radius:5px;overflow-wrap:anywhere}\n#tip{background:#201f20;border-radius:9px;border:1px solid #493726;margin-top:16px;padding:14px 18px;font-size:.96rem;line-height:1.65;color:#e5dbd2}\n#tip .tipTitle{font-size:.9rem;color:var(--gold);font-weight:600;margin-bottom:4px}\n#tip details{margin-top:8px}\nsummary{cursor:pointer;width:fit-content;color:var(--accent);font-size:.885rem}\n.step{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#131317;border:1px solid #32323a;margin-top:8px;padding:6px 12px;border-radius:7px}\n.step code,.example code{background:transparent;color:#e9dfd8;padding:0}\n.step button,.example button{color:var(--accent);font-size:.85rem;padding:6px 0 6px 10px}\n#terminal{border:1px solid #34353e;background:#0a0c10;border-radius:14px;display:flex;overflow:hidden;flex-direction:column;min-height:286px;height:clamp(300px,calc(100dvh - var(--head) - clamp(155px,14vw,210px) - 320px),520px);box-shadow:0 5px 18px #0000000c}\n#termbar{background:#1d1e25;display:flex;height:48px;align-items:center;gap:12px;padding:0 14px 0 20px;flex-shrink:0;border-bottom:1px solid #2b2c33}\n.dots{display:flex;gap:7px;margin-right:7px}\n.dots i{width:11px;height:11px;background:#fa6865;border-radius:50%}\n.dots i:nth-child(2){background:#f9bf4b}\n.dots i:last-child{background:#5ec875}\n#termbar b{font-size:.92rem;font-weight:550;color:#e5e6ef}\n.bash{font-size:.8rem;color:#b8bbc7;padding:2px 7px;background:#2c2d36;border:1px solid #383a45;border-radius:5px}\n.termtools{display:flex;gap:4px;margin-left:auto}\n.iconbtn{color:#a7aab6;width:34px;height:34px;flex-shrink:0;border-radius:6px}\n.iconbtn svg{width:18px;height:18px}\n.iconbtn:hover{color:#fff;background:#ffffff0c}\n#console{flex:1;overflow:auto;cursor:text;padding:18px 22px;font:clamp(.9rem,1.08vw,1.04rem)/1.62 var(--mono);color:#d2d6e0;overflow-wrap:anywhere;scrollbar-gutter:stable}\n.entry{margin:0 0 9px}\n.echo,.out{white-space:pre-wrap}\n.echo{color:#f8f6f7}\n.out{color:#c7c9d4}\n.out .fname{color:#97bafb}\n.outputnote{color:var(--gold)}\n.out.err{color:#ff948b}\n.userhost{color:#6edba3}\n.path{color:#89b0ff}\n.dollar{color:#e6e5ec}\n#line{display:flex;align-items:flex-start;gap:0;flex-wrap:wrap}\n#prompt{white-space:pre;display:flex}\n.editor{min-width:120px;display:flex;flex:1;align-items:stretch;position:relative}\n#command{background:none;border:0;outline:none;width:100%;padding:0;min-width:0;font:inherit;line-height:inherit;caret-color:#ff925e;color:#f8f6f7;box-shadow:none;border-radius:0}\n.editor i{display:none;pointer-events:none}\n#command:placeholder-shown{caret-color:transparent}\n#command:placeholder-shown+i{display:block;position:absolute;left:0;top:12%;width:.56em;height:1.22em;background:#fa8b51;opacity:.75}\n#command:focus:placeholder-shown+i{animation:cursor 1.24s steps(1) infinite;opacity:1}\n@keyframes cursor {0%,65%,100%{opacity:1}66%,99%{opacity:.28}}\n#send{display:none}\n.helpkeys{border-top:1px solid #21232c;height:43px;padding:0 20px;gap:22px;font-size:.8rem;color:#9298a9;flex-shrink:0;background:#101217}\n.helpkeys span{gap:6px}\n.helpkeys kbd{font-size:.78rem;border:1px solid #353842;background:#1c1e26;border-radius:4px;color:#bdc1ce;padding:1px 5px;line-height:1.24}\n.helpkeys button{margin-left:auto;font-size:.82rem;gap:6px}\n.helpkeys button svg{width:15px}\n#actions{margin-top:20px;justify-content:space-between}\n.quiet{font-size:.93rem;color:#aeb1bf;border-radius:9px;padding:12px 10px;margin-left:-7px}\n.quiet svg{width:18px}\n.primary,.secondary{padding:0 23px;min-height:48px;border-radius:9px;font-size:.96rem;font-weight:600;letter-spacing:-.12px}\n.primary{background:var(--accent);color:#211208;box-shadow:inset 0 1px #ffffff26}\n.primary svg{stroke-width:2.1}\n.primary:hover{background:#ff986a;color:#181218}\n.secondary{background:#292c35;color:#e5e5ee}\n.secondary:hover{background:#323640}\n#feedback{display:flex;gap:10px;line-height:1.55;font-size:.94rem;margin-top:14px;padding:14px;border-radius:9px;background:#32201f;border:1px solid #753e32;color:#ffc1ab;align-items:flex-start}\n#feedback.ok{background:#122621;border-color:#1a4935;color:#88e8b3}\n#feedback svg{margin-top:2px}\n#feedback b{display:block;margin-bottom:2px}\nbody.expanded{overflow:hidden}\nbody.expanded #terminal{position:fixed;inset:0;z-index:10;height:100dvh;min-height:0;border-radius:0}\nbody.expanded #console{font-size:1.05rem}\nbody:has(dialog[open]){overflow:hidden}\ndialog{background:#191a20;max-width:min(620px,94vw);width:100%;margin:auto;border:1px solid #393a45;padding:0;color:var(--fg);border-radius:16px;box-shadow:0 36px 100px #0008;max-height:86dvh;overflow:auto}\ndialog::backdrop{background:#06070bdd;backdrop-filter:blur(4px)}\n.dialogHead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:15px 20px 15px 24px;background:#1a1b22;z-index:1;border-bottom:1px solid var(--stroke)}\n.dialogHead h2{display:flex;align-items:center;gap:10px;font-size:1.21rem}\n.dialogHead h2 svg{color:var(--accent)}\n#modalBody{padding:22px 24px 24px;color:#c7cad5;line-height:1.58}\n#modalBody h3{margin:18px 0 6px;font-size:1rem;color:#fff}\n#modalBody p+p{margin-top:12px}\n#modalBody kbd{font-size:.92em;color:#e3e3ed}\n#modalBody .buttons{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px}\n#modalBody .buttons button{min-height:42px}\n.selector{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}\n.selector button{border:1px solid #3c3d47;color:#c2c3cf;font-size:.86rem;padding:6px 10px;border-radius:8px}\n.selector button.selected{background:#37241d;color:#ff9b69;border-color:#805035}\n.example{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #30323b;gap:12px;padding:12px 2px}\n.example span{font-size:.855rem;display:block;color:#a6abb9}\n.example button:hover,.step button:hover,summary:hover{color:#ffb08e}\n.filter{display:flex;gap:10px;align-items:center;border:1px solid #42434a;background:#111216;padding:8px 12px;border-radius:8px;margin-bottom:16px}\n.filter input{background:none;outline:0!important;border:0;width:100%;color:#fff}\n.filter:focus-within{border-color:var(--accent)}\n.stat";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseStyles += "box{display:flex;align-items:center;gap:15px}\n.statbox .avatarBig{background:#3c3246;display:flex;border-radius:50%;overflow:hidden;width:60px;height:60px}\n.avatarBig svg{width:100%;height:100%}\n.statbox b{color:#fff;font-size:1.2rem}\n.ach{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #30323b}\n.ach strong{font-size:.95rem;display:block;margin-bottom:3px}\n.ach div{flex:1}\n.ach span{font-size:.865rem;color:#afb1be}\n.ach svg:last-child{color:#898b9c}\n.ach.won svg:last-child{color:var(--gold)}\n.ach.won strong{color:var(--green)}\n#toast{position:fixed;z-index:50;left:50%;bottom:22px;transform:translateX(-50%);border-radius:10px;max-width:90%;background:#303139;color:#fff;box-shadow:0 4px 18px #0007;border:1px solid #434450;padding:12px 18px;font-size:.9rem}\n@media(min-width:1051px) and (max-height:805px){\n :root{--head:62px}\n main{padding-top:20px;padding-bottom:18px}\n #hero{height:clamp(135px,20.5vh,166px)}\n .heroinfo h1{margin:10px 0 14px;font-size:2.12rem}\n #instructions{margin:10px 0 15px}\n #description{margin-top:12px;line-height:1.52;font-size:1rem}\n .bar{height:49px}\n #terminal{min-height:252px;height:clamp(252px,calc(79.5dvh - 302px),360px)}\n #console{line-height:1.48;padding-block:13px}\n #termbar{height:42px}\n .helpkeys{height:38px}\n #actions{margin-top:15px}\n .primary{min-height:44px}\n #sidebarTop{padding:20px 25px}\n .modulehead{padding-block:10px}\n .lesson{min-height:38px;padding-block:7px}\n #course{padding-top:6px}\n #utilities{padding:6px 14px}\n}\n@media(min-width:1051px) and (min-height:806px) and (max-height:880px){\n #terminal{height:clamp(280px,calc(100dvh - var(--head) - clamp(155px,14vw,210px) - 300px),450px);min-height:268px}\n #actions{margin-top:17px}\n main{padding-top:24px}\n #instructions{margin:14px 0 18px}\n}\n@media(max-width:1150px){\n :root{--side:255px;--pad:25px}\n #nav{gap:20px}\n .brandbox{padding-left:19px}\n #sidebarTop{padding-inline:21px}\n .sidebody{padding-inline:10px}\n .modulehead{gap:10px}\n .lesson{font-size:.865rem}\n .heroinfo{max-width:71%}\n #meta{gap:14px}\n #nav button{font-size:.9rem}\n}\n@media(max-width:1050px){\n :root{--side:280px;--head:62px}\n #nav{display:none}\n #utilities button:not(:last-child),#mobileMenu,#closeNav{display:flex}\n .brandbox{width:auto;gap:10px}\n .brand{font-size:1.18rem}\n .brand img{width:31px;height:31px}\n #account{gap:14px}\n #mobileMenu svg{width:23px;height:23px}\n #sidebar{transform:translateX(-101%);transition:transform .19s;top:0;z-index:8;visibility:hidden}\n #sidebarTop{padding-top:15px;padding-bottom:20px}\n body.menu-open{overflow:hidden}\n body.menu-open #sidebar{transform:none;visibility:visible}\n body.menu-open #cover{display:block;position:fixed;inset:0;background:#03040bcc;z-index:7;cursor:default}\n main{margin:0 auto;padding:22px var(--pad)}\n #hero{height:clamp(148px,18.5vw,196px)}\n #terminal{height:clamp(286px,calc(100dvh - 510px),500px)}\n .helpkeys{gap:12px}\n .heroinfo{max-width:62%}\n h1{font-size:clamp(1.7rem,3.8vw,2.4rem)}\n .lesson{font-size:.92rem}\n #utilities{padding-block:7px}\n #utilities button{padding-block:9px}\n}\n@media(max-width:750px){\n :root{--pad:16px}\n .brandbox{padding-left:10px}\n .brand{font-size:1.12rem;gap:8px}\n #work{max-width:690px}\n #hero{height:148px}\n .heroinfo{max-width:74%;padding-left:19px}\n .shade{background:linear-gradient(90deg,#191821 0%,#191821ef 27%,#19182177 57%,transparent 77%)}\n #vista{height:100%;width:115%;right:-6%}\n h1{font-size:1.75rem;margin:10px 0 14px}\n #meta{gap:12px;font-size:.825rem}\n .crumb{font-size:.84rem;gap:8px}\n #meta span{gap:5px}\n #meta span.finished{display:none}\n #description{font-size:1rem;line-height:1.55;margin-top:14px}\n #instructions{margin:10px 0 16px}\n #tabs{gap:18px}\n #tabs button{font-size:.94rem;gap:6px}\n #hint{padding:8px 10px;font-size:.85rem}\n #console,body.expanded #console{padding:14px;font-size:.85rem;line-height:1.6;scrollbar-gutter:auto}\n #termbar{height:43px;padding:0 8px 0 15px}\n .helpkeys{padding:0 13px;height:38px}\n .helpkeys span:nth-child(3){display:none}\n #actions{margin-top:14px}\n #send{display:inline-flex;background:#2c2d37;color:#f4f4f6;width:36px;height:30px}\n #prompt{min-height:30px;align-items:center}\n .editor{min-height:30px;align-items:center;flex-basis:100px}\n #command{font-size:16px}\n #command:placeholder-shown+i{top:6px;height:18px}\n .primary{min-height:46px;padding:0 16px}\n #terminal{height:clamp(277px,calc(100dvh - 490px),375px);min-height:0}\n}\n@media(max-width:570px){\n :root{--head:56px;--pad:13px}\n main{padding-block:14px 20px}\n .brand img{width:26px;height:26px}\n .brandbox{gap:5px;padding-left:6px}\n .brand{font-size:1.035rem;letter-spacing:-.55px;gap:7px}\n #account{gap:12px}\n #xp{font-size:.81rem;gap:3px}\n #xp svg{width:15px!important}\n #profile>i,.vsep{display:none}\n #avatar,#avatar svg{width:31px;height:31px}\n #hero{border-radius:12px;height:136px}\n #vista{width:140%;height:100%;right:-10%}\n .shade{background:linear-gradient(90deg,#191821 0%,#191821f5 14%,#1918218a 46%,#19182100 71%),linear-gradient(0deg,#15151ee0,transparent 58%)}\n h1{font-size:1.54rem;line-height:1.1;margin:8px 0 15px;letter-spacing:-.7px;text-shadow:0 1px 5px #151621}\n .heroinfo{padding-left:15px;max-width:86%}\n .crumb{font-size:.785rem;gap:7px;color:#dddde4}\n #meta{font-size:.8rem;gap:14px}\n #meta .bars{transform:scale(.88)}\n #instructions{margin-top:8px}\n .bar{height:47px}\n #tabs{gap:17px}\n #tabs button{font-size:.9rem;gap:5px}\n #tabs svg{width:17px;height:17px}\n #hint{font-size:.8rem;padding:7px 9px;margin-bottom:0;gap:5px}\n #description{font-size:.985rem;line-height:1.5;margin-top:12px}\n .helpkeys{display:none}\n #console,body.expanded #console{font-size:.8rem;line-height:1.6;padding:12px 11px}\n #line{column-gap:0}\n #prompt{width:100%;min-height:20px}\n .editor{margin-top:3px}\n #send{height:35px;width:42px;margin-left:4px}\n #termbar b{font-size:.85rem}\n .dots{gap:5px;margin-right:2px}\n .dots i{width:9px;height:9px}\n #termbar{gap:8px}\n .bash{font-size:.75rem}\n #termbar .iconbtn svg{width:16px}\n .termtools{gap:0}\n .primary,.secondary,.quiet{font-size:.855rem;padding:0 12px;letter-spacing:-.15px;min-height:43px;gap:6px}\n .quiet{padding-left:7px}\n .primary svg,.quiet svg{width:17px;height:17px}\n #terminal{height:clamp(248px,calc(100dvh - 482px),380px)}\n #tip{padding:12px}\n #modalBody{padding:16px}\n .dialogHead{padding:14px 16px}\n .example button{font-size:.79rem}\n .example code{font-size:.85rem}\n}\n@media(max-width:380px){\n .brand>span>span{display:none}\n #tabs{gap:11px}\n #tabs button{gap:4px}\n #tabs i{display:none}\n .quiet{font-size:.8rem;padding-right:2px}\n .primary{padding:0 9px;font-size:.8rem}\n #meta{gap:10px}\n .heroinfo{max-width:95%}\n}\n@media(pointer:coarse){#send{display:flex}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}\n\n#hero{background:linear-gradient(100deg,#191821 26%,#663657 78%,#e6784f)}\n#lab[hidden]{display:none!important}.quicklink{color:#ffac82}#lab{display:contents}\n";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseView = "\n  <header id=\"top\">\n    <div class=\"brandbox\">\n      <button id=\"mobileMenu\" class=\"iconbtn\" data-i=\"menu\" aria-label=\"Программа курса\" aria-controls=\"sidebar\" aria-expanded=\"false\"></button>\n      <button class=\"brand\" data-action=\"practice\" aria-label=\"DevOps Academy — к практике\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0iI2ZmODA0NyIvPjxwYXRoIGQ9Im04IDEwIDggOC04IDhtMTEtMWg5IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzE0MTUiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K\" alt=\"\" width=\"34\" height=\"34\"><span>DevOps <span>Academy</span></span></button>\n    </div>\n    <nav id=\"nav\" aria-label=\"Основное меню\">\n      <button class=\"current\" data-action=\"practice\"><i data-i=\"lab\"></i>Практика</button>\n      <button data-action=\"reference\"><i data-i=\"book\"></i>Справочник</button>\n      <button data-action=\"awards\"><i data-i=\"cup\"></i>Достижения</button>\n    </nav>\n    <div id=\"account\">\n      <button id=\"xp\" data-action=\"awards\" aria-label=\"Опыт и достижения\"><i data-i=\"bolt\"></i><b id=\"xpNum\">0 XP</b></button>\n      <span class=\"vsep\"></span>\n      <button id=\"profile\" data-action=\"profile\" aria-label=\"Твой профиль\"><span id=\"avatar\"></span><i data-i=\"down\"></i></button>\n    </div>\n  </header>\n  <div id=\"shell\">\n    <button id=\"cover\" aria-label=\"Закрыть меню\"></button>\n    <aside id=\"sidebar\" aria-label=\"Программа курса\">\n      <div id=\"sidebarTop\">\n        <div class=\"sidehead\"><h2>Программа курса</h2><button class=\"iconbtn\" id=\"closeNav\" data-i=\"close\" aria-label=\"Закрыть программу\"></button></div>\n        <div class=\"stat\"><span id=\"counter\"></span><b id=\"pct\"></b></div>\n        <div class=\"track\"><div id=\"progress\"></div></div>\n      </div>\n      <div class=\"sidebody\"><div id=\"course\"></div></div>\n      <div id=\"utilities\">\n        <button data-action=\"reference\"><i data-i=\"book\"></i>Справочник</button>\n        <button data-action=\"awards\"><i data-i=\"cup\"></i>Достижения</button>\n        <button data-action=\"help\"><i data-i=\"help\"></i>Как пользоваться</button>\n      </div>\n    </aside>\n    <main>\n      <div id=\"work\">\n        <section id=\"hero\">\n          <canvas id=\"vista\" width=\"528\" height=\"104\" aria-hidden=\"true\"></canvas>\n          <div class=\"shade\"></div>\n          <div class=\"heroinfo\">\n            <div class=\"crumb\"><span id=\"modName\"></span><span class=\"divide\">/</span><span id=\"lessonNum\"></span></div>\n            <h1 id=\"title\"></h1>\n            <div id=\"meta\"></div>\n          </div>\n        </section>\n        <section id=\"instructions\">\n          <div class=\"bar\">\n            <div id=\"tabs\" role=\"tablist\" aria-label=\"Условия\">\n              <button id=\"task\" type=\"button\" class=\"on\" aria-selected=\"true\" role=\"tab\" aria-controls=\"description\"><i data-i=\"task\"></i>Задание</button>\n              <button id=\"theory\" type=\"button\" aria-selected=\"false\" role=\"tab\" aria-controls=\"description\"><i data-i=\"book\"></i>Теория</button>\n            </div>\n            <button id=\"hint\" data-action=\"hint\" aria-expanded=\"false\" aria-controls=\"tip\"><i data-i=\"light\"></i><span>Подсказка</span></button>\n          </div>\n          <div id=\"description\" role=\"tabpanel\" aria-labelledby=\"task\"></div>\n          <div id=\"tip\" hidden></div>\n        </section>\n        <section id=\"terminal\" aria-label=\"Учебный терминал\">\n          <div id=\"termbar\">\n            <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n            <b>Терминал</b><span class=\"bash\">bash</span>\n            <div class=\"termtools\">\n              <button id=\"clear\" class=\"iconbtn\" data-i=\"trash\" title=\"Очистить терминал (Ctrl+L)\" aria-label=\"Очистить терминал\"></button>\n              <button id=\"expand\" class=\"iconbtn\" data-i=\"max\" title=\"Развернуть терминал\" aria-label=\"Развернуть терминал\"></button>\n            </div>\n          </div>\n          <div id=\"console\">\n            <div id=\"output\" role=\"log\" aria-live=\"polite\"></div>\n            <form id=\"line\" autocomplete=\"off\">\n              <span id=\"prompt\"></span>\n              <span class=\"editor\"><input type=\"text\" name=\"command\" id=\"command\" aria-label=\"Команда терминала\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" autocorrect=\"off\" maxlength=\"500\" enterkeyhint=\"go\" placeholder=\" \"><i></i></span>\n              <button type=\"submit\" id=\"send\" class=\"iconbtn\" data-i=\"back\" aria-label=\"Выполнить команду\"></button>\n            </form>\n          </div>\n          <div class=\"helpkeys\">\n            <span><kbd>Enter</kbd> Выполнить</span>\n            <span><kbd>↑</kbd><kbd>↓</kbd> История</span>\n            <span><kbd>Tab</kbd> Дополнить</span>\n            <button data-action=\"help\"><i data-i=\"info\"></i>Симулятор</button>\n          </div>\n        </section>\n        <div id=\"feedback\" aria-live=\"polite\" hidden></div>\n        <div id=\"actions\">\n          <button id=\"restart\" class=\"quiet\" data-action=\"restart\"><i data-i=\"rotate\"></i><span>Начать заново</span></button>\n          <button id=\"check\" class=\"primary\"></button>\n        </div>\n      </div>\n    </main>\n  </div>\n  <dialog id=\"modal\" aria-labelledby=\"modalTitle\">\n    <div class=\"dialogHead\"><h2 id=\"modalTitle\"></h2><button id=\"dismiss\" class=\"iconbtn\" data-i=\"close\" aria-label=\"Закрыть\"></button></div>\n    <div id=\"modalBody\"></div>\n  </dialog>\n  <div id=\"toast\" role=\"status\" hidden></div>\n  ";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const modules = ['Linux', 'Сети', 'Git', 'Docker', 'GitLab CI/CD', 'Kubernetes'];
+const levels = ['Легко','Средне','Сложно'];
+const trophies = ['Знаток Linux','Сетевой инженер','Хранитель истории','Мастер контейнеров','Инженер CI/CD','Администратор кластера'];
+// Название, сложность, минуты, задание, теория, подсказка, пример решения, критерий, пояснение после проверки.
+const rows = [
+['Чтение логов',0,5,
+'Пользователи сообщают о сбоях на сайте. Выведи последние **10 строк** файла ~access.log~ в текущем каталоге, чтобы посмотреть недавние запросы.',
+'В журнале доступа одна строка соответствует одному HTTP-запросу. Новые записи добавляются в конец. Команда ~tail~ показывает конец файла, а ~head~ — начало. Например, ~tail -n 3 error.log~ выведет три самые свежие ошибки.',
+'Попробуй команду ~tail~. После ключа ~-n~ укажи количество строк, затем имя файла.',
+'tail -n 10 access.log','tail','Последние записи показывают ответы 503. В этой версии журнала код ответа находится в четвёртом столбце.'],
+['Ошибки сервера',0,5,
+'Выведи из ~access.log~ только строки с кодом ответа **503**. Время ответа ~503ms~ попадать в выборку не должно.',
+'Команда ~grep~ ищет строки по шаблону. Например, ~grep " 404 " access.log~ ищет число, отделённое пробелами. Команда ~awk~ умеет сравнивать отдельные поля. В этом журнале они идут в порядке «время, метод, путь, код, длительность».',
+'Заключи 503 в кавычки вместе с пробелами по обе стороны числа. Можно также проверить четвёртое поле в ~awk~.',
+'grep " 503 " access.log','filter','У запроса со временем 503ms может быть код 200. Границы поля помогают исключить ложное совпадение.'],
+['Подсчёт запросов',0,5,
+'Сколько раз сервер вернул код ~503~? Выведи **только число** по всему файлу ~access.log~.',
+'Канал ~|~ передаёт вывод одной программы на вход другой. Например, ~grep GET access.log | wc -l~ считает строки с GET. В самом grep есть короткая форма подсчёта — ключ ~-c~.',
+'Используй фильтр по коду из прошлого задания с опцией ~-c~ или передай результат в ~wc -l~.',
+'grep " 503 " access.log | wc -l','count','Для отчёта достаточно числа. Канал позволяет передавать строки между командами без временного файла.'],
+['Отчёт об ошибках',1,7,
+'Создай каталог ~reports~. Запиши все строки с кодом **503** из ~access.log~ в файл ~reports/errors.log~ в исходном порядке.',
+'Команда ~mkdir~ создаёт каталог, ключ ~-p~ разрешает уже существующий каталог. Оператор ~>~ заменяет содержимое файла выводом программы. Например, ~ls > files.txt~ сохранит список файлов. Для добавления в конец служит ~>>~.',
+'Сначала создай каталог через ~mkdir -p~. Затем добавь ~> reports/errors.log~ к команде фильтрации.',
+'mkdir -p reports\ngrep " 503 " access.log > reports/errors.log','report','Файл отчёта сохранён. Повторный запуск с > заменит прошлый результат, а >> добавит копию строк.'],
+['Права доступа',1,6,
+'Разреши **только владельцу** читать и изменять ~reports/errors.log~. Убери право запуска и проверь результат через ~ls -l~.',
+'В записи режима три цифры отвечают за владельца, группу и остальных. Чтение даёт 4, запись 2, выполнение 1. Права складываются. Например, ~chmod 640 file.txt~ разрешит группе только чтение.',
+'Сложи 4 и 2 для владельца. Группе и остальным назначь нули. Затем выведи подробную информацию о файле или каталоге reports.',
+'chmod 600 reports/errors.log\nls -l reports/errors.log','mode','У файла режим -rw-------. Право на изменение содержимого осталось только у владельца.'],
+
+['Адрес интерфейса',0,4,
+'Приложение запущено на виртуальной машине. Выведи **IP-адреса интерфейсов** и найди адрес ~eth0~ с длиной префикса.',
+'Интерфейс ~lo~ обслуживает запросы к самому компьютеру. Для связи с другими узлами в нашей сети используется ~eth0~. Команда ~ip~ работает с интерфейсами, адресами и маршрутами.',
+'Нужен раздел ~addr~ утилиты ~ip~. Можно ограничить вывод через ~show dev eth0~.',
+'ip addr show eth0','addr','У eth0 адрес 10.20.4.18/24. В этой сети первые 24 бита задают сеть 10.20.4.0/24.'],
+['Шлюз по умолчанию',0,4,
+'Выведи таблицу маршрутизации, чтобы увидеть **шлюз по умолчанию** и интерфейс для выхода за пределы подсети.',
+'Маршрут задаёт, куда передать пакет. Сначала выбирают наиболее конкретный совпадающий префикс. Запись ~default~ применяется, когда более точного маршрута нет.',
+'Утилита ~ip~ показывает маршруты через раздел ~route~.',
+'ip route','route','Пакеты за пределы локальной сети уходят через 10.20.4.1. До соседа из 10.20.4.0/24 можно добраться напрямую.'],
+['Поиск адреса по имени',0,5,
+'Сервис доступен по имени ~api.internal~. Узнай его **IPv4-адрес** с помощью ~getent~ или ~dig~.',
+'Имена могут разрешаться через DNS и локальные источники. Команда ~getent hosts~ использует системную настройку поиска. Команда ~dig~ запрашивает DNS, а флаг ~+short~ оставляет краткий ответ.',
+'Укажи имя после ~getent hosts~. Вариант через DNS — ~dig +short~ с тем же именем.',
+'getent hosts api.internal','dns','Имя api.internal указывает на 10.20.4.18. Теперь можно перейти к проверке порта.'],
+['Открытые порты',1,6,
+'Найди процесс, который принимает подключения к API. Через ~ss~ выведи **слушающие TCP-сокеты**, числовые порты и процессы.',
+'Сокет связывает процесс с сетевым адресом и портом. Для диагностики в ~ss~ нужны ключи ~-l~ для слушающих сокетов, ~-t~ для TCP, ~-n~ для чисел и ~-p~ для процессов.',
+'Короткие ключи можно объединить в одну группу после дефиса. Убедись, что в выводе виден порт 8000 и имя процесса.',
+'ss -ltnp','sockets','Процесс python3 слушает порт 8000. Доступный порт сам по себе ещё не подтверждает готовность приложения.'],
+['Ответ от API',1,6,
+'Через ~curl~ запроси ~http://api.internal:8000/health~. Выведи заголовки **вместе с телом ответа**, чтобы увидеть код и причину сбоя.',
+'В HTTP код состояния и заголовки идут перед телом. Ключ ~-i~ добавляет их к выводу curl. У ключа ~-I~ другая задача — сделать запрос HEAD без тела.',
+'Используй строчную ~-i~ перед адресом. В URL должен быть порт 8000 и путь /health.',
+'curl -i http://api.internal:8000/health','http','Код 503 и состояние maintenance означают, что соединение установлено, а приложение находится в режиме обслуживания.']];
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+rows.push(['Состояние репозитория',0,4,
+'Прежде чем вносить изменения, посмотри **текущую ветку** и состояние файлов в репозитории ~pulse~ одной командой Git.',
+'Рабочая папка содержит текущие файлы. Индекс хранит выбранные для следующего коммита изменения. Команда ~git status~ сравнивает их с последним коммитом и показывает ветку.',
+'Используй подкоманду ~status~ без флагов либо короткий формат с отображением ветки.',
+'git status','status','Ты на main. Файл config.json изменён в рабочей папке, его ещё нет в индексе.'],
+['Новая ветка',0,4,
+'Создай от ~main~ отдельную ветку ~fix/health~ и переключись на неё. Сохрани изменения рабочей папки.',
+'Ветка в Git указывает на коммит. При создании ветки от текущей позиции правки в рабочей папке сохраняются. Ключ ~-c~ у ~git switch~ создаёт новую ветку и активирует её.',
+'После ~git switch -c~ укажи имя ветки. Подойдёт и ~git checkout -b~.',
+'git switch -c fix/health','branch','Ветка fix/health создана. Теперь исправление можно оформить независимо от основной ветки.'],
+['Индекс Git',0,5,
+'В ветке ~fix/health~ уже изменён файл ~config.json~. Добавь его в индекс и посмотри **подготовленные изменения** через ~git diff~.',
+'Команда ~git add~ добавляет текущее содержимое файла в индекс. Обычный ~git diff~ сравнивает рабочую папку с индексом. Для сравнения индекса с последним коммитом нужен флаг ~--staged~.',
+'Выполни ~git add~ с именем файла и посмотри ~git diff --staged~.',
+'git add config.json\ngit diff --staged','stage','В индексе теперь одна правка. Режим обслуживания в config.json выключен.'],
+['Первый коммит',1,5,
+'Исправление в ~config.json~ уже в индексе. Создай коммит с **осмысленным сообщением** и проверь историю в одну строку на коммит.',
+'Коммит фиксирует содержимое индекса. Флаг ~-m~ позволяет передать заголовок прямо в командной строке. ~git log --oneline~ показывает короткий идентификатор и заголовок каждого коммита.',
+'Опиши исправление в кавычках после ~git commit -m~. Используй хотя бы два слова. Затем запроси короткую историю.',
+'git commit -m "Disable maintenance mode"\ngit log --oneline','commit','Коммит появился в истории fix/health. Его заголовок помогает найти причину изменения.'],
+['Слияние веток',1,7,
+'В ветке ~fix/health~ готов коммит с исправлением. Переключись в ~main~ и **влей изменения** из ветки исправления.',
+'Команда ~git merge~ переносит историю указанной ветки в текущую. Если в основной ветке не было новых коммитов, Git может просто передвинуть её указатель вперёд. Такой способ называется fast-forward.',
+'Сначала ~git switch~ с именем целевой ветки. Затем ~git merge~ с именем ветки, из которой берёшь коммиты.',
+'git switch main\ngit merge fix/health','merge','Теперь main содержит исправление из fix/health. Код можно упаковывать в образ.'],
+
+['Список контейнеров',0,4,
+'Контейнер ~api~ исчез из списка запущенных. Покажи **все контейнеры**, включая остановленные.',
+'Образ — шаблон с файлами и настройками. Контейнер — его экземпляр. После завершения главного процесса контейнер останавливается и часто остаётся доступен для диагностики.',
+'Стандартная команда ~docker ps~ показывает работающие контейнеры. Добавь флаг ~-a~.',
+'docker ps -a','containers','У api статус Exited (1). Код завершения указывает на ошибку, а причину ищи в журнале.'],
+['Логи контейнера',0,5,
+'Проверь, почему завершился ~api~. Выведи **последние 5 строк** журнала этого контейнера.',
+'Команда ~docker logs~ читает вывод приложения. Ключ ~--tail~ ограничивает число строк, а ~-f~ позволяет следить за новыми записями в реальном времени.',
+'Укажи ~--tail 5~ после ~docker logs~, а затем имя контейнера.',
+'docker logs --tail 5 api','dlogs','В журнале видно, что в образе отсутствует config.json. В следующем задании Dockerfile уже исправлен.'],
+['Сборка образа',1,6,
+'В текущем каталоге есть исправленный ~Dockerfile~. Собери из него образ с тегом ~pulse:v1~, используя **текущий каталог** как контекст.',
+'Сборка обрабатывает инструкции Dockerfile. Путь в конце команды определяет контекст, из которого разрешено копировать файлы. Ключ ~-t~ присваивает имя и тег образа.',
+'Начни с ~docker build -t~, укажи тег, а затем точку отдельным аргументом.',
+'docker build -t pulse:v1 .','build','Образ pulse:v1 готов. Инструкция COPY добавила в него и код приложения, и файл конфигурации.'],
+['Запуск контейнера',1,8,
+'Запусти ~pulse:v1~ в фоне с именем ~pulse~. Опубликуй порт контейнера **8000** на порту хоста **8080** только для ~127.0.0.1~.',
+'У ~docker run~ флаг ~-d~ включает фоновый режим. Флаг ~--name~ задаёт имя. Публикация через ~-p~ записывается в порядке «IP хоста, порт хоста, порт контейнера» с двоеточиями между значениями.',
+'Пример для других портов — ~-p 127.0.0.1:9000:80~. В конце укажи образ с тегом.',
+'docker run -d --name pulse -p 127.0.0.1:8080:8000 pulse:v1','run','В этом окружении 127.0.0.1:8080 на хосте ведёт к порту 8000 контейнера.'],
+['Связка сервисов',1,8,
+'Подними оба сервиса из ~compose.yaml~ **в фоновом режиме** и посмотри состояние проекта через Docker Compose.',
+'Compose запускает группу сервисов, описанных в одном YAML-файле. Внутри общей сети контейнеры обращаются друг к другу по имени сервиса. В проекте Pulse прокси знает API по имени ~api~.',
+'Сочетай ~docker compose up~ с флагом ~-d~. Затем выполни ~docker compose ps~.',
+'docker compose up -d\ndocker compose ps','compose','Оба сервиса запущены. Прокси принимает внешние запросы, а API доступен через внутреннюю сеть.']);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+rows.push(['Конфигурация CI',0,5,
+'В текущем каталоге проекта найди скрытые файлы через ~ls~ и выведи **содержимое конфигурации GitLab CI**.',
+'Стандартное имя конфигурации GitLab CI — ~.gitlab-ci.yml~. В Linux файлы с точкой в начале скрыты от обычного ls. Поле ~stages~ задаёт этапы, а ~script~ содержит команды задания.',
+'Покажи скрытые файлы флагом ~-a~. Затем прочитай нужный файл через ~cat~.',
+'ls -a\ncat .gitlab-ci.yml','yaml','В конфигурации два этапа. Сначала запускаются тесты, затем собирается пакет.'],
+['Проверка YAML',1,5,
+'Используй учебный клиент ~glab~ для проверки файла ~.gitlab-ci.yml~. Включи **симуляцию создания пайплайна**.',
+'В этом сценарии клиент GitLab CLI уже авторизован в учебном проекте. Команда ~glab ci lint~ проверяет конфигурацию. Опция ~--dry-run~ помогает найти ошибки при формировании пайплайна до запуска заданий.',
+'Передай флаг ~--dry-run~ команде проверки. По умолчанию она читает .gitlab-ci.yml в текущем каталоге.',
+'glab ci lint --dry-run','lint','Этапы и ссылки на задания согласованы. Успешная проверка конфигурации ещё не гарантирует прохождение тестов.'],
+['Статус пайплайна',0,4,
+'После отправки коммита сборка остановилась. Через ~glab~ выведи **статус пайплайна** для текущей ветки и найди упавшее задание.',
+'Пайплайн объединяет задания, которые выполняют runner-ы. Статус failed указывает на ошибку, а skipped часто означает, что предыдущий обязательный этап не пройден.',
+'Используй подкоманду ~status~ группы ~glab ci~. Ветка уже выбрана.',
+'glab ci status','pipeline','У задания test с идентификатором 214 статус failed. Следующий этап package пропущен.'],
+['Разбор падения',1,5,
+'Прочитай через ~glab~ **журнал задания** ~test~ с идентификатором ~214~. Выясни, на каком этапе произошла ошибка.',
+'Журнал задания показывает подготовку окружения, получение исходников и вывод команд. Клиент GitLab использует ~ci trace~ для чтения журнала по имени или идентификатору.',
+'После ~glab ci trace~ передай номер задания или его имя.',
+'glab ci trace 214','trace','Runner потерял соединение при загрузке образа. До запуска тестов дело не дошло.'],
+['Повторный запуск',1,6,
+'Связь с хранилищем образов восстановлена. Перезапусти **только задание 214** через ~glab~ и проверь статус пайплайна.',
+'Повторный запуск полезен при временном сбое инфраструктуры. Команда ~glab ci retry~ создаёт новую попытку с отдельным идентификатором. Ошибка в самом коде потребовала бы нового коммита.',
+'Укажи номер задания после ~glab ci retry~. Затем снова запроси ~glab ci status~.',
+'glab ci retry 214\nglab ci status','retry','Новая попытка получила номер 215. Тесты прошли, и этап package завершился успешно.'],
+
+['Поды приложения',0,5,
+'В учебном кластере выведи список **Pod с меткой** ~app=pulse~ в текущем пространстве имён.',
+'Pod — единица запуска контейнеров в Kubernetes. Метки объединяют объекты. Селектор ~-l~ у ~kubectl get pods~ оставляет только объекты с нужными метками.',
+'После ~kubectl get pods -l~ укажи метку вместе со значением, без пробелов вокруг знака равенства.',
+'kubectl get pods -l app=pulse','pods','Один из двух Pod не готов к работе. В столбце READY у него 0/1.'],
+['Диагностика Pod',1,5,
+'Pod ~pulse-b7~ не готов к работе. Через ~kubectl~ прочитай его **журнал приложения**.',
+'Команда ~kubectl logs~ показывает стандартный вывод контейнера в Pod. В этом Pod один контейнер, поэтому достаточно указать имя Pod. Для нескольких контейнеров можно использовать ключ ~-c~.',
+'Укажи имя проблемного Pod после ~kubectl logs~.',
+'kubectl logs pulse-b7','klogs','Проверка готовности /health получает 503, хотя /live возвращает 200. Процесс работает, но пока не готов к трафику.'],
+['Маршрутизация Service',1,7,
+'Оба Pod готовы и имеют метку ~app=pulse~. Через ~kubectl describe~ посмотри, почему **Service** с именем ~pulse~ не передаёт им запросы.',
+'Service выбирает Pod по меткам. В описании Service сравни ~Selector~ с метками Pod и проверь поле ~Endpoints~. Если подходящих Pod нет, у сервиса не будет адресов назначения.',
+'Используй тип ресурса ~service~ или сокращение ~svc~ и укажи имя pulse.',
+'kubectl describe service pulse','describe','Селектор app=pulses содержит лишнюю букву s. Поэтому оба Pod с меткой app=pulse пропущены.'],
+['Масштабирование',1,7,
+'Селектор исправлен, нагрузка выросла. Увеличь число реплик Deployment ~pulse~ до **трёх** и проверь список Pod.',
+'Deployment управляет желаемым числом реплик. Команда ~kubectl scale~ меняет это число, а ~kubectl get pods~ позволяет проверить фактически запущенные экземпляры.',
+'Используй ~kubectl scale deployment pulse~ с ключом ~--replicas~. Затем запроси список Pod.',
+'kubectl scale deployment pulse --replicas=3\nkubectl get pods','scale','Теперь готовы три реплики Pulse. В реальном кластере запуск новых Pod может занять время.'],
+['Откат обновления',2,10,
+'Релиз ~v2~ завис из-за ошибки готовности. Проверь историю Deployment ~pulse~, **откати последнюю ревизию** и дождись успешного статуса обновления.',
+'Группа команд ~kubectl rollout~ позволяет увидеть историю, вернуть предыдущий шаблон и дождаться завершения обновления. Откат создаёт новую ревизию, сохраняя историю сбоя.',
+'Выполни три команды ~kubectl rollout~ с действиями ~history~, ~undo~ и ~status~ в этом порядке. Ресурс везде один — ~deployment/pulse~.',
+'kubectl rollout history deployment/pulse\nkubectl rollout undo deployment/pulse\nkubectl rollout status deployment/pulse','rollback','Предыдущий рабочий шаблон v1 снова обслуживает трафик. Ревизия 3 хранит результат отката.']);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const lessons=rows.map(([title,level,min,task,theory,hint,answer,key,why],id)=>({title,level,min,task,theory,hint,answer,key,why,id,group:Math.floor(id/5),xp:[50,75,100][level]}));
+const reference=[
+[['pwd','Показать текущий каталог'],['ls -la','Права и скрытые файлы'],['cd reports','Сменить каталог'],['cat access.log','Прочитать файл'],['head -n 2 access.log','Взять первые строки'],['tail -n 5 access.log','Взять последние строки'],['grep " 200 " access.log','Отобрать совпадения'],["awk '$4 == 200' access.log",'Сравнить четвёртое поле'],['cat access.log | wc -l','Посчитать строки'],['mkdir -p reports','Создать каталог'],['ls > files.txt','Сохранить вывод в файле'],['chmod 640 files.txt','Изменить права']],
+[['ip addr','Адреса интерфейсов'],['ip route','Таблица маршрутизации'],['getent hosts api.internal','Адрес по имени'],['dig +short api.internal','Краткий ответ DNS'],['ss -ltnp','Сокеты и процессы'],['curl -i http://api.internal:8000/live','HTTP-запрос с заголовками']],
+[['git status','Состояние рабочей папки'],['git switch -c dev','Создать ветку'],['git branch','Локальные ветки'],['git add config.json','Добавить в индекс'],['git diff --staged','Изменения в индексе'],['git commit -m "Fix configuration"','Создать коммит'],['git log --oneline','Короткая история'],['git switch main','Сменить ветку'],['git merge dev','Влить ветку']],
+[['docker ps -a','Все контейнеры'],['docker logs --tail 3 api','Последние записи'],['docker build -t pulse:v1 .','Собрать образ'],['docker images','Список образов'],['docker run -d --name web -p 127.0.0.1:9000:8000 pulse:v1','Запустить контейнер'],['docker compose up -d','Запустить проект'],['docker compose ps','Сервисы проекта']],
+[['cat .gitlab-ci.yml','Посмотреть конфигурацию'],['glab ci lint --dry-run','Проверить сборку пайплайна'],['glab ci status','Проверить статус'],['glab ci trace test','Посмотреть журнал задания'],['glab ci retry test','Повторить задание']],
+[['kubectl get pods','Список Pod'],['kubectl get pods -l app=pulse','Фильтр по метке'],['kubectl logs pulse-b7','Журнал Pod'],['kubectl describe svc pulse','Селектор и адреса'],['kubectl scale deployment/pulse --replicas=2','Изменить число реплик'],['kubectl rollout history deployment/pulse','Ревизии Deployment'],['kubectl rollout undo deployment/pulse','Откатить обновление'],['kubectl rollout status deployment/pulse','Статус обновления']]
+];
+const paths={
+ terminal:'<polyline points="4 5 11 12 4 19"/><path d="M12 19h8"/>',
+ lab:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/>',
+ book:'<path d="M12 6C9 4 6 4 2 4.5V19c4-.5 7-.5 10 1.5 3-2 6-2 10-1.5V4.5C18 4 15 4 12 6zm0 0v14"/>',
+ cup:'<path d="M7 3h10v5c0 3-2 7-5 7s-5-4-5-7V3zM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5m-4 3v4m-5 2h10m-8 0 1-2h4l1 2"/>',
+ bolt:'<path fill="currentColor" d="M13.5 2 4 14h7l-.5 8L20 9h-7z"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ checkcircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ light:'<path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9zm1 4h4"/><path d="M10 6q.5-1 2-1"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ task:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/>',
+ trash:'<path d="M3 6h18M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 6V3h6v3m-5 5v6m4-6v6"/>',
+ max:'<path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/>',
+ min:'<path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>',
+ rotate:'<path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/>',
+ play:'<path d="m6 4 13 8-13 8z" fill="currentColor"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.8 2.4c-.9.4-1.3.8-1.3 2m0 3.5v.1"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+ file:'<path d="M13 3H6a2 2 0 0 0-2 2v14q0 2 2 2h12q2 0 2-2V10l-7-7zM13 3v7h7M8 14h8m-8 3h6"/>',
+ key:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15h8"/>',
+ back:'<path d="M18 5v8H5m4-4-4 4 4 4"/>',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/>',
+ badge:'<circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/>',
+ chart:'<path d="M5 20v-6m7 6V9m7 11V4" stroke-width="3"/>',
+ settings:'<path d="m12 2 2 .3.7 2.2 2 .9 2-.9L21.5 8l-1.4 1.8.2 2.1 1.6 1.4-1.6 4.3-2.4-.2-1.5 1.4-.2 2.3-4.1.9-1.3-2-2-.5-2 1-3.1-3 .8-2.2-.8-1.9-2-1 .6-4.1 2.3-.6L6 6l-.1-2 3.9-2 1.4 1.2Z"/><circle cx="12" cy="12" r="3.3"/>'
+}
+function icon(name,size=20){return '<svg aria-hidden="true" focusable="false" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'}
+const techs=[
+'<path fill="#050607" stroke="#647084" stroke-width=".6" d="M6 21C0 19 3 12 6 9c1-2-.4-8 5-8 6 0 4 6 6 9 3 3 6 10 1 11-2 2-9 2-12 0"/> <path fill="#eee" d="M7 18Q4 17 9 9h5q6 8 2 11Q10 23 7 18Z"/><ellipse cx="9.5" cy="7" rx="1.6" ry="2.3" fill="white"/><ellipse cx="13.4" cy="7" rx="1.7" ry="2.3" fill="white"/><ellipse cx="10" cy="7.5" rx=".8" ry="1.2"/><ellipse cx="13.2" cy="7.5" rx=".8" ry="1.2"/><path fill="#ffb623" d="M7.5 9q3-3 8 0l-4 2zM1 21l2-5 3-.8 4 6-2 1.5zm13 1 3-5 4-1 2 4-6 3z"/>',
+'<g stroke="#52b4ff" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>',
+'<path fill="#fa593a" d="M10.7 1.6q1.3-1.3 2.6 0l9.1 9.1q1.3 1.3 0 2.6l-9.1 9.1q-1.3 1.3-2.6 0l-9.1-9.1q-1.3-1.3 0-2.6z"/><path fill="none" stroke="#15171b" stroke-width="1.6" d="m7.5 4.7 9 9M12 9v8"/><g fill="#15171b"><circle cx="12" cy="9" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="16.5" cy="13.5" r="2"/></g>',
+'<path fill="#229cff" d="M1 12h16q1 0 2-1c-1-2-.7-3 .2-4.5 1 .3 2.2 2 2.2 3C22 9.1 23.7 10 24 10.3c-.9 2.3-2.1 2.4-3.6 2.6C18 18 15 20 9 20c-5 0-7.5-2.5-8-8Zm1-3h3v2H2zm4 0h3v2H6zm4 0h3v2h-3zm4 0h3v2h-3zM6 6h3v2H6zm4 0h3v2h-3zm0-3h3v2h-3z"/><circle cx="5" cy="14" r=".7"/>',
+'<path fill="#ff592c" d="M1 13 4.3 2 8 9h8l3.7-7L23 13q.3 1-1 2L12 22 2 15q-1.3-1-1-2"/> <path fill="#ffa426" d="M1 12 8 9l4 13-10-7zm22 0-7-3-4 13 10-7z"/><path fill="#f74029" d="M8 9h8l-4 13z"/>',
+'<path fill="#387cf8" d="m12 1 8.6 4 2.2 9.4-6 7.5H7.2l-6-7.5L3.4 5z"/><g fill="none" stroke="white" stroke-width="1.2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6"/>'+Array.from({length:7},(_,i)=>'<path d="M12 10V4" transform="rotate('+i*360/7+' 12 12)"/>').join('')+'</g>'
+]
+function tech(i,size=23){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true">'+techs[i]+'</svg>'}
+const pixel=[
+'................',
+'................',
+'..OO........OO..',
+'..OYO......OYO..',
+'..OYYOOOOOOYYO..',
+'..OYOOOOOOOOYO..',
+'..OOOOOOOOOOOO..',
+'..OOOBBOOBBOOO..',
+'..WOOBBOOBBOOW..',
+'..WWOOWWWW OOWW..'.replace(' ',''),
+'...WWWWBBWWWW...',
+'....WWWWWWWW....',
+'.....OWWWWO.....',
+'....OOWWWWOO....',
+'...OOOWWWWOOO...',
+'...OOOWWWWOOO...']
+const avatar='<svg viewBox="0 0 16 16" width="38" height="38" shape-rendering="crispEdges" aria-hidden="true">'+pixel.map((row,y)=>[...row].map((c,x)=>c==='.'?'':'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+({O:'#ff803a',Y:'#ffb58c',B:'#191728',W:'#fff1d2'})[c]+'"/>').join('')).join('')+'</svg>'
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+// Pixel landscape. Fixed pixel grid gives each module a reproducible view.
+function draw(canvas, chapter=0){
+ const cw=canvas.clientWidth,ch=canvas.clientHeight;if(!cw||!ch)return;const ref=chapter+'-'+cw+'-'+ch;if(canvas.dataset.scene===ref)return;let ctx;try{ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false})}catch(e){return}if(!ctx)return;canvas.dataset.scene=ref
+ const W=528,H=104
+ canvas.width=W;canvas.height=H
+ let seed=68+chapter*739
+ const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)
+ function rect(color,x,y,w=1,h=1){ctx.fillStyle=color;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ function line(c,x,y,u,v,size=1){const n=Math.max(Math.abs(x-u),Math.abs(y-v),1);for(let i=0;i<=n;i++)rect(c,x+(u-x)*i/n,y+(v-y)*i/n,size,size)}
+ function grad(c,x,y,u,v){let a=ctx.createLinearGradient(x,y,u,v);c.forEach(([p,t])=>a.addColorStop(p,t));return a}
+ const X=381+chapter*3,Y=49-chapter*2
+ let sky=grad([[0,'#302440'],[.11,'#5e345a'],[.28,'#b24d60'],[.435,'#fb7350'],[.58,'#ffb457'],[.76,'#ffc460'],[1,'#481c40']],0,0,0,H)
+ rect(sky,0,0,W,H)
+ let light=ctx.createRadialGradient(X,Y,0,X,Y,105)
+ light.addColorStop(0,'#ffea80');light.addColorStop(.24,'#ff9b3885');light.addColorStop(1,'#ff672000')
+ rect(light,0,0,W,H)
+ for(let i=0;i<115;i++){
+   let x=Math.floor(rand()*W),y=Math.floor(rand()*32)
+   if(Math.abs(x-X)<37&&y>20)continue
+   rect(['#fff9d6a0','#fff2c05c','#fffacf70','#fff8ddb2'][i%4],x,y)
+   if(i%18===0){rect('#ffe7c951',x-1,y,3,1);rect('#ffeab455',x,y-1,1,3)}
+ }
+ function cloud(x,y,w,h,tint,edge){
+   let points=Array.from({length:Math.floor(w/4)},()=>rand())
+   for(let i=0;i<w;i++){
+    const p=i/w, q=Math.min(points.length-1,Math.floor(i/4))
+    const depth=Math.floor((Math.sin(p*Math.PI)*.74+points[q]*.26)*h)
+    const b=Math.floor(Math.sin(p*8)*h*.16)
+    rect(tint,x+i,y-depth+b,1,depth+1)
+    if(rand()>.16&&p>.36)rect(edge,x+i,y+b+1)
+   }
+   for(let i=0;i<8;i++)rect(edge,x+rand()*w-7,y+rand()*5+2,rand()*w*.18+1)
+ }
+ for(let i=0;i<38;i++){
+    const x=rand()*W,y=14+rand()*42
+    if(Math.abs(x-X)<60)continue
+    cloud(x,y,10+Math.floor(rand()*56),rand()*6,y>32?'#e4655844':'#78396054','#ff956849')
+ }
+ cloud(262,26,68,6,'#ac4d60','#ee735c')
+ cloud(301,32,49,3,'#da5856','#ff875b')
+ cloud(184,13,91,9,'#493153','#ab5362')
+ cloud(420,20,76,6,'#7c3d58','#db615c')
+ cloud(465,13,70,7,'#513053','#a44159')
+ for(let j=0;j<20;j++)rect('#ffd17d55',288+rand()*178,40+rand()*22,rand()*25)
+ const sx=Math.max(.65,Math.min(1.45,(canvas.clientHeight||H)*W/(canvas.clientWidth||W)/H))
+ const sun=grad([[0,'#fffed4'],[.5,'#fff7ad'],[1,'#ffbd50']],0,Y-21,0,Y+21)
+ for(let j=-20;j<=20;j++){
+   const d=Math.round(Math.sqrt(420-j*j)*sx)
+   rect(sun,X-d,Y+j,d*2+1)
+ }
+ for(const [x,y,w] of [[-36,4,22],[-52,6,36],[6,9,38],[12,10,26],[-27,14,39],[-21,16,47],[4,-3,26]])rect('#ffbb6585',X+x,Y+y,w)
+ function height(points,x){
+   let i=1
+   while(i<points.length-1&&x>points[i][0])i++
+   const [ax,ay]=points[i-1],[bx,by]=points[i]
+   return ay+(by-ay)*(x-ax)/(bx-ax)
+ }
+ function ridge(points,tint,jitter,shadow,highlight){
+   let arr=[],delta=0
+   for(let x=0;x<W;x++){
+     delta=delta*.72+(rand()-.5)*jitter
+     let y=arr[x]=Math.floor(height(points,x)+delta)
+     rect(tint,x,y,1,H-y)
+     if(shadow&&rand()>.4){
+       let towards=x<X?-1:1,n=3+rand()*10
+       for(let j=1;j<n;j++)if(rand()>.26)rect(shadow,x+towards*Math.floor(j*.65),y+j,1,2)
+     }
+     if(highlight&&rand()>.58)rect(highlight,x,y,1,1+rand()*2)
+   }
+   return arr
+ }
+ ridge([[0,37],[218,52],[249,41],[287,52],[304,46],[318,53],[337,43],[352,51],[361,52],[379,62],[391,60],[411,46],[420,50],[440,38],[459,52],[485,38],[528,53]],'#cb5252',2,'#ac435045','#f9815c88')
+ ridge([[0,75],[202,42],[240,60],[270,40],[282,47],[293,46],[315,60],[327,55],[348,65],[362,63],[385,71],[409,57],[421,58],[433,46],[473,68],[510,33],[528,48]],'#943854',2,'#692d4a84','#bd4a50')
+ ridge([[0,75],[232,53],[281,61],[299,54],[316,62],[336,70],[350,68],[380,77],[413,63],[427,64],[452,56],[472,52],[503,55],[528,45]],'#612d4a',2,'#5b2249','#7c354b')
+ const tree=(x,y,n,c)=>{
+   let r=n*.17
+   rect(c,x,y-n,1,n+1)
+   for(let k=2;k<n*.9;k++){
+    let w=Math.max(0,Math.floor((k/n*r)*(1-(k%Math.max(3,Math.floor(n/5)))/n*2)+rand()*.85))
+    rect(c,x-w,y-n+k,2*w+1)
+    if(rand()>.64)rect(c,x-w-1,y-n+k+1,1+rand()*2)
+    if(rand()>.5)rect(c,x+w,y-n+k+1,1+rand())
+   }
+ }
+ const far=ridge([[0,40],[200,63],[270,65],[301,72],[336,74],[350,78],[372,79],[389,80],[435,72],[474,66],[528,56]],'#3c223b',1.2)
+ for(let x=214;x<W;x+=1+Math.floor(rand()*3))tree(x,far[x]+1,3+rand()*9*Math.min(1,Math.abs(X-x)*.01),'#3c223b')
+ rect(grad([[0,'#e96556'],[.35,'#9b3c58'],[1,'#34213f']],0,80,0,H),0,80,W,H-80)
+ for(let i=0;i<440;i++){
+   let x=282+rand()*174,y=80+rand()*24
+   rect(Math.abs(x-X)<(rand()*19+4)?(rand()>.5?'#ffcd72':'#ff964b'):(rand()>.55?'#3f234254':'#e5555555'),x,y,1+rand()*10)
+ }
+ const bank=ridge([[0,55],[181,75],[235,61],[267,69],[288,71],[313,81],[346,84],[359,90],[368,101],[375,109],[390,106],[403,93],[425,87],[438,76],[455,72],[473,71],[491,67],[528,63]],'#211a32',1.5)
+ for(let x=185;x<W;x+=2+Math.floor(rand()*4)){
+  if((x>345&&x<425)||(x>445&&x<479))continue
+  tree(x,bank[x]+3,5+Math.floor(rand()*(Math.abs(x-X)*.13)),'#211a32')
+ }
+ const ink='#110f20',rim='#522339'
+ // Timber lookout with lit windows, balcony, ladder and aerial
+ const T=459
+ for(let x of [-10,8])rect(ink,T+x,44,3,32)
+ for(let y=47;y<70;y+=11){
+   line(ink,T-9,y,T+9,y+10,1.7);line(ink,T+9,y,T-9,y+10,1.7)
+   rect(ink,T-10,y+10,21)
+ }
+ for(let i=0;i<2;i++){
+  const y=49+i*12,x=i===0?T+13:T-14,u=i===0?T-13:T+13
+  line(ink,x,y,u,y+12,1.6);line(ink,x,y-3,u,y+9)
+  for(let n=0;n<27;n+=4)rect(ink,Math.floor(x+(u-x)*n/27),y+n*12/27-3,1,4)
+ }
+ rect(ink,T-16,43,33,3)
+ rect(ink,T-11,32,22,12)
+ rect(rim,T-10,32,1,10)
+ rect('#c95536',T-10,34,20,5)
+ for(let i=0;i<4;i++){
+   rect(i===3?'#fb7936':'#ffb645',T-10+i*5,34,4,4)
+   rect('#ffdc78',T-10+i*5,36,3,2)
+   rect(ink,T-6+i*5,33,1,6)
+ }
+ rect(ink,T-14,31,29,2)
+ for(let i=0;i<=6;i++)rect(ink,T-13+i*2,31-i,27-i*4)
+ rect('#452139',T-8,28,8)
+ rect(ink,T-16,39,33)
+ for(let i=-16;i<=16;i+=4)rect(ink,T+i,39,1,5)
+ rect(ink,T-6,13,1,18);rect(ink,T+7,20,1,11)
+ rect(ink,T-8,18,5);rect(ink,T-10,22,8)
+ rect('#ff6445',T-6,12,2,2);rect('#ffe284',T-6,12)
+ rect(ink,T+5,23,4,1)
+ for(let x=472;x<W;x++){
+  const u=(x-472)/66
+  let y=37+13*u+Math.sin(u*Math.PI)*6
+  rect(ink,x,y);rect(ink,x,y+3)
+ }
+ for(let i=0;i<5;i++){
+  let x=338+Math.floor(rand()*25),y=18+Math.floor(rand()*17)
+  rect('#402235',x,y,2);rect('#402235',x+2,y+1);rect('#402235',x+3,y,2)
+ }
+ const near=ridge([[0,88],[170,75],[225,81],[258,78],[308,90],[338,97],[368,109],[403,106],[422,95],[446,88],[472,81],[491,78],[528,65]],ink,1.7)
+ for(let x=205;x<W;x+=2+Math.floor(rand()*6)){
+   if(x>338&&x<422)continue
+   tree(x,near[x]+5,Math.round(6+rand()*13),ink)
+ }
+ for(const [x,h] of [[212,53],[227,36],[255,41],[265,18],[273,27],[285,21],[296,34],[310,15],[324,20],[341,12],[424,17],[437,23],[477,18],[485,30],[497,43],[506,32],[513,60],[523,50],[527,39]])tree(x,near[x]+3,h,ink)
+ // Keep copy on the left legible.
+ rect(grad([[0,'#191821'],[.245,'#191821'],[.34,'#191821fa'],[.42,'#191821db'],[.5,'#19182185'],[.59,'#19182124'],[.68,'#19182100']],0,0,W,0),0,0,W,H)
+ for(let i=0;i<45;i++)rect('#ffddd948',164+rand()*127,rand()*72)
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const HOME='/home/student', LOGS=HOME+'/logs', PROJ=HOME+'/pulse', REPORT=LOGS+'/reports/errors.log'
+const access=`09:20:00 GET /live 200 3ms
+09:20:05 GET /health 200 5ms
+09:20:08 GET / 200 6ms
+09:21:02 GET /old 404 2ms
+09:21:05 GET /health 200 5ms
+09:21:06 GET / 200 503ms
+09:22:00 GET /live 200 4ms
+09:22:01 GET /health 503 2ms
+09:22:02 GET / 503 3ms
+09:22:10 GET /live 200 3ms
+09:22:11 GET /health 503 4ms
+09:22:12 GET / 503 5ms
+09:22:22 GET /no-such-page 404 4ms
+09:22:30 GET /live 200 4ms
+09:22:31 GET /health 503 3ms
+09:22:35 GET / 503 3ms`
+const errors=access.split('\n').filter(l=>l.includes(' 503 ')).join('\n')
+const config='{\n  "maintenance": false\n}', original=config.replace('false','true')
+const yaml='stages: [test, package]\n\ntest:\n  stage: test\n  image: python:3.12-slim\n  script:\n    - python3 -m unittest -v\n\npackage:\n  stage: package\n  script:\n    - tar -czf pulse.tar.gz app.py config.json'
+const compose='services:\n  api:\n    image: pulse:v1\n  proxy:\n    image: nginx:alpine\n    ports: ["127.0.0.1:8080:80"]\n    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]'
+const log='Loading modules\nLoading pulse.app\nChecking configuration\nReading /app/config.json\nTraceback (most recent call last):\n  File "/app/app.py", line 14, in <module>\nFileNotFoundError: /app/config.json'
+const coreFiles={
+ [LOGS+'/access.log']:access,[LOGS+'/error.log']:'09:22:01  WARN   maintenance enabled\n09:22:11  ERROR  readiness probe failed\n09:22:31  ERROR  readiness probe failed',
+ [LOGS+'/system.log']:'09:00:12  systemd  Started Pulse API\n09:21:58  systemd  Reloading Pulse API\n09:21:59  systemd  Reloaded Pulse API',
+ [PROJ+'/config.json']:config,[PROJ+'/app.py']:'from pulse import serve\nserve(port=8000, config="config.json")',
+ [PROJ+'/.gitlab-ci.yml']:yaml, [PROJ+'/Dockerfile']:'FROM python:3.12-slim\nWORKDIR /app\nCOPY app.py config.json pulse.py ./\nEXPOSE 8000\nCMD ["python", "app.py"]',
+ [PROJ+'/pulse.py']:'# Pulse · учебный модуль сервера',[PROJ+'/compose.yaml']:compose,[PROJ+'/nginx.conf']:'server { listen 80; location / { proxy_pass http://api:8000; } }'
+}
+function fresh(i){
+ const g=lessons[i].group
+ let s={id:i,cwd:g===0?LOGS:g===1?HOME:PROJ,dirs:['/','/home',HOME,LOGS,PROJ],files:{...coreFiles},modes:{},flags:{},history:[],last:'',done:false,
+  branch:i>=12&&i<15?'fix/health':'main',branches:{main:0},staged:i===13,committed:i===14,message:'Disable maintenance mode',
+  images:i>=18?['pulse:v1']:[],containers:{},compose:false,retried:false,pods:i===29?3:2,undone:false}
+ if(i===4){s.dirs.push(LOGS+'/reports');s.files[REPORT]=errors}
+ if(i>=12&&i<=14)s.branches['fix/health']=Number(i===14)
+ return s
+}
+const intro=['ls -lh','ls -lh','ls','ls','ls -l reports','hostname','ip -br addr','hostname','ip -br addr','getent hosts api.internal','pwd','git status -sb','git status -sb','git status -sb','git branch','docker ps','docker ps -a','cat Dockerfile','docker images','ls','pwd','ls -a','git branch','glab ci status','glab ci status','pwd','kubectl get pods','kubectl get pods --show-labels','kubectl get deployments','kubectl get deployments']
+const prompt=s=>s.cwd.replace(HOME,'~')
+const fail=message=>{throw new Error(message)}
+const lines=text=>text?text.split('\n'):[]
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
+function path(s,p='.'){
+ let str=p.replace(/^~(?=\/|$)/,HOME)
+ let parts=[]
+ for(const x of (str.startsWith('/')?str:s.cwd+'/'+str).split('/')){
+   if(x==='..')parts.pop()
+   else if(x&&x!=='.')parts.push(x)
+ }
+ return '/'+parts.join('/')
+}
+const parent=p=>p.slice(0,p.lastIndexOf('/'))||'/'
+const dir=(s,p)=>s.dirs.includes(p)
+const read=(s,p)=>{const k=path(s,p); if(!own(s.files,k)) fail(p+(dir(s,k)?' — это каталог.':' — файл не найден. Проверь путь через ls.'));return s.files[k]}
+const modeStr=n=>[...n].map(n=>['---','--x','-w-','-wx','r--','r-x','rw-','rwx'][+n]).join('')
+function list(s,args){
+ let opt=args.filter(a=>a.startsWith('-')).join(''),names=args.filter(a=>!a.startsWith('-'))
+ if(!names.length)names=['.']
+ let output=[]
+ for(const p of names){
+  const k=path(s,p), d=dir(s,k)
+  if(!d&&!own(s.files,k))fail('ls: '+p+' — нет такого файла или каталога')
+  let files=d?[...s.dirs,...Object.keys(s.files)].filter(f=>f!==k&&parent(f)===k).map(f=>f.split('/').pop()).sort():[p]
+  if(d&&!/[aA]/.test(opt))files=files.filter(n=>!n.startsWith('.'))
+  if(d&&opt.includes('a'))files.unshift('.','..')
+  if(k===PROJ&&/[aA]/.test(opt))s.flags.hidden=true
+  if(!opt.includes('l')){output.push(files.join('   '));continue}
+  if(d)output.push('total '+files.length*4+(opt.includes('h')?'K':''))
+  for(const name of files){
+   const f=d?path(s,k+'/'+name):k, folder=dir(s,f)
+   if(f===REPORT)s.flags.listed=s.modes[REPORT]==='600'
+   const size=folder?(opt.includes('h')?'4.0K':'4096'):String(new TextEncoder().encode(s.files[f]+'\n').length)
+   const time=({'access.log':'09:22','error.log':'09:22','system.log':'09:21'})[name]||'09:20'
+   output.push((folder?'d':'-')+modeStr(s.modes[f]||(folder?'755':'644'))+' '+(folder?'2':'1')+' student student '+size.padStart(4)+'  Dec 21 '+time+'  '+name)
+  }
+ }
+ return output.join('\n')
+}
+// Parse the limited shell language without executing commands in the host OS.
+function parse(str){
+ let quoted='',escape=false,word='',parts=[],commands=[],active=false
+ function end(){if(active){parts.push(word);word='';active=false}}
+ for(let i=0;i<str.length;i++){
+   let c=str[i]
+   if(escape){word+=c;escape=false;active=true;continue}
+   if(c==='\\'&&quoted!=="'"){escape=true;continue}
+   if(quoted){if(c===quoted)quoted='';else word+=c;continue}
+   if(c==='"'||c==="'"){quoted=c;active=true;continue}
+   if(/\s/.test(c)){end();continue}
+   if('|;>&'.includes(c)){
+    end()
+    if((c==='>'||c==='&')&&str[i+1]===c){c+=c;i++}
+    if(c==='&')fail('Запуск фоновых программ через & здесь недоступен.')
+    if(!parts.length)fail('Проверь, где стоит оператор '+c)
+    commands.push({parts,op:c});parts=[];continue
+   }
+   word+=c;active=true
+ }
+ if(quoted||escape)fail('Не закрыта кавычка или не закончена команда.')
+ end()
+ if(parts.length)commands.push({parts,op:''})
+ else if(commands[commands.length-1]?.op!==';')fail('После оператора нужен аргумент.')
+ return commands
+}
+function write(s,name,text,append){
+ const f=path(s,name)
+ if(!dir(s,parent(f)))fail('Каталог ещё не создан. Используй mkdir.')
+ if(dir(s,f))fail('Нужно указать имя файла, а не каталог.')
+ if(own(coreFiles,f))fail('Исходные файлы практикума защищены от записи. Выбери имя нового файла.')
+ if(Object.keys(s.files).length>45&&!own(s.files,f))fail('Лимит учебных файлов. Перезапусти задание.')
+ const out=append&&s.files[f]?s.files[f]+'\n'+text:text
+ if(out.length>16000)fail('Результат слишком большой для учебного файла.')
+ s.files[f]=out
+}
+function filtered(pattern,row,flags){
+ if(flags.includes('i')){pattern=pattern.toLowerCase();row=row.toLowerCase()}
+ let yes
+ if(!flags.includes('F')&&['5..','5[0-9][0-9]','5[0-9]{2}'].includes(pattern.trim()))yes=/(^|\s)5\d\d(\s|$)/.test(row)
+ else if(flags.includes('w'))yes=row.split(/[^A-Za-z0-9_]+/).includes(pattern)
+ else if(!flags.includes('F')&&pattern.startsWith('^'))yes=row.startsWith(pattern.slice(1))
+ else if(!flags.includes('F')&&pattern.endsWith('$'))yes=row.endsWith(pattern.slice(0,-1))
+ else yes=row.includes(pattern)
+ return flags.includes('v')?!yes:yes
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+function utility(s,cmd,a,stdin){
+ const input=files=>files.length?files.map(p=>read(s,p)).join('\n'):stdin??fail('Укажи имя файла или передай данные через |.')
+ const bare=a.filter(a=>!a.startsWith('-')), opt=a.filter(a=>a.startsWith('-')).join('')
+ switch(cmd){
+  case 'pwd':return s.cwd
+  case 'hostname':return 'lab-01'
+  case 'whoami':return 'student'
+  case 'echo':return a.join(' ')
+  case 'cd':{
+   const k=path(s,a[0]||HOME)
+   if(!dir(s,k))fail('cd: нет такого каталога.')
+   s.cwd=k;return ''
+  }
+  case 'ls':return list(s,a)
+  case 'cat':{
+   if(bare.some(p=>path(s,p)===PROJ+'/.gitlab-ci.yml'))s.flags.ciRead=true
+   return input(bare)
+  }
+  case 'touch':case 'mkdir':{
+   if(!bare.length)fail(cmd+': укажи имя.')
+   for(const name of bare){
+    const k=path(s,name)
+    if(cmd==='touch'){if(!own(s.files,k))write(s,name,'',false);continue}
+    if(s.dirs.length>40||k.split('/').length>20)fail('Достигнут лимит каталогов тренажёра.')
+    if(own(s.files,k))fail('Это имя занято файлом.')
+    if(dir(s,k)&&!opt.includes('p'))fail('Каталог уже существует.')
+    const parts=k.split('/').filter(Boolean)
+    let prev=''
+    for(const piece of parts){
+     prev+='/'+piece
+     if(!dir(s,prev)){
+      if(prev!==k&&!opt.includes('p'))fail('Нет родительского каталога. Попробуй -p.')
+      if(own(s.files,prev))fail('В пути указан файл вместо каталога.')
+      s.dirs.push(prev)
+     }
+    }
+   }return ''
+  }
+  case 'chmod':{
+   let [mode,p]=a
+   if(!p)fail('chmod: укажи режим и файл.')
+   const k=path(s,p)
+   if(!own(s.files,k))fail('Файл не найден.')
+   if(['u=rw,go=','u=rw,g=,o=','go-rwx','go-r'].includes(mode))mode='600'
+   if(!/^0?[0-7]{3}$/.test(mode))fail('Используй числовой режим из трёх цифр.')
+   s.modes[k]=mode.slice(-3); if(k===REPORT)s.flags.listed=false;return ''
+  }
+  case 'head':case 'tail':{
+   let num=10,files=[],follow=false
+   for(let j=0;j<a.length;j++){
+    const t=a[j]
+    if(['-n','--lines'].includes(t))num=Number(a[++j])
+    else if(/^(-n?|--lines=)\d+$/.test(t))num=Number(t.match(/\d+/)[0])
+    else if(['-f','--follow'].includes(t))follow=true
+    else files.push(t)
+   }
+   if(!Number.isInteger(num)||num<0)fail('Ожидается целое количество строк.')
+   const data=lines(input(files))
+   if(follow)s.notice='Симулятор показывает снимок журнала. Новые строки автоматически не поступают.'
+   return (cmd==='tail'?data.slice(Math.max(0,data.length-num)):data.slice(0,num)).join('\n')
+  }
+  case 'grep':{
+   const [pattern,...files]=bare
+   if(!pattern)fail('grep: укажи шаблон и имя файла.')
+   const rows=lines(input(files)).filter((row)=>filtered(pattern,row,opt))
+   return opt.includes('c')?String(rows.length):rows.join('\n')
+  }
+  case 'awk':{
+   const [pat,...files]=a
+   if(!pat)fail('awk: укажи выражение в одинарных кавычках.')
+   const test=pat.trim().match(/^(?:\$(\d+)\s*==\s*["']?(\d+)["']?)?\s*(?:\{\s*print\s*\$(\d+)\s*\})?$/)
+   if(!test)fail("Доступно сравнение полей вида '$4 == 200' или '{print $3}'.")
+   return lines(input(files)).filter(row=>!test[1]||row.split(/\s+/)[test[1]-1]===test[2]).map(row=>test[3]?row.split(/\s+/)[test[3]-1]||'':row).join('\n')
+  }
+  case 'sort':{
+   const sorted=lines(input(bare)).sort(opt.includes('n')?(a,b)=>parseFloat(a)-parseFloat(b):undefined)
+   return (opt.includes('r')?sorted.reverse():sorted).join('\n')
+  }
+  case 'uniq':{
+   const grouped=[]
+   for(const text of lines(input(bare))){
+    if(grouped[grouped.length-1]?.text===text)grouped[grouped.length-1].count++
+    else grouped.push({text,count:1})
+   }
+   return grouped.map(g=>(opt.includes('c')?String(g.count).padStart(7)+' ':'')+g.text).join('\n')
+  }
+  case 'wc':{
+   const data=input(bare), num=lines(data).length
+   return (opt.includes('l')?num:[num,data.trim().split(/\s+/).length,new TextEncoder().encode(data).length+(data?1:0)].join(' '))+(bare.length?' '+bare.join(' '):'')
+  }
+ }
+}
+function network(s,cmd,a){
+ const f=s.flags
+ if(cmd==='ip'){
+  const pos=a.filter(t=>!t.startsWith('-'))
+  if(['addr','address','a'].includes(pos[0])){
+   const names=pos.slice(1).filter(t=>!['show','dev','list'].includes(t))
+   if(names.length&&!['lo','eth0'].includes(names[0]))fail('Интерфейс не найден.')
+   const short=a.includes('-br')
+   const lo=short?'lo     UNKNOWN    127.0.0.1/8':'1: lo: <LOOPBACK,UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo'
+   const eth=short?'eth0   UP         10.20.4.18/24':'2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 10.20.4.18/24 brd 10.20.4.255 scope global eth0'
+   if(names[0]==='lo')return lo
+   f.addr=true
+   return names[0]?eth:lo+'\n'+eth
+  }
+  if(['r','route'].includes(pos[0])&&(!pos[1]||['list','show'].includes(pos[1]))){
+   f.route=true
+   return 'default via 10.20.4.1 dev eth0\n10.20.4.0/24 dev eth0 proto kernel scope link src 10.20.4.18'
+  }
+ }
+ if(['dig','getent','nslookup','host'].includes(cmd)){
+  if(cmd==='getent'&&!['hosts','ahostsv4','ahosts'].includes(a[0]))fail('Попробуй getent hosts ИМЯ.')
+  if(!a.includes('api.internal'))fail('Узел не найден в учебной сети.')
+  f.dns=true
+  if(cmd==='getent')return '10.20.4.18      api.internal'
+  if(cmd==='dig')return a.includes('+short')?'10.20.4.18':'api.internal.   60   IN   A   10.20.4.18'
+  return 'api.internal has address 10.20.4.18'
+ }
+ if(cmd==='ss'){
+  const flags=a.filter(t=>t.startsWith('-')).join('')
+  const proc=flags.includes('p')
+  f.sockets=['l','n','t','p'].every(c=>flags.includes(c))
+  return 'State    Recv-Q  Send-Q  Local Address:Port   Peer Address:Port'+(proc?'   Process':'')+
+    '\nLISTEN   0       128     0.0.0.0:8000         0.0.0.0:*'+(proc?'             users:(("python3",pid=731,fd=3))':'')+
+    '\nLISTEN   0       128     127.0.0.1:8081       0.0.0.0:*'+(proc?'             users:(("nginx",pid=817,fd=5))':'')
+ }
+ if(cmd==='curl'){
+  const p=a.find(t=>!t.startsWith('-'))
+  if(!p)fail('curl: укажи URL.')
+  const match=p.match(/^(?:http:\/\/)?(api\.internal|10\.20\.4\.18|127\.0\.0\.1|localhost):(\d+)(\/.*)?$/)
+  if(!match)fail('Этот адрес недоступен. Проверь имя, протокол и порт в учебной сети.')
+  const [,host,port,route]=match
+  const local=['localhost','127.0.0.1'].includes(host)
+  const running=local&&(Object.values(s.containers).some(c=>c.port?.includes(':'+port+':8000'))||s.compose&&port==='8080')
+  if(!(port==='8000'&&lessons[s.id].group===1)&&!running)fail('curl: (7) Failed to connect · проверь порт.')
+  const code=route==='/live'?200:route!=='/health'&&route!=='/'?404:running?200:503
+  const flags=a.filter(x=>x.startsWith('-')&&!x.startsWith('--')).join('')
+  const head=flags.includes('I')||a.includes('--head')
+  const headers=head||flags.includes('i')||a.includes('--include')||a.includes('--show-headers')
+  f.http=host==='api.internal'&&route==='/health'&&headers&&!head
+  const status=({200:'OK',503:'Service Unavailable',404:'Not Found'})[code]
+  const body=code===503?'maintenance':code===404?'unknown path':route==='/live'?'alive':'ready'
+  return (headers?'HTTP/1.1 '+code+' '+status+'\nContent-Type: application/json\n\n':'')+(head?'':JSON.stringify({service:'pulse',state:body}))
+ }
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+function git(s,[sub,...a]){
+ const f=s.flags
+ if(s.cwd!==PROJ)fail('Git: перейди в рабочий каталог ~/pulse.')
+ const changed=!(s.branches[s.branch]||s.committed)
+ if(sub==='status'){
+  if(a.some(k=>!['--short','-s','-b','--branch','-sb','-bs'].includes(k)))fail('Проверь параметры git status.')
+  const opt=a.join('')
+  if(opt.includes('-s')||opt.includes('--short')){
+   f.status=opt.includes('b')
+   return (f.status?'## '+s.branch+'\n':'')+(changed?(s.staged?'M  ':' M ')+'config.json':'')
+  }
+  f.status=true
+  return 'On branch '+s.branch+'\n'+(changed?(s.staged?'Changes to be committed:\n  modified:   config.json':'Changes not staged for commit:\n  modified:   config.json'):'nothing to commit, working tree clean')
+ }
+ if(sub==='diff'){
+  const staged=a.includes('--staged')||a.includes('--cached')
+  if(staged&&s.staged)f.stage=true
+  return changed&&staged===s.staged?'diff --git a/config.json b/config.json\n--- a/config.json\n+++ b/config.json\n@@ -1,3 +1,3 @@\n {\n-  "maintenance": true\n+  "maintenance": false\n }':''
+ }
+ if(sub==='branch'&&!a.length)return Object.keys(s.branches).map(b=>(b===s.branch?'* ':'  ')+b).join('\n')
+ if(['switch','checkout','branch'].includes(sub)){
+  const create=sub==='branch'||a[0]===(sub==='switch'?'-c':'-b')||a[0]==='--create'
+  const name=a[create&&sub!=='branch'?1:0]
+  if(!name||!/^[a-zA-Z0-9][a-zA-Z0-9/_-]*$/.test(name)||name==='constructor')fail('Git: проверь имя ветки и флаг создания.')
+  if(create){
+    if(own(s.branches,name))fail('Ветка уже существует. Переключись на неё без флага создания.')
+    s.branches[name]=s.branches[s.branch]
+    if(sub==='branch')return ''
+  }else if(!own(s.branches,name))fail('Ветка не найдена. Сначала создай её.')
+  s.branch=name
+  if(s.committed)s.files[PROJ+'/config.json']=s.branches[name]?config:original
+  return 'Switched to '+(create?'a new ':'')+"branch '"+name+"'"
+ }
+ if(sub==='add'){
+  if(!a.some(p=>['.','-A','--all','config.json','./config.json'].includes(p)))fail('Укажи существующий файл.')
+  if(changed)s.staged=true
+  return ''
+ }
+ if(sub==='commit'){
+  if(!s.staged)fail('В индексе нет изменений. Сначала выполни git add.')
+  const msg=a[0]==='-m'||a[0]==='--message'?a[1]:''
+  if(!msg||msg.trim().split(/\s+/).length<2)fail('Опиши изменение хотя бы двумя словами после -m в кавычках.')
+  s.message=msg.trim();s.committed=true;s.branches[s.branch]=1;s.staged=false
+  return '['+s.branch+' ca87dc1] '+msg+'\n 1 file changed, 1 insertion(+), 1 deletion(-)'
+ }
+ if(sub==='log'){
+  const short=a.includes('--oneline')
+  if(short&&s.committed&&s.branches[s.branch])f.commit=true
+  return (s.branches[s.branch]?(short?'ca87dc1 ':'commit ca87dc1\n    ')+s.message+'\n':'')+(short?'15ec702 ':'commit 15ec702\n    ')+'Initial commit'
+ }
+ if(sub==='merge'){
+  const src=a.find(x=>!x.startsWith('-'))
+  if(!own(s.branches,src))fail('Проверь имя исходной ветки.')
+  if(s.branches[s.branch]>=s.branches[src])return 'Already up to date.'
+  s.branches[s.branch]=s.branches[src];s.files[PROJ+'/config.json']=config
+  f.merge=s.branch==='main'&&src==='fix/health'
+  return 'Updating 15ec702..ca87dc1\nFast-forward\n 1 file changed, 1 insertion(+), 1 deletion(-)'
+ }
+}
+function flagValue(a,...keys){
+ for(let j=0;j<a.length;j++)for(const k of keys){
+  if(a[j]===k)return a[j+1]
+  if(a[j].startsWith(k+'='))return a[j].slice(k.length+1)
+ }
+}
+function docker(s,[sub,...a]){
+ const f=s.flags
+ if(sub==='container'||sub==='image'&&a[0]!=='ls'){sub=a.shift()}
+ if(sub==='image'&&a[0]==='ls')sub='images'
+ if(sub==='ps'||sub==='ls'){
+  const all=a.includes('--all')||a.some(k=>/^-[a-z]*a[a-z]*$/.test(k))
+  if(all)f.containers=true
+  let out='CONTAINER ID   IMAGE          STATUS          NAMES'
+  if(s.id<17)out+='\na851983b1c21   nginx:alpine   Up 2 minutes    proxy'+(all?'\n3d0171bc65fd   pulse:v0       Exited (1)      api':'')
+  for(const [name,c] of Object.entries(s.containers))out+='\n'+c.id+'   '+c.image.padEnd(15)+'Up 2 seconds    '+name
+  if(s.compose)out+='\nca130a1b76da   pulse:v1       Up 2 seconds    pulse-api-1\nf2a31cb7993d   nginx:alpine   Up 2 seconds    pulse-proxy-1'
+  return out
+ }
+ if(sub==='logs'){
+  if(a.some(n=>own(s.containers,n)))return 'Ready on 0.0.0.0:8000'
+  if(!a.includes('api')&&!a.includes('3d0171bc65fd'))fail('Контейнер не найден. Проверь имя через docker ps -a.')
+  let n=Number(flagValue(a,'--tail','-n')??lines(log).length)
+  if(!Number.isInteger(n)||n<0)fail('После --tail укажи число строк.')
+  return n?lines(log).slice(-n).join('\n'):''
+ }
+ if(sub==='images')return 'REPOSITORY    TAG       IMAGE ID'+s.images.map(name=>'\n'+name.split(':')[0].padEnd(14)+(name.split(':')[1]||'latest').padEnd(10)+'f012337da921').join('')
+ if(sub==='build'){
+  if(a[a.length-1]!=='.'||s.cwd!==PROJ)fail('Укажи текущую папку проекта как контекст сборки.')
+  const name=flagValue(a,'-t','--tag')
+  if(!name||name==='.')fail('Задай тег образа через -t.')
+  if(!s.images.includes(name))s.images.push(name)
+  return '[+] Building 1.4s (6/6) FINISHED\n => COPY app.py config.json pulse.py ./\n => naming to '+name
+ }
+ if(sub==='run'){
+  const name=flagValue(a,'--name'),port=flagValue(a,'-p','--publish'),image=a[a.length-1]
+  if(!s.images.includes(image))fail('Образ '+image+' не найден. Проверь тег через docker images.')
+  if(!name||!/^[\w][\w.-]*$/.test(name))fail('В этом упражнении задай имя контейнера через --name.')
+  if(own(s.containers,name))fail('Имя уже занято. Удали учебный контейнер через docker rm -f '+name+' и повтори запуск.')
+  if(!a.includes('-d')&&!a.includes('--detach'))fail('Для этого занятия используй фоновый режим -d.')
+  const id='24b072a7d3'+String(Object.keys(s.containers).length+1).padStart(2,'0')
+  s.containers[name]={id,port,image}
+  return id
+ }
+ if(sub==='rm'&&a.includes('-f')&&own(s.containers,a[a.length-1])){delete s.containers[a[a.length-1]];return a[a.length-1]}
+ if(sub==='compose'){
+  if(s.cwd!==PROJ)fail('Файл compose.yaml находится в ~/pulse.')
+  if(a[0]==='up'){
+   if(!a.includes('-d')&&!a.includes('--detach'))fail('Запусти проект в фоновом режиме.')
+   s.compose=true;return '[+] Running 2/2\n ✔ pulse-api-1     Started\n ✔ pulse-proxy-1   Started'
+  }
+  if(a[0]==='down'){s.compose=false;return 'Removed pulse-api-1, pulse-proxy-1'}
+  if(a[0]==='ps'){
+   f.compose=s.compose
+   return 'NAME            SERVICE   STATUS     PORTS'+(s.compose?'\npulse-api-1     api       Up         8000/tcp\npulse-proxy-1   proxy     Up         127.0.0.1:8080->80/tcp':'')
+  }
+ }
+}
+function glab(s,[ci,sub,...a]){
+ if(ci!=='ci')return
+ const f=s.flags
+ if(sub==='lint'){
+  if(a.some(x=>!x.startsWith('-')&&x!=='.gitlab-ci.yml'))fail('Файл CI не найден.')
+  f.lint=a.includes('--dry-run')
+  return 'Validating .gitlab-ci.yml…\n✓ CI configuration is valid'+(f.lint?'\n✓ Pipeline simulation succeeded · 2 jobs':'')
+ }
+ if(['status','stats'].includes(sub)){
+  f.pipeline=true;f.retry=s.retried
+  return 'Pipeline #82 · main\n'+(s.retried?'✓ test       #215    passed\n✓ package    #216    passed\nPipeline passed':'✗ test       #214    failed\n– package    #213    skipped\nPipeline failed')
+ }
+ if(['retry','trace'].includes(sub)){
+  if(!['test','214','215'].includes(a[0])||a[0]==='215'&&!s.retried)fail('Укажи ID или имя задания из glab ci status.')
+  if(sub==='trace'){
+   if(s.retried&&a[0]!=='214')return 'Running unit tests…\n4 passed\nJob succeeded'
+   f.trace=true
+   return 'Running with gitlab-runner\nPulling docker image python:3.12-slim…\nERROR: registry connection timed out\nERROR: Job failed (system failure)'
+  }
+  if(s.retried)fail('Задание уже запущено повторно. Проверь статус пайплайна.')
+  s.retried=true;return 'Retried job test · new job #215'
+ }
+}
+function kube(s,[cmd,...a]){
+ const f=s.flags
+ const spec=a.join(' ').replace('deployment/pulse','deployment pulse').replace('deploy/pulse','deploy pulse').replace('svc/pulse','svc pulse').replace('service/pulse','service pulse')
+ const failed=s.id<=26||s.id===29&&!s.undone
+ if(cmd==='get'){
+  if(['pods','pod','po'].includes(a[0])){
+   const selector=flagValue(a,'-l','--selector')
+   if(selector&&selector!=='app=pulse')return 'No resources found in default namespace.'
+   if(selector)f.pods=true
+   if(s.pods===3)f.scale=true
+   const labels=a.includes('--show-labels')
+   const names=['pulse-a3','pulse-b7','pulse-c9','pulse-d2','pulse-e6'].slice(0,s.pods)
+   if(!selector)names.push('proxy-q8')
+   return 'NAME        READY   STATUS    RESTARTS   AGE'+(labels?'   LABELS':'')+names.map(n=>'\n'+n.padEnd(12)+(failed&&n==='pulse-b7'?'0':'1')+'/1     Running   0          2m'+(labels?'    app='+n.split('-')[0]:'')).join('')
+  }
+  if(['deploy','deployment','deployments'].includes(a[0]))return 'NAME    READY    UP-TO-DATE   AVAILABLE\npulse   '+(s.pods-Number(failed))+'/'+s.pods+'      '+s.pods+'            '+(s.pods-Number(failed))
+  if(['svc','services','service'].includes(a[0]))return 'NAME     TYPE        CLUSTER-IP    PORT(S)\npulse    ClusterIP   10.96.40.24   80/TCP'
+ }
+ if(cmd==='logs'){
+  const name=a[0]?.replace(/^pod\//,'')
+  if(!['pulse-a3','pulse-b7','proxy-q8'].includes(name))fail('Pod не найден. Посмотри kubectl get pods.')
+  f.klogs=name==='pulse-b7'
+  return 'Listening on port 8000\nGET /live 200\n'+(failed&&f.klogs?'GET /health 503 maintenance\nGET /health 503 maintenance':'GET /health 200 ready')
+ }
+ if(cmd==='describe'&&/^(service|svc) pulse$/.test(spec)){
+  f.describe=true
+  return 'Name:          pulse\nNamespace:     default\nSelector:      app='+(s.id===27?'pulses':'pulse')+'\nPort:          80/TCP\nTargetPort:    8000/TCP\nEndpoints:     '+(s.id===27?'<none>':'10.244.0.4:8000,10.244.0.5:8000')
+ }
+ if(cmd==='scale'&&/\b(deployment|deploy) pulse\b/.test(spec)){
+  const replicas=Number(flagValue(a,'--replicas'))
+  if(!Number.isInteger(replicas)||replicas<1||replicas>5)fail('Укажи --replicas от 1 до 5 в этом тренажёре.')
+  s.pods=replicas;f.scale=false
+  return 'deployment.apps/pulse scaled'
+ }
+ if(cmd==='rollout'&&/\b(deployment|deploy) pulse\b/.test(spec)){
+  if(a[0]==='history'){
+   if(!s.undone)f.history=true
+   return 'deployment.apps/pulse\nREVISION  CHANGE-CAUSE\n1         Release v1\n2         Release v2'+(s.undone?'\n3         Rollback to v1':'')
+  }
+  if(a[0]==='undo'){
+   if(!f.history)fail('Сначала проверь историю ревизий перед откатом.')
+   if(s.undone)fail('Откат уже выполнен. Проверь статус обновления.')
+   if(flagValue(a,'--to-revision')&&!['0','1'].includes(flagValue(a,'--to-revision')))fail('Выбери рабочую ревизию.')
+   s.undone=true;return 'deployment.apps/pulse rolled back'
+  }
+  if(a[0]==='status'){
+   f.rollback=s.undone
+   return failed?'Waiting for deployment "pulse" rollout to finish…':'deployment "pulse" successfully rolled out'
+  }
+ }
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+function perform(s,[cmd,...a],stdin){
+ if(cmd==='help'||cmd==='man'){
+  const current=lessons[s.id].group
+  return 'Симулятор · '+modules[current]+'\n'+reference[current].map(([example,d])=>example+'   —   '+d).join('\n')+'\nclear · history · pwd · ls · cd · echo · whoami'
+ }
+ if(cmd==='clear'){s.clear=true;return ''}
+ if(cmd==='history')return s.history.map((v,i)=>(i+1)+'  '+v).join('\n')
+ const u=utility(s,cmd,a,stdin)
+ if(u!==undefined)return u
+ const g=lessons[s.id].group
+ let out
+ if(g===1||cmd==='curl'&&g===3)out=network(s,cmd,a)
+ if(cmd==='git'&&(g===2||g===4))out=git(s,a)
+ if(cmd==='docker'&&g===3)out=docker(s,a)
+ if(cmd==='docker-compose'&&g===3)out=docker(s,['compose',...a])
+ if(cmd==='glab'&&g===4)out=glab(s,a)
+ if((cmd==='kubectl'||cmd==='k')&&g===5)out=kube(s,a)
+ if(out!==undefined)return out
+ fail('Команда или её параметры недоступны в этом модуле. Введи help для списка поддерживаемых примеров.')
+}
+function run(s,raw,initial=false){
+ s.clear=false;s.notice=''
+ if(!initial&&raw.trim()){s.history=[...s.history,raw].slice(-60)}
+ let result=[],input=null
+ try{
+  if(raw.length>500)fail('Слишком длинная команда. Введи не более 500 символов.')
+  const commands=parse(raw)
+  if(commands.length>12)fail('Раздели команду на несколько шагов.')
+  for(let i=0;i<commands.length;i++){
+   let {parts,op}=commands[i]
+   const data=perform(s,parts,input)
+   if(data.length>60000)fail('Слишком большой вывод для учебной среды.')
+   input=null
+   if(op==='|'){input=data;continue}
+   if(op==='>'||op==='>>'){
+    const target=commands[++i]
+    if(!target||target.parts.length!==1||!['','&&',';'].includes(target.op))fail('После > нужно указать один файл.')
+    write(s,target.parts[0],data,op==='>>')
+   }else if(data)result.push(data)
+  }
+  const out=result.join('\n')
+  if(!initial&&!s.clear){
+   s.last=out
+   s.lastOps=commands.map(c=>c.parts[0])
+   s.lastFiles=commands.flatMap(c=>c.parts.slice(1).map(x=>path(s,x)))
+  }
+  return {out,clear:s.clear,notice:s.notice}
+ }catch(e){s.last='';return {out:[...result,e.message].join('\n'),error:true}}
+}
+function initialSession(i){
+ const s=fresh(i),cmd=intro[i],p=prompt(s)
+ const {out}=run(s,cmd,true)
+ s.flags={};s.history=[];s.last=''
+ return {s,entries:[{p,cmd,out}]}
+}
+function verify(s){
+ const f=s.flags, k=lessons[s.id].key, query=s.history.length>0, out=s.last
+ if(!query)return 'Введи команду в терминале и нажми Enter. Для начала можно открыть подсказку.'
+ const fromLog=s.lastOps?.some(c=>['tail','cat','awk','grep','head'].includes(c))&&s.lastFiles?.includes(LOGS+'/access.log')&&!s.lastOps.includes('echo')
+ const row=f[k]
+ const rules={
+  tail:[fromLog&&out===lines(access).slice(-10).join('\n'),'Последний вывод должен содержать ровно 10 последних строк access.log в исходном порядке.'],
+  filter:[fromLog&&out===errors,'Нужны все строки с кодом 503. Проверь, не попало ли в результат время 503ms.'],
+  count:[fromLog&&out.trim()===String(lines(errors).length)&&s.lastOps.some(c=>['wc','grep','awk'].includes(c)),'Выведи одно число через подсчёт совпадений в файле.'],
+  report:[s.files[REPORT]===errors,!dir(s,LOGS+'/reports')?'Сначала создай каталог reports рядом с журналом.':'Сверь содержимое reports/errors.log с выборкой по четвёртому полю.'],
+  mode:[f.listed&&s.modes[REPORT]==='600',s.modes[REPORT]==='600'?'Права выставлены. Проверь их через ls -l.':'Нужен режим rw------- у reports/errors.log.'],
+  addr:[row,'Убедись, что в выводе есть IPv4-адрес eth0.'],route:[row,'Покажи таблицу маршрутов со строкой default.'],
+  dns:[row,'Узнай адрес api.internal по имени. Проверь написание имени.'],sockets:[row,'Проверь четыре ключа — слушающие сокеты, TCP, числа и процессы.'],
+  http:[row,'Нужен ответ с HTTP-заголовками и телом. Проверь адрес, путь и регистр ключа.'],
+  status:[row,'Посмотри состояние рабочей папки вместе с именем ветки.'],branch:[s.branch==='fix/health','Активной должна стать ветка fix/health.'],
+  stage:[row&&s.staged,s.staged?'Теперь выведи изменения в индексе.':'Сначала помести config.json в индекс.'],
+  commit:[row&&s.committed,s.committed?'Осталось проверить историю в кратком формате.':'Нужен коммит с сообщением в ветке исправления.'],
+  merge:[row&&s.branch==='main','Слияние нужно выполнить в main из fix/health.'],
+  containers:[row,'Покажи и работающие, и остановленные контейнеры.'],dlogs:[s.lastOps?.includes('docker')&&out===lines(log).slice(-5).join('\n'),'Выведи лишь пять последних строк журнала api.'],
+  build:[s.images.includes('pulse:v1'),'Проверь, что образ получил тег pulse:v1.'],
+  run:[s.containers.pulse?.image==='pulse:v1'&&s.containers.pulse?.port==='127.0.0.1:8080:8000','Проверь имя и порядок портов. Если имя занято, перезапусти задание.'],
+  compose:[s.compose&&row,s.compose?'Проверь состояние сервисов именно через Compose.':'Подними проект в фоновом режиме.'],
+  yaml:[f.hidden&&f.ciRead,!f.hidden?'Сначала выведи скрытые файлы в папке проекта.':'Посмотри содержимое .gitlab-ci.yml.'],
+  lint:[row,'Добавь флаг симуляции создания пайплайна к проверке YAML.'],pipeline:[row,'Покажи статус пайплайна текущей ветки.'],
+  trace:[row,'Прочитай журнал test через GitLab CLI.'],retry:[row,s.retried?'Осталось проверить новый статус.':'Повтори упавшее задание.'],
+  pods:[row,'Примени селектор app=pulse при получении списка Pod.'],klogs:[row,'Нужны логи именно pulse-b7.'],
+  describe:[row,'Выполни описание Service с именем pulse.'],scale:[s.pods===3&&row,s.pods===3?'Проверь результат через список Pod.':'Укажи три реплики для deployment/pulse.'],
+  rollback:[f.history&&s.undone&&row,!f.history?'Сначала изучи историю Deployment.':s.undone?'Осталось посмотреть статус обновления.':'Верни предыдущую рабочую ревизию.']
+ }
+ return rules[k][0]?'':rules[k][1]
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+
+const lab=document.createElement('div')
+lab.id='lab';lab.hidden=true;lab.innerHTML=window.pulseView;document.body.appendChild(lab)
+const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q))
+const escape=str=>String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const rich=str=>escape(str).replace(/~([^~]+)~/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+const cmd=$('#command'), term=$('#console'),modal=$('#modal'),body=$('#modalBody')
+const PREFIX='pulse-academy-v1.'
+let ephemeral={},storage=true
+function readSaved(key,def){
+ try{return JSON.parse(localStorage.getItem(PREFIX+key)??'null')??def}catch{storage=false;return ephemeral[key]??def}
+}
+function save(key,value){
+ ephemeral[key]=value
+ try{localStorage.setItem(PREFIX+key,JSON.stringify(value))}
+ catch{if(storage)toast('Хранилище браузера недоступно. Прогресс останется только до перезагрузки.');storage=false}
+}
+let current=readSaved('current',0)
+if(!Number.isInteger(current)||!lessons[current])current=0
+let lesson,session,tab,showHints=false,refGroup=0,historyIndex=0,pending='',expanded=new Set([lessons[current].group]),toastTimer
+const saved=readSaved('completed',[]);let solved=new Set(Array.isArray(saved)?saved.filter(v=>Number.isInteger(v)&&lessons[v]):[])
+const totalXP=()=>lessons.reduce((t,l)=>t+(solved.has(l.id)?l.xp:0),0)
+const totalIn=n=>lessons.filter(l=>l.group===n&&solved.has(l.id)).length
+function toast(text){
+ const t=$('#toast');t.hidden=false;t.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)
+}
+function keep(){
+ session.entries=session.entries.slice(-45)
+ session.draft=cmd.value
+ save('task.'+current,session)
+}
+function focusInput(){cmd.focus({preventScroll:true});term.scrollTop=term.scrollHeight}
+function centerCurrent(){
+ const list=$('.sidebody'),active=$('.lesson.active')
+ if(!active)return
+ const {top,bottom}=active.getBoundingClientRect(),box=list.getBoundingClientRect()
+ if(top<box.top||bottom>box.bottom)list.scrollTop+=top-box.top-list.clientHeight*.35
+}
+function menu(flag){
+ document.body.classList.toggle('menu-open',flag)
+ $('#mobileMenu').setAttribute('aria-expanded',String(flag))
+ if(flag){centerCurrent();$('#closeNav').focus({preventScroll:true})}
+}
+function stats(){
+ const n=solved.size,pct=Math.round(n*100/lessons.length)
+ $('#counter').textContent=n+' из 30 заданий'
+ $('#pct').textContent=pct+'%'
+ $('#progress').style.width=pct+'%'
+ $('#xpNum').textContent=totalXP()+' XP'
+ $('#course').innerHTML=modules.map((m,i)=>{
+  const count=totalIn(i),open=expanded.has(i)
+  return '<div class="module"><button data-module="'+i+'" class="modulehead" aria-controls="group'+i+'" aria-expanded="'+open+'">'+tech(i)+escape(m)+'<span class="count '+(count===5?'full':'')+'">'+count+'/5</span>'+icon('down',17)+'</button><div class="lessons" id="group'+i+'" '+(open?'':'hidden')+'>'+
+    lessons.filter(l=>l.group===i).map(l=>{
+      const active=l.id===current,passed=solved.has(l.id)
+      return '<button class="lesson '+(active?'active':'')+'" data-lesson="'+l.id+'" '+(active?'aria-current="step"':'')+'><i aria-label="'+(passed?'Выполнено':'')+'" class="node '+(passed?'passed':'')+'">'+(passed?icon('check',12):'')+'</i>'+l.title+'</button>'
+    }).join('')+'</div></div>'
+ }).join('')
+}
+function head(){
+ $('#modName').textContent=modules[lesson.group]
+ $('#lessonNum').textContent='Задание '+(current%5+1)+' из 5'
+ $('#title').textContent=lesson.title
+ const lev=lesson.level
+ $('#meta').innerHTML='<span><i class="bars '+['easy','medium','hard'][lev]+'"><b></b><b></b><b></b></i>'+levels[lev]+'</span><span>'+icon('time',17)+lesson.min+' мин</span><span class="reward">'+icon('bolt',17)+'+'+lesson.xp+' XP</span>'+(solved.has(current)?'<span class="finished">'+icon('checkcircle',16)+'Пройдено</span>':'')
+ document.title=lesson.title+' · DevOps Academy'
+}
+function selectTab(name){
+ tab=name
+ for(const el of $$('#tabs button')){
+  const active=el.id===name
+  el.classList.toggle('on',active);el.setAttribute('aria-selected',active);el.tabIndex=active?0:-1
+ }
+ $('#description').setAttribute('aria-labelledby',name)
+ $('#description').innerHTML=rich(lesson[name])
+}
+function hint(open){
+ showHints=open
+ $('#tip').hidden=!open
+ $('#hint').setAttribute('aria-expanded',open)
+ if(open)$('#tip').innerHTML='<div class="tipTitle">С чего начать</div>'+rich(lesson.hint)+'<details><summary>Показать решение</summary>'+
+ lesson.answer.split('\n').map((c,i)=>'<div class="step"><code>'+escape(c)+'</code><button data-step="'+i+'">Вставить</button></div>').join('')+'</details>'
+}
+function symbol(path){
+ return '<span class="userhost">student@devops</span><span>:</span><span class="path">'+escape(path)+'</span><span class="dollar">$&nbsp;</span>'
+}
+function printEntry(v){
+ let html=escape(v.out)
+ if(v.cmd.startsWith('ls'))html=html.replace(/(\S+\.log|\.gitlab-ci\.yml|[^ ]+\.json|Dockerfile|compose\.yaml|reports)(?=\s|$)/g,'<span class="fname">$1</span>')
+ return '<div class="entry"><div class="echo">'+symbol(v.p)+escape(v.cmd)+'</div>'+(v.out?'<div class="out '+(v.error?'err':'')+'">'+html+'</div>':'')+(v.notice?'<div class="outputnote">'+escape(v.notice)+'</div>':'')+'</div>'
+}
+function terminal(){
+ $('#output').innerHTML=session.entries.map(printEntry).join('')
+ $('#prompt').innerHTML=symbol(prompt(session.s))
+ historyIndex=session.s.history.length
+ pending=''
+ term.scrollTop=term.scrollHeight
+}
+function actionLabel(){
+ const done=session.s.done
+ $('#check').innerHTML=done?(solved.size===30?icon('cup')+'Итоги курса':'Следующее задание'):icon('checkcircle',20)+'Проверить'
+}
+function result(message='',success=false,newXP=0){
+ const box=$('#feedback')
+ box.hidden=!message
+ box.className=success?'ok':''
+ box.innerHTML=message?(icon(success?'checkcircle':'info',20)+'<div>'+(success?'<b>Задание выполнено'+(newXP?' · +'+newXP+' XP':'')+'</b>':'')+escape(message)+'</div>'):''
+}
+function openLesson(n,reset=false,first=false){
+ if(!first&&!reset&&session)keep()
+ current=n;lesson=lessons[n]
+ session=reset?initialSession(n):readSaved('task.'+n,null)||initialSession(n)
+ if(!session.s||session.s.id!==n||!Array.isArray(session.s.history)||!Array.isArray(session.entries)||!session.entries.every(item=>item&&typeof item.cmd==='string'&&typeof item.out==='string'))session=initialSession(n)
+ expanded=new Set([lesson.group])
+ menu(false)
+ save('current',n);stats();head();draw($('#vista'),lesson.group)
+ selectTab('task');hint(false)
+ cmd.value=session.draft||''
+ terminal();actionLabel();result(session.s.done?lesson.why:'',true)
+ if(reset)keep()
+ if(!first)window.scrollTo(0,0)
+ if(window.matchMedia && window.matchMedia('(pointer:fine)').matches)focusInput()
+ requestAnimationFrame(()=>{centerCurrent();term.scrollTop=term.scrollHeight})
+}
+function execute(){
+ const raw=cmd.value.trim()
+ if(!raw){focusInput();return}
+ const p=prompt(session.s)
+ const r=run(session.s,raw)
+ if(r.clear)session.entries=[]
+ else session.entries.push({p,cmd:raw,...r})
+ cmd.value=''
+ if(!session.s.done)result()
+ keep();terminal();focusInput()
+}
+function check(){
+ if(document.body.classList.contains('expanded'))zoom(false)
+ if(session.s.done){
+   if(solved.size===30){popup('awards');return}
+   const next=lessons.find(l=>l.id>current&&!solved.has(l.id))||lessons.find(l=>!solved.has(l.id))
+   openLesson(next.id);return
+ }
+ if(cmd.value.trim())execute()
+ const msg=verify(session.s)
+ if(msg){result(msg);focusInput()}
+ else{
+   const award=solved.has(current)?0:lesson.xp
+   session.s.done=true
+   solved.add(current);save('completed',[...solved]);keep()
+   stats();head();actionLabel();hint(false);result(lesson.why,true,award)
+   if(totalIn(lesson.group)===5&&award)toast('Достижение получено · '+trophies[lesson.group])
+ }
+ $('#actions').scrollIntoView({block:'nearest',behavior:'instant'})
+}
+function clear(){
+ session.entries=[];terminal();keep();focusInput()
+}
+function insert(text){
+ if(modal.open)modal.close()
+ cmd.value=text
+ $('#line').scrollIntoView({block:'nearest'})
+ focusInput();cmd.setSelectionRange(text.length,text.length)
+ keep()
+}
+function complete(){
+ const before=cmd.value.slice(0,cmd.selectionStart),after=cmd.value.slice(cmd.selectionEnd),frag=before.split(/\s/).pop()
+ if(!frag)return
+ const files=[...Object.keys(session.s.files),...session.s.dirs].filter(p=>p.startsWith(session.s.cwd+'/')).map(p=>p.slice(session.s.cwd.length+1))
+ const names=reference[lesson.group].flatMap(([s])=>s.split(' '))
+ const pool=[...new Set(['echo','awk','cat','tail','grep','head','history','help','pwd','ls','mkdir','chmod','clear','cd','git','docker','glab','kubectl',...names,...files])]
+ let found=pool.filter(x=>x.startsWith(frag)&&x!==frag)
+ if(found.length===1){
+  cmd.value=before.slice(0,-frag.length)+found[0]+after
+  const p=cmd.value.length-after.length;cmd.setSelectionRange(p,p)
+ }else if(found.length)toast(found.slice(0,7).join('   ·   '))
+ else toast('Нет подходящих продолжений')
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+function zoom(flag){
+ document.body.classList.toggle('expanded',flag)
+ const b=$('#expand')
+ b.innerHTML=icon(flag?'min':'max',18)
+ b.title=flag?'Свернуть терминал (Esc)':'Развернуть терминал';b.setAttribute('aria-label',b.title)
+ focusInput()
+}
+function commandKey(e){
+ const k=e.key,ctrl=e.ctrlKey||e.metaKey
+ if(k==='Enter'&&ctrl){e.preventDefault();check();return}
+ if(ctrl&&k.toLowerCase()==='l'){e.preventDefault();clear();return}
+ if(k==='Tab'&&!e.shiftKey&&cmd.value.trim()){e.preventDefault();complete();return}
+ if(!['ArrowUp','ArrowDown'].includes(k))return
+ e.preventDefault()
+ const arr=session.s.history
+ if(historyIndex===arr.length)pending=cmd.value
+ historyIndex=Math.max(0,Math.min(arr.length,historyIndex+(k==='ArrowUp'?-1:1)))
+ cmd.value=arr[historyIndex]??pending
+ cmd.setSelectionRange(cmd.value.length,cmd.value.length)
+}
+const profileBlock=()=>'<div class="statbox"><span class="avatarBig">'+avatar+'</span><div><b>'+(solved.size===30?'Курс пройден':solved.size>=20?'Инженер DevOps':solved.size>=10?'Практикант':'Стажёр')+'</b><br>'+solved.size+' из 30 заданий · '+totalXP()+' XP</div></div><div class="track"><div style="width:'+solved.size*100/30+'%"></div></div>'
+const buttons=(ok,label,cancel='Отмена')=>'<div class="buttons"><button class="secondary" data-action="dismiss">'+cancel+'</button><button class="primary" data-action="'+ok+'">'+label+'</button></div>'
+function renderReference(group){
+ refGroup=group
+ body.innerHTML='<div class="selector">'+modules.map((m,i)=>'<button data-ref="'+i+'" class="'+(i===group?'selected':'')+'">'+m+'</button>').join('')+'</div><label class="filter">'+icon('search',17)+'<input type="search" aria-label="Поиск по командам" placeholder="Поиск по командам"></label><div id="examples"></div>'
+ const fill=(q='')=>{
+  $('#examples').innerHTML=reference[group].map(([ex,d],i)=>(ex+' '+d).toLowerCase().includes(q.toLowerCase())?'<div class="example"><div><code>'+escape(ex)+'</code><span>'+escape(d)+'</span></div>'+(lesson.group===group?'<button data-example="'+i+'">Вставить</button>':'')+'</div>':'').join('')||'<p>Совпадений нет. Попробуй другое слово.</p>'
+ }
+ fill()
+ $('.filter input').oninput=e=>fill(e.target.value.trim())
+ if(lesson.group!==group)body.insertAdjacentHTML('beforeend','<div class="buttons"><button class="primary" data-action="go-group">Открыть модуль</button></div>')
+}
+function popup(kind){
+ let markup='',title='',ico=''
+ menu(false)
+ if(kind==='help'){
+   title='Как пользоваться';ico='help'
+   markup='<p><a class="quicklink" href="#quick">Разминка из 30 карточек</a></p><p>Выбери задание в программе курса. У каждого задания своя учебная среда. Вкладка «Теория» объясняет команды, а «Подсказка» помогает сделать первый шаг.</p><h3>Терминал</h3><p>Нажми на строку после знака <code>$</code>, введи команду и нажми <kbd>Enter</kbd>. На телефоне нажми кнопку ввода справа. Для нескольких команд повтори это по очереди. В конце нажми «Проверить».</p><h3>Быстрые команды</h3><p><code>help</code> — список примеров для этого модуля.<br><kbd>↑</kbd> и <kbd>↓</kbd> — история команд.<br><kbd>Tab</kbd> — дополнить начало команды.<br><kbd>Ctrl + L</kbd> — очистить вывод.<br><kbd>Ctrl + Enter</kbd> — проверить решение.<br><kbd>Esc</kbd> — выйти из полноэкранного терминала.</p><h3>Границы симулятора</h3><p>Поддерживается часть команд Bash и инструментов курса. Адреса, контейнеры, пайплайны и кластер учебные. Команды обрабатываются в браузере. Не вводи пароли или рабочие данные.</p><h3>Прогресс</h3><p>Баллы начисляются за первое успешное решение. Результаты и команды сохраняются в этом браузере. Очистка данных сайта удалит их.</p>'
+ }else if(kind==='reference'){title='Справочник команд';ico='book';renderReference(lesson.group)}
+ else if(kind==='awards'){
+  title='Достижения';ico='cup'
+  markup=profileBlock()+'<h3>Значки модулей</h3><p>Пройди все пять заданий модуля, чтобы получить его значок.</p>'+modules.map((m,i)=>'<div class="ach '+(totalIn(i)===5?'won':'')+'">'+tech(i,28)+'<div><strong>'+trophies[i]+'</strong><span>'+m+' · '+totalIn(i)+' из 5</span></div>'+icon(totalIn(i)===5?'cup':'badge',23)+'</div>').join('')+(solved.size===30?'<h3>Все 30 заданий выполнены!</h3><p>Для повторения выбери задание и нажми «Начать заново». Полученные баллы сохранятся.</p>':'')
+ }else if(kind==='profile'){
+   title='Твой профиль';ico='person'
+   markup=profileBlock()+'<h3>Прогресс курса</h3><p>'+(storage?'Результаты сохраняются в этом браузере. Для повторной тренировки можно перезапустить отдельное задание.':'Хранилище браузера недоступно. Результаты сохраняются только до перезагрузки.')+'</p><div class="buttons"><button class="secondary" data-action="confirm-all">Сбросить прогресс</button><button class="primary" data-action="awards">Достижения</button></div>'
+ }else if(kind==='restart'){
+   title='Начать задание заново?';ico='rotate';markup='<p>Вернуть исходные файлы и очистить команды в задании «'+lesson.title+'»? Пройденные задания и баллы сохранятся.</p>'+buttons('redo','Начать заново')
+ }else if(kind==='confirm-all'){
+   title='Сбросить весь прогресс?';ico='rotate';markup='<p>История терминала, результаты всех заданий, достижения и XP в этом браузере будут удалены. Отменить это действие нельзя.</p>'+buttons('reset','Сбросить всё')
+ }else return
+ $('#modalTitle').innerHTML=icon(ico,22)+title
+ if(markup)body.innerHTML=markup
+ if(!modal.open){if(modal.showModal)modal.showModal();else modal.setAttribute('open','')}
+ modal.scrollTop=0;$('#dismiss').focus({preventScroll:true})
+}
+function handleAction(action){
+ switch(action){
+  case 'practice':menu(false);window.scrollTo(0,0);selectTab('task');break
+  case 'hint':hint(!showHints);break
+  case 'dismiss':modal.close();break
+  case 'redo':modal.close();openLesson(current,true);break
+  case 'reset':
+   modal.close();solved.clear()
+   for(let i=0;i<30;i++){delete ephemeral['task.'+i];try{localStorage.removeItem(PREFIX+'task.'+i)}catch{}}
+   save('completed',[]);openLesson(0,true);toast('Прогресс сброшен');break
+  case 'go-group':modal.close();openLesson(lessons.find(l=>l.group===refGroup&&!solved.has(l.id))?.id??refGroup*5);break
+  default:popup(action)
+ }
+}
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseFilesOK=window.pulseLoaded===15;
+if(window.pulseFilesOK)window.pulseReady(function(){
+ const css=document.createElement('style');css.textContent=window.pulseStyles;document.head.appendChild(css)
+ const box=$('#q'),oldStyle=$('#mini')
+ try{
+  box.hidden=true;oldStyle.disabled=true;lab.hidden=false
+$$('[data-i]').forEach(x=>x.innerHTML=icon(x.dataset.i))
+$('#avatar').innerHTML=avatar
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const d=button.dataset
+ if(d.action)handleAction(d.action)
+ if(d.module!==undefined){
+  const n=+d.module,open=!expanded.has(n)
+  if(open)expanded.add(n);else expanded.delete(n)
+  button.setAttribute('aria-expanded',open)
+  $('#group'+n).hidden=!open
+  if(open)$('#group'+n).scrollIntoView({block:'nearest'})
+ }
+ if(d.lesson!==undefined)openLesson(+d.lesson)
+ if(d.step!==undefined)insert(lesson.answer.split('\n')[+d.step])
+ if(d.example!==undefined)insert(reference[refGroup][+d.example][0])
+ if(d.ref!==undefined)renderReference(+d.ref)
+})
+$('#mobileMenu').onclick=()=>menu(true)
+$('#closeNav').onclick=$('#cover').onclick=()=>menu(false)
+$('#task').onclick=()=>selectTab('task')
+$('#theory').onclick=()=>selectTab('theory')
+$('#tabs').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();selectTab(tab==='task'?'theory':'task');$('#'+tab).focus()}}
+$('#line').onsubmit=e=>{e.preventDefault();execute()}
+term.addEventListener('click',e=>{if(!e.target.closest('button,input')&&!window.getSelection().toString())focusInput()})
+cmd.onkeydown=commandKey
+$('#clear').onclick=clear
+$('#check').onclick=check
+$('#expand').onclick=()=>zoom(!document.body.classList.contains('expanded'))
+$('#dismiss').onclick=()=>modal.close()
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!modal.open){
+  if(document.body.classList.contains('expanded'))zoom(false)
+  else if(document.body.classList.contains('menu-open'))menu(false)
+  else if(showHints)hint(false)
+ }
+})
+window.addEventListener('pagehide',keep)
+if(document.fonts)document.fonts.ready.then(()=>{term.scrollTop=term.scrollHeight})
+openLesson(current,false,true)
+if(typeof ResizeObserver==='function'){
+ let bannerWidth=0
+ const observer=new ResizeObserver(([entry])=>{
+   const w=entry.contentRect.width
+   if(w!==bannerWidth){bannerWidth=w;draw($('#vista'),lesson.group)}
+ })
+ observer.observe($('#hero'))
+}
+if(!storage)toast('Сохранение недоступно. Используй обычное окно браузера.')
+
+  window.scrollTo(0,0)
+  lab.addEventListener('click',function(e){
+  if(!e.target.closest('.quicklink'))return
+  e.preventDefault();modal.close();keep()
+  lab.hidden=true;css.disabled=true;oldStyle.disabled=false;box.hidden=false
+  const back=$('#openLab')
+  back.textContent='К терминалу →';back.href='#';$('#info').textContent='Разминка · Ответы проверяются на этом устройстве'
+  back.onclick=function(ev){ev.preventDefault();box.hidden=true;oldStyle.disabled=true;css.disabled=false;lab.hidden=false;window.scrollTo(0,0);focusInput()}
+  window.scrollTo(0,0)
+ })
+ }catch(e){css.remove();lab.hidden=true;oldStyle.disabled=false;box.hidden=false;throw e}
+});
+;window.pulseLoaded++;
+</script>
+
+</body></html>
