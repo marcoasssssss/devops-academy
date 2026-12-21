@@ -72,7 +72,7 @@ function selectTab(name){
   el.classList.toggle('on',active);el.setAttribute('aria-selected',active);el.tabIndex=active?0:-1
  }
  $('#description').setAttribute('aria-labelledby',name)
- $('#description').innerHTML=rich(lesson[name])
+ $('#description').innerHTML=rich(lesson[name])+(name==='theory'?'<a class="readMore" href="#theory/'+(current+1)+'">'+icon('book',17)+'Читать полный разбор'+icon('arrow',17)+'</a>':'')
 }
 function hint(open){
  showHints=open
@@ -138,7 +138,7 @@ function check(){
  if(session.s.done){
    if(solved.size===30){popup('awards');return}
    const next=lessons.find(l=>l.id>current&&!solved.has(l.id))||lessons.find(l=>!solved.has(l.id))
-   openLesson(next.id);return
+   academy.go('practice/'+(next.id+1));return
  }
  if(cmd.value.trim())execute()
  const msg=verify(session.s)
@@ -157,6 +157,7 @@ function clear(){
 }
 function insert(text){
  if(modal.open)modal.close()
+ if($('#shell').hidden)academy.go('practice/'+(current+1))
  cmd.value=text
  $('#line').scrollIntoView({block:'nearest'})
  focusInput();cmd.setSelectionRange(text.length,text.length)

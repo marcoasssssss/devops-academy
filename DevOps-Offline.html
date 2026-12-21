@@ -116,7 +116,7 @@ window.pulseStyles += "box{display:flex;align-items:center;gap:15px}\n.statbox .
 </script>
 <script>
 'use strict';
-window.pulseView = "\n  <header id=\"top\">\n    <div class=\"brandbox\">\n      <button id=\"mobileMenu\" class=\"iconbtn\" data-i=\"menu\" aria-label=\"Программа курса\" aria-controls=\"sidebar\" aria-expanded=\"false\"></button>\n      <button class=\"brand\" data-action=\"practice\" aria-label=\"DevOps Academy — к практике\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0iI2ZmODA0NyIvPjxwYXRoIGQ9Im04IDEwIDggOC04IDhtMTEtMWg5IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzE0MTUiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K\" alt=\"\" width=\"34\" height=\"34\"><span>DevOps <span>Academy</span></span></button>\n    </div>\n    <nav id=\"nav\" aria-label=\"Основное меню\">\n      <button class=\"current\" data-action=\"practice\"><i data-i=\"lab\"></i>Практика</button>\n      <button data-action=\"reference\"><i data-i=\"book\"></i>Справочник</button>\n      <button data-action=\"awards\"><i data-i=\"cup\"></i>Достижения</button>\n    </nav>\n    <div id=\"account\">\n      <button id=\"xp\" data-action=\"awards\" aria-label=\"Опыт и достижения\"><i data-i=\"bolt\"></i><b id=\"xpNum\">0 XP</b></button>\n      <span class=\"vsep\"></span>\n      <button id=\"profile\" data-action=\"profile\" aria-label=\"Твой профиль\"><span id=\"avatar\"></span><i data-i=\"down\"></i></button>\n    </div>\n  </header>\n  <div id=\"shell\">\n    <button id=\"cover\" aria-label=\"Закрыть меню\"></button>\n    <aside id=\"sidebar\" aria-label=\"Программа курса\">\n      <div id=\"sidebarTop\">\n        <div class=\"sidehead\"><h2>Программа курса</h2><button class=\"iconbtn\" id=\"closeNav\" data-i=\"close\" aria-label=\"Закрыть программу\"></button></div>\n        <div class=\"stat\"><span id=\"counter\"></span><b id=\"pct\"></b></div>\n        <div class=\"track\"><div id=\"progress\"></div></div>\n      </div>\n      <div class=\"sidebody\"><div id=\"course\"></div></div>\n      <div id=\"utilities\">\n        <button data-action=\"reference\"><i data-i=\"book\"></i>Справочник</button>\n        <button data-action=\"awards\"><i data-i=\"cup\"></i>Достижения</button>\n        <button data-action=\"help\"><i data-i=\"help\"></i>Как пользоваться</button>\n      </div>\n    </aside>\n    <main>\n      <div id=\"work\">\n        <section id=\"hero\">\n          <canvas id=\"vista\" width=\"528\" height=\"104\" aria-hidden=\"true\"></canvas>\n          <div class=\"shade\"></div>\n          <div class=\"heroinfo\">\n            <div class=\"crumb\"><span id=\"modName\"></span><span class=\"divide\">/</span><span id=\"lessonNum\"></span></div>\n            <h1 id=\"title\"></h1>\n            <div id=\"meta\"></div>\n          </div>\n        </section>\n        <section id=\"instructions\">\n          <div class=\"bar\">\n            <div id=\"tabs\" role=\"tablist\" aria-label=\"Условия\">\n              <button id=\"task\" type=\"button\" class=\"on\" aria-selected=\"true\" role=\"tab\" aria-controls=\"description\"><i data-i=\"task\"></i>Задание</button>\n              <button id=\"theory\" type=\"button\" aria-selected=\"false\" role=\"tab\" aria-controls=\"description\"><i data-i=\"book\"></i>Теория</button>\n            </div>\n            <button id=\"hint\" data-action=\"hint\" aria-expanded=\"false\" aria-controls=\"tip\"><i data-i=\"light\"></i><span>Подсказка</span></button>\n          </div>\n          <div id=\"description\" role=\"tabpanel\" aria-labelledby=\"task\"></div>\n          <div id=\"tip\" hidden></div>\n        </section>\n        <section id=\"terminal\" aria-label=\"Учебный терминал\">\n          <div id=\"termbar\">\n            <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n            <b>Терминал</b><span class=\"bash\">bash</span>\n            <div class=\"termtools\">\n              <button id=\"clear\" class=\"iconbtn\" data-i=\"trash\" title=\"Очистить терминал (Ctrl+L)\" aria-label=\"Очистить терминал\"></button>\n              <button id=\"expand\" class=\"iconbtn\" data-i=\"max\" title=\"Развернуть терминал\" aria-label=\"Развернуть терминал\"></button>\n            </div>\n          </div>\n          <div id=\"console\">\n            <div id=\"output\" role=\"log\" aria-live=\"polite\"></div>\n            <form id=\"line\" autocomplete=\"off\">\n              <span id=\"prompt\"></span>\n              <span class=\"editor\"><input type=\"text\" name=\"command\" id=\"command\" aria-label=\"Команда терминала\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" autocorrect=\"off\" maxlength=\"500\" enterkeyhint=\"go\" placeholder=\" \"><i></i></span>\n              <button type=\"submit\" id=\"send\" class=\"iconbtn\" data-i=\"back\" aria-label=\"Выполнить команду\"></button>\n            </form>\n          </div>\n          <div class=\"helpkeys\">\n            <span><kbd>Enter</kbd> Выполнить</span>\n            <span><kbd>↑</kbd><kbd>↓</kbd> История</span>\n            <span><kbd>Tab</kbd> Дополнить</span>\n            <button data-action=\"help\"><i data-i=\"info\"></i>Симулятор</button>\n          </div>\n        </section>\n        <div id=\"feedback\" aria-live=\"polite\" hidden></div>\n        <div id=\"actions\">\n          <button id=\"restart\" class=\"quiet\" data-action=\"restart\"><i data-i=\"rotate\"></i><span>Начать заново</span></button>\n          <button id=\"check\" class=\"primary\"></button>\n        </div>\n      </div>\n    </main>\n  </div>\n  <dialog id=\"modal\" aria-labelledby=\"modalTitle\">\n    <div class=\"dialogHead\"><h2 id=\"modalTitle\"></h2><button id=\"dismiss\" class=\"iconbtn\" data-i=\"close\" aria-label=\"Закрыть\"></button></div>\n    <div id=\"modalBody\"></div>\n  </dialog>\n  <div id=\"toast\" role=\"status\" hidden></div>\n  ";
+window.pulseView = "\n  <header id=\"top\">\n    <div class=\"brandbox\">\n      <button id=\"mobileMenu\" class=\"iconbtn\" data-i=\"menu\" aria-label=\"Программа курса\" aria-controls=\"sidebar\" aria-expanded=\"false\"></button>\n      <button class=\"brand\" data-route=\"home\" aria-label=\"DevOps Academy — на главную\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0iI2ZmODA0NyIvPjxwYXRoIGQ9Im04IDEwIDggOC04IDhtMTEtMWg5IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzE0MTUiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K\" alt=\"\" width=\"34\" height=\"34\"><span>DevOps <span>Academy</span></span></button>\n    </div>\n    <nav id=\"nav\" aria-label=\"Основное меню\">\n      <button data-route=\"home\"><i data-i=\"home\"></i>Главная</button>\n      <button data-route=\"practice\"><i data-i=\"lab\"></i>Практика</button>\n      <button data-route=\"theory\"><i data-i=\"book\"></i>Теория</button>\n      <button data-action=\"reference\"><i data-i=\"file\"></i>Справочник</button>\n      <button data-route=\"profile\"><i data-i=\"person\"></i>Профиль</button>\n    </nav>\n    <div id=\"account\">\n      <button id=\"xp\" data-action=\"awards\" aria-label=\"Опыт и достижения\"><i data-i=\"bolt\"></i><b id=\"xpNum\">0 XP</b></button>\n      <span class=\"vsep\"></span>\n      <button id=\"profileLink\" data-route=\"profile\" aria-label=\"Твой профиль\" title=\"Открыть профиль\"><span id=\"avatar\"></span><span class=\"profileText\">Профиль</span></button>\n    </div>\n  </header>\n  <div id=\"hub\" role=\"main\" hidden></div>\n  <div id=\"shell\" hidden>\n    <button id=\"cover\" aria-label=\"Закрыть меню\"></button>\n    <aside id=\"sidebar\" aria-label=\"Программа курса\">\n      <div id=\"sidebarTop\">\n        <div class=\"sidehead\"><h2>Программа курса</h2><button class=\"iconbtn\" id=\"closeNav\" data-i=\"close\" aria-label=\"Закрыть программу\"></button></div>\n        <div class=\"stat\"><span id=\"counter\"></span><b id=\"pct\"></b></div>\n        <div class=\"track\"><div id=\"progress\"></div></div>\n      </div>\n      <div class=\"sidebody\"><div id=\"course\"></div></div>\n      <div id=\"utilities\">\n        <button data-action=\"reference\"><i data-i=\"book\"></i>Справочник</button>\n        <button data-action=\"awards\"><i data-i=\"cup\"></i>Достижения</button>\n        <button data-action=\"help\"><i data-i=\"help\"></i>Как пользоваться</button>\n      </div>\n    </aside>\n    <main>\n      <div id=\"work\">\n        <section id=\"hero\">\n          <canvas id=\"vista\" width=\"528\" height=\"104\" aria-hidden=\"true\"></canvas>\n          <div class=\"shade\"></div>\n          <div class=\"heroinfo\">\n            <div class=\"crumb\"><span id=\"modName\"></span><span class=\"divide\">/</span><span id=\"lessonNum\"></span></div>\n            <h1 id=\"title\"></h1>\n            <div id=\"meta\"></div>\n          </div>\n        </section>\n        <section id=\"instructions\">\n          <div class=\"bar\">\n            <div id=\"tabs\" role=\"tablist\" aria-label=\"Условия\">\n              <button id=\"task\" type=\"button\" class=\"on\" aria-selected=\"true\" role=\"tab\" aria-controls=\"description\"><i data-i=\"task\"></i>Задание</button>\n              <button id=\"theory\" type=\"button\" aria-selected=\"false\" role=\"tab\" aria-controls=\"description\"><i data-i=\"book\"></i>Теория</button>\n            </div>\n            <button id=\"hint\" data-action=\"hint\" aria-expanded=\"false\" aria-controls=\"tip\"><i data-i=\"light\"></i><span>Подсказка</span></button>\n          </div>\n          <div id=\"description\" role=\"tabpanel\" aria-labelledby=\"task\"></div>\n          <div id=\"tip\" hidden></div>\n        </section>\n        <section id=\"terminal\" aria-label=\"Учебный терминал\">\n          <div id=\"termbar\">\n            <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n            <b>Терминал</b><span class=\"bash\">bash</span>\n            <div class=\"termtools\">\n              <button id=\"clear\" class=\"iconbtn\" data-i=\"trash\" title=\"Очистить терминал (Ctrl+L)\" aria-label=\"Очистить терминал\"></button>\n              <button id=\"expand\" class=\"iconbtn\" data-i=\"max\" title=\"Развернуть терминал\" aria-label=\"Развернуть терминал\"></button>\n            </div>\n          </div>\n          <div id=\"console\">\n            <div id=\"output\" role=\"log\" aria-live=\"polite\"></div>\n            <form id=\"line\" autocomplete=\"off\">\n              <span id=\"prompt\"></span>\n              <span class=\"editor\"><input type=\"text\" name=\"command\" id=\"command\" aria-label=\"Команда терминала\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" autocorrect=\"off\" maxlength=\"500\" enterkeyhint=\"go\" placeholder=\" \"><i></i></span>\n              <button type=\"submit\" id=\"send\" class=\"iconbtn\" data-i=\"back\" aria-label=\"Выполнить команду\"></button>\n            </form>\n          </div>\n          <div class=\"helpkeys\">\n            <span><kbd>Enter</kbd> Выполнить</span>\n            <span><kbd>↑</kbd><kbd>↓</kbd> История</span>\n            <span><kbd>Tab</kbd> Дополнить</span>\n            <button data-action=\"help\"><i data-i=\"info\"></i>Симулятор</button>\n          </div>\n        </section>\n        <div id=\"feedback\" aria-live=\"polite\" hidden></div>\n        <div id=\"actions\">\n          <button id=\"restart\" class=\"quiet\" data-action=\"restart\"><i data-i=\"rotate\"></i><span>Начать заново</span></button>\n          <button id=\"check\" class=\"primary\"></button>\n        </div>\n      </div>\n    </main>\n  </div>\n  <dialog id=\"modal\" aria-labelledby=\"modalTitle\">\n    <div class=\"dialogHead\"><h2 id=\"modalTitle\"></h2><button id=\"dismiss\" class=\"iconbtn\" data-i=\"close\" aria-label=\"Закрыть\"></button></div>\n    <div id=\"modalBody\"></div>\n  </dialog>\n  <div id=\"toast\" role=\"status\" hidden></div>\n  ";
 ;window.pulseLoaded++;
 </script>
 <script>
@@ -1084,6 +1084,47 @@ function verify(s){
 </script>
 <script>
 'use strict';
+window.pulseStyles += ":root{--room:min(1180px,100% - var(--pad) * 2);--muted:#a9acba}\na{color:inherit;text-decoration:none}\na:focus-visible,select:focus-visible{outline:2px solid #ff985f;outline-offset:3px}\n#lab a.primary,#lab a.secondary,.textAction,.readMore{display:inline-flex;align-items:center;justify-content:center;gap:9px}\n#lab a.primary,#lab a.secondary{white-space:nowrap;transition:background .15s}\n#avatar svg{width:100%;height:100%}\n#profileLink.current #avatar{box-shadow:0 0 0 2px var(--accent)}\n#top{position:sticky;top:0;z-index:5}\n#nav [data-route=profile]{display:none}\nbody:not([data-page=practice]) #mobileMenu{display:none}\nbody:not([data-page=practice]) #top{padding-inline:max(var(--pad),(100% - 1180px)/2)}\nbody:not([data-page=practice]) .brandbox{padding-left:0;width:auto}\nbody:not([data-page=practice]) #account{margin-right:0}\nbody:not([data-page=practice]) #nav{margin-left:clamp(34px,6vw,112px)}\n#hub{width:var(--room);margin:clamp(20px,2.4vw,36px) auto 64px;line-height:1.45}\n#hub h1{font-size:clamp(2rem,3vw,2.55rem);margin:0 0 10px;letter-spacing:-.04em}\n#hub h2{font-size:clamp(1.3rem,2.3vw,1.63rem);letter-spacing:-.03em}\n#hub p{color:#b4b8c5}\n.banner,.identity{position:relative;background:#191821;border-radius:20px;overflow:hidden;isolation:isolate}\n.banner:before,.identity:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border:1px solid #ffffff16;border-radius:inherit}\n#sunset{width:95%;height:100%;position:absolute;top:0;right:0;image-rendering:pixelated;z-index:-2}\n.banner:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#191821 7%,#191821fa 22%,#191821dc 35%,#19182186 47%,#19182100 68%);z-index:-1}\n.coverText{padding:clamp(26px,3vw,40px) clamp(26px,3.55vw,48px)}\n.eyebrow,.overline,.moduleNo{display:flex;align-items:center;color:#ff9968;gap:9px;font-size:.73rem;font-weight:650;letter-spacing:1.35px;text-transform:uppercase;line-height:1.35}\n.spark{width:7px;height:7px;background:var(--accent);box-shadow:0 0 11px #ff7849b0;border-radius:1px}\n#hub .banner h1{font-size:clamp(2.2rem,3.6vw,3.24rem);margin:13px 0 11px;letter-spacing:-.044em}\n#hub .banner p{max-width:min(49%,476px);font-size:1.03rem;line-height:1.5;color:#d4d3dd;text-wrap:pretty}\n.linkRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}\n.banner .secondary{background:#282832de;border:1px solid #494752}\n.banner .secondary:hover{background:#393945}\n.sectionTitle,.blockHeading,.libraryTop,.crumbRow,.localBox,.readerFoot,.prevNext{display:flex;justify-content:space-between;align-items:center;gap:15px}\n.sectionTitle{margin:29px 0 17px}\n.overall{display:flex;align-items:center;gap:9px;font-size:.91rem;color:var(--muted)}\n.overall b{color:#fafafa}\n.overall:hover,.textAction:hover,.readMore:hover,.tileFoot a:hover{color:#ffb693}\n.overall .track{width:clamp(80px,11vw,155px);margin:0 7px 0 0}\n.tiles,.resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.tile,.pBlock,.metrics a,.chapterBlock,.contents,#quiz{border-radius:16px;border:1px solid #2e3039;background:#191a20}\n.tile{position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;transition:border-color .15s,background .15s;padding:22px 23px 15px}\n.tile:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 42% 72% at 86% 32%,var(--tone),transparent);opacity:.11}\n.tile:hover,.tile:focus-within{border-color:#61616d;background:#1d1e26}\n.tile .moduleNo{font-size:.665rem;letter-spacing:1.4px;color:#a6a8b5}\n.moduleNo svg{color:var(--green)}\n.tile h3{margin:8px 0 7px;font-size:1.46rem;line-height:1.24;letter-spacing:-.55px}\n.tile h3 a:after{content:'';position:absolute;inset:0;z-index:1}\n#hub .tile p{font-size:.92rem;max-width:70%;min-height:44px;line-height:1.45;margin-bottom:16px;text-wrap:pretty}\n.sprite{width:33%;position:absolute;right:6px;top:12px;z-index:-1}\n.tileFoot{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:13px;border-top:1px solid #ffffff12;font-size:.82rem}\n.tileFoot a,.tileFoot span{display:inline-flex;align-items:center;gap:7px}\n.tileFoot span{color:var(--muted)}\n.tileFoot a{color:#e4e6ed;position:relative;z-index:2;padding:8px 3px 8px 0;margin:-8px 0}\n.tileFoot i{margin-left:auto;color:#b5b6c0;transition:transform .2s}\n.tile:hover .tileFoot i{color:var(--accent);transform:translateX(3px)}\n.resources{margin-top:24px;padding-top:20px;border-top:1px solid var(--stroke)}\n.resources>a,.resources>button{display:flex;justify-content:flex-start;align-items:center;gap:15px;padding:13px 17px;font-size:.87rem;font-weight:400;text-align:left;color:var(--muted);border-radius:10px;white-space:normal}\n.resources b{display:block;color:var(--fg);font-size:1rem;margin-bottom:3px}\n.resources>a:hover,.resources>button:hover{background:#1c1d24}\n.resources svg:first-child{color:var(--accent)}\n.resources svg:last-child{margin-left:auto}\n.readMore,.textAction{color:#ff9e71;font-size:.93rem;font-weight:550}\n.readMore{display:flex;max-width:max-content;margin-top:10px}\nbody[data-page=profile] #hub,body[data-page=theory] #hub{max-width:1080px}\n.identity{display:flex;align-items:center;gap:25px;padding:30px 34px;background:radial-gradient(ellipse 60% 180% at 0% 50%,#3e2a2a 0%,transparent 80%),#1c1c24}\n.portrait{width:100px;height:100px;flex-shrink:0;border-radius:50%;background:#3c3246;box-shadow:0 0 0 3px #ffffff28;overflow:hidden}\n.portrait svg{width:100%;height:100%}\n.userInfo{min-width:0}\n#hub .userInfo h1{margin:7px 0;overflow-wrap:anywhere}\n.rank,.rank span,.metrics a div,.localBox span,.blockHeading h2,.blockHeading strong{display:flex;align-items:center;gap:8px}\n.rank{color:#d8d8e2;gap:15px;font-size:.93rem}\n.rank span{color:var(--gold);font-weight:600;gap:5px}\n#editProfile{margin-left:auto;background:#ffffff0b;border:1px solid #ffffff26;min-height:41px;font-size:.9rem;padding-inline:16px}\n#editProfile:hover{background:#ffffff18}\n.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-block:20px}\n.metrics a{padding:20px 24px;color:var(--fg)}\n.metrics a div{color:#c4c6cf;font-size:.93rem}\n.metrics a:hover{border-color:#565960}\n.metrics a svg{color:var(--accent)}\n.metrics b{display:block;font-size:1.72rem;line-height:1.3;margin-top:10px}\n.metrics small{font-size:1rem;font-weight:400;color:var(--muted)}\n.pGrid{display:grid;grid-template-columns:1.28fr 1fr;gap:20px;align-items:start}\n.pStack{display:grid;gap:18px}\n.pBlock{padding:25px 26px}\n#hub .pBlock h2,#hub .blockHeading h2{font-size:1.27rem}\n.blockHeading strong{color:var(--accent);font-size:1.15rem}\n.blockHeading span{color:var(--muted);font-size:.89rem}\n.modRow{display:flex;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--stroke)}\n.modRow:last-child{border:0;padding-bottom:8px}\n.modRow>div{flex:1}\n.modRow>div>div:first-child{display:flex;align-items:center;justify-content:space-between}\n.modRow span{font-size:.91rem;color:var(--muted)}\n.modRow svg:last-child{color:#898d9d}\n.modRow:hover,.bookmarkRow:hover{color:var(--accent)}\n.modRow .track{height:5px}\n.pBlock p{font-size:.94rem;margin:10px 0 16px}\n.resume .overline{margin-bottom:9px}\n.resume .primary{min-height:42px}\n.badges{display:flex;justify-content:space-between;width:100%;gap:5px;margin:17px 0}\n.badges span,.faces span{display:grid;place-items:center;border-radius:50%;overflow:hidden}\n.badges span{background:#22232b;border:1px dashed #717583;width:min(14%,46px);aspect-ratio:1;filter:grayscale(1);opacity:.54}\n.badges svg{width:65%}\n.badges .earned{border:1px solid var(--gold);opacity:1;filter:none;background:#373027}\n.bookmarkRow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--stroke);font-size:.94rem;gap:6px}\n.bookmarkRow+.textAction{margin-top:16px}\n.localBox{color:var(--muted);font-size:.86rem;margin-top:27px}\n.localBox button{font-size:.85rem;color:#efaaa6}\n#studentName{background:#101115;border:1px solid #41434e;border-radius:9px;display:block;padding:12px 14px;width:100%;margin-top:6px}\n#editStudent fieldset{margin:15px 0;padding:0;border:0;min-width:0}\n.faces{display:flex;gap:10px;justify-content:space-between;margin:12px 4px;position:relative}\n.faces label{display:block;width:min(15%,64px);position:relative;cursor:pointer}\n.faces span{background:#3c3246;aspect-ratio:1}\n.faces svg{width:100%;height:100%}\n.faces input{position:absolute;width:1px;height:1px;opacity:0}\n.faces input:checked+span{box-shadow:0 0 0 3px var(--accent)}\n.faces input:focus-visible+span{outline:2px solid white;outline-offset:4px}\n.storageNote{color:var(--muted);font-size:.9rem}\n\n#profileLink{gap:11px;color:#d0d1db;font-size:.95rem}\n#profileLink:hover,#profileLink.current{color:var(--accent)}\n#profileLink:hover #avatar{box-shadow:0 0 0 2px var(--accent)}\n@media(max-width:1180px){.profileText{display:none}}\n@media(max-width:570px){#avatar svg{width:31px;height:31px}}\n@media(max-width:610px){#hub #sunset{width:213%;right:-10%}}\n";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseStyles += ".libraryTop{margin:34px 0 25px}\n.readCount,.findBar,.findBar label,.findBar a,.categories,.categories a,.chapterLine,.chapterLine a,.contents a,.quizLabel,#passed{display:flex;align-items:center;gap:10px}\n.readCount{color:#d4d7e1;font-size:.94rem}\n.readCount svg,#passed,.chapterLine .read,#readIt[aria-pressed=true],.contents a i svg{color:var(--green)}\n.findBar label{flex:1;background:#191a20;color:var(--muted);padding:0 15px;border:1px solid #363940;border-radius:10px}\n.findBar label:focus-within{border-color:var(--accent)}\n.findBar input{width:100%;height:46px;background:transparent;border:none}\n.findBar input:focus-visible{outline:none!important}\n.findBar input::placeholder{color:#959aaa}\n.findBar a,.categories a{color:#bdc1ce;border:1px solid #34363f;border-radius:10px;padding:0 16px;min-height:48px;font-size:.94rem;white-space:nowrap;gap:7px}\n.findBar a:hover,.categories a:hover,.markBtn:hover{background:#24252c}\n.findBar a[aria-current],.categories a[aria-current]{background:#35241f;color:#ff9b6b;border-color:#805038}\n.categories{flex-wrap:wrap;margin:15px 0 23px;gap:9px}\n.categories a{min-height:38px;padding:0 14px;font-size:.9rem}\n#readingList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}\n#readingList.single{grid-template-columns:1fr}\n.chapterBlock{padding:21px 24px 6px}\n.chapterBlock .blockHeading{padding:0 0 15px}\n.chapterLine{border-top:1px solid #2e3038;gap:2px}\n.chapterLine a{flex:1;padding:13px 0;gap:13px;font-size:.96rem;line-height:1.45}\n.chapterLine i,.contents a i{min-width:19px;color:#9298aa;font:13px var(--mono)}\n.chapterLine a:hover,.contents a:hover{color:var(--accent)}\n.markBtn{min-width:37px;min-height:37px;border-radius:8px;color:#999fac;font-size:.92rem}\n.markBtn[aria-pressed=true]{color:var(--accent)}\n.markBtn[aria-pressed=true] svg{fill:#ff894749}\n.emptyState{text-align:center;background:#17181e;border-radius:16px;padding:50px 12px}\n.emptyState svg{margin:0 auto 15px;color:var(--accent)}\n.emptyState button{margin-top:12px}\n.crumbRow{margin-bottom:20px}\n.crumbRow button{padding:0 12px;border:1px solid #343640;color:#c7c9d2}\n.readerCols{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:clamp(34px,4.6vw,75px);align-items:start}\narticle{min-width:0;line-height:1.7;color:#d1d3de;font-size:1.06rem}\n#hub article h1{margin:12px 0 23px;color:var(--fg);line-height:1.15;text-wrap:pretty}\n#hub article p{margin:0 0 15px;color:#d1d3de}\n#hub article h2{color:var(--fg);font-size:1.38rem;margin:26px 0 12px}\narticle pre{margin:0 0 20px;white-space:pre;overflow-x:auto;border:1px solid #33343e;background:#0a0c10;padding:18px 22px;line-height:1.65;border-radius:13px}\narticle pre code{padding:0;background:transparent;font-size:.94rem;color:#c7ccd8;overflow-wrap:normal}\narticle pre strong{color:#75e0b0;font-weight:500}\n.contents{position:sticky;top:calc(var(--head) + 22px);padding:22px}\n.contents .blockHeading{margin-bottom:15px}\n.contents a{align-items:flex-start;font-size:.92rem;color:#b1b5c3;padding:11px 9px;margin:0 -9px;border-radius:8px}\n.contents a i{line-height:1.55}\n.contents a[aria-current]{color:#ff9a68;background:#ff794413}\n.practiceTease{border-top:1px solid #32333e;margin-top:12px;padding-top:17px}\n.practiceTease small{color:var(--muted)}\n.practiceTease b{display:block;margin:5px 0}\n.practiceTease a.textAction{justify-content:flex-start;padding-bottom:0;color:#ffac80}\n#quiz{margin:26px 0 20px;padding:22px 24px}\n.quizLabel{color:#ffa376;font-size:.95rem;font-weight:600;gap:7px}\n#passed{font-size:.84rem;margin-left:auto;gap:5px}\n#quiz h3{margin:9px 0 16px;color:var(--fg);font-size:1.1rem;line-height:1.45}\n#quiz button{border:1px solid #383a46;border-radius:10px;padding:11px 13px;width:100%;font-size:.99rem;line-height:1.4;white-space:normal;justify-content:flex-start;text-align:left;background:#1f2028;gap:12px;overflow-wrap:anywhere}\n#quiz button+button{margin-top:9px}\n#quiz button i{border-radius:6px;min-width:25px;height:25px;flex-shrink:0;background:#ffffff0b;font-size:.85rem}\n#quiz button:hover{border-color:#686a75}\n#quiz .right{border-color:#469c71;color:#89edb5;background:#162822}\n#quiz .miss{border-color:#bf6363;color:#ffb6a8;background:#352325}\n#explanation{margin-top:15px;font-size:.97rem}\n.prevNext{margin-top:22px;padding-top:20px;border-top:1px solid var(--stroke)}\n@media(max-width:1090px){\n .tiles,.resources{gap:12px}\n .tile{padding:18px}\n .tileFoot{gap:12px}\n #hub .tile p{max-width:76%}\n .sprite{top:9px;right:3px;width:30%}\n .metrics a{padding:18px}\n}\n@media(min-width:861px) and (max-width:1050px){\n #nav{display:flex;gap:17px;margin-left:25px}\n #nav button{font-size:.9rem}\n #nav button i{display:none}\n body:not([data-page=practice]) #nav{margin-left:4vw}\n .brandbox{padding-left:var(--pad)}\n}\n@media(max-width:950px){\n .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}\n .banner h1{max-width:62%}\n #hub .banner p{font-size:.97rem;max-width:57%}\n .coverText{padding:28px}\n .sprite{width:30%;top:10px;right:8px}\n .readerCols{grid-template-columns:minmax(0,1fr) 249px;gap:25px}\n .pBlock,.chapterBlock,.contents{padding:19px}\n .chapterBlock{padding-bottom:6px}\n .pGrid{grid-template-columns:1.1fr 1fr}\n .metrics a div{font-size:.85rem;gap:5px}\n .resources>a,.resources>button{padding:10px 6px;gap:10px}\n}\n@media(max-width:860px){\n #top{height:auto;min-height:calc(var(--head) + 43px);align-content:flex-start;flex-wrap:wrap;position:relative}\n .brandbox{height:var(--head)}\n #nav,body:not([data-page=practice]) #nav{display:flex;gap:10px;order:3;justify-content:space-between;margin:0 auto;width:100%;height:43px;max-width:560px}\n body[data-page=practice] #nav{padding-inline:var(--pad)}\n #nav button{gap:6px;font-size:.9rem}\n #nav button[data-action=reference]{display:none}\n #nav [data-route=profile]{display:flex}\n .metrics,.pGrid{gap:11px}\n .metrics a{padding:14px}\n .metrics a div{font-size:.83rem}\n .findBar{flex-wrap:wrap}\n .findBar label{flex-basis:100%}\n .findBar a{min-height:38px}\n .categories{gap:7px;border-top:1px solid #30313b;padding-top:15px}\n .categories a,.findBar a{padding:0 11px;font-size:.87rem}\n .contents{position:relative;top:auto}\n .readerCols{grid-template-columns:1fr}\n #hub .tile p{max-width:72%}\n}\n@media(max-width:750px){\n body:not([data-page=practice]) #top{padding:0 var(--pad)}\n #hub{margin-top:17px}\n .banner:after{background:linear-gradient(90deg,#191821fa 15%,#191821c4 46%,#19182122 85%),linear-gradient(0deg,#18182485,transparent)}\n #sunset{width:127%;right:-10%}\n #hub .banner h1{font-size:2rem;max-width:68%}\n #hub .banner p{font-size:.95rem;max-width:65%}\n .linkRow{margin-top:19px}\n .overall .track{display:none}\n .tileFoot{gap:10px;font-size:.8rem}\n .tileFoot span,.tileFoot a{gap:5px}\n .resources,.pGrid,#readingList{grid-template-columns:1fr}\n .resources{margin-top:18px;padding-top:10px;gap:0}\n .metrics{grid-template-columns:1fr 1fr}\n .pStack{gap:12px}\n .portrait{width:72px;height:72px}\n .identity{padding:22px;gap:18px;flex-wrap:wrap}\n .userInfo{max-width:calc(100% - 92px)}\n #editProfile{margin-left:0}\n .localBox,.libraryTop{flex-direction:column;align-items:flex-start}\n .libraryTop{margin:20px 0}\n .categories a{padding-inline:10px}\n .chapterLine a{padding-block:15px}\n .readerFoot{flex-wrap:wrap;gap:9px}\n}\n@media(max-width:610px){\n #nav button{font-size:.86rem}\n #nav button i{display:none}\n .sectionTitle{margin:21px 0 13px;gap:5px}\n .overall{font-size:.78rem;gap:1px}\n #hub .sectionTitle h2{font-size:1.14rem}\n .tiles{grid-template-columns:1fr}\n .sprite{width:32%;max-width:127px;top:4px;right:6px}\n .tile{padding:17px 18px 14px}\n .tile h3{margin:6px 0;font-size:1.32rem}\n #hub .tile p{font-size:.91rem;min-height:38px;max-width:69%;margin-bottom:13px}\n .tileFoot{padding-top:12px;gap:16px;font-size:.84rem}\n #hub{margin-top:14px}\n .banner{border-radius:16px;background:#1b1924}\n #sunset{height:175px;width:213%;right:-29%;top:0}\n .banner:after{background:linear-gradient(0deg,#1b1924 0%,#1b1924 calc(100% - 171px),#1b1924cc calc(100% - 131px),transparent calc(100% - 79px))}\n .coverText{padding:124px 19px 21px}\n .eyebrow{font-size:.63rem;letter-spacing:1.05px}\n #hub .banner h1{font-size:clamp(1.43rem,6.65vw,2.1rem);max-width:100%;margin:8px 0 9px}\n #hub .banner p{font-size:.915rem;max-width:100%}\n .linkRow{gap:7px;flex-wrap:nowrap}\n .linkRow a{flex:1;font-size:.84rem;min-height:43px}\n #lab .linkRow a{gap:6px;padding:0 8px}\n #lab .linkRow svg{width:15px}\n .identity{padding:20px 17px;gap:13px;border-radius:15px}\n #hub .identity h1{font-size:1.52rem}\n .overline{font-size:.65rem}\n .portrait{width:64px;height:64px}\n .rank{font-size:.85rem;gap:9px}\n .userInfo{max-width:calc(100% - 78px)}\n #editProfile{width:100%}\n .metrics{margin:12px 0}\n .metrics b{font-size:1.45rem;margin-top:6px}\n .pBlock{padding:19px}\n .modRow{padding-block:16px}\n .faces{gap:7px}\n #hub .libraryTop h1,#hub article h1{font-size:1.82rem}\n .libraryTop p{font-size:.96rem}\n #readingList{gap:12px}\n .categories{margin:11px 0 16px}\n .categories a,.findBar a{font-size:.81rem;padding-inline:9px}\n .categories a{min-height:35px}\n .categories svg{width:16px}\n .chapterBlock{padding-inline:15px}\n .chapterLine a{font-size:.92rem;gap:8px}\n .markBtn{font-size:.85rem}\n .crumbRow button{padding:0 8px}\n article{font-size:1rem}\n article pre{padding:14px}\n article pre code{font-size:.85rem}\n #quiz{padding:16px}\n #quiz h3{font-size:1.03rem}\n #quiz button{font-size:.93rem}\n .textAction{font-size:.86rem}\n .readerFoot>*{flex:1 1 auto}\n #readIt{width:100%}\n .readerFoot .primary{min-height:43px}\n}\n@media(max-width:390px){\n #lab .linkRow a{font-size:.8rem}\n .linkRow .secondary svg{display:none}\n .metrics a{padding:12px 9px}\n .metrics a div{font-size:.78rem}\n .pBlock{padding:16px}\n #hub .sectionTitle h2{font-size:1.02rem}\n .overall{font-size:.74rem}\n #hub .tile p{max-width:75%}\n}\n@media(max-width:353px){\n #lab .linkRow svg{display:none}\n .overall svg,.tileFoot span svg,.categories svg{display:none}\n .tileFoot{gap:13px}\n .sprite{top:15px;width:28%}\n #nav button{font-size:.79rem}\n .metrics a div svg{display:none}\n .textAction{font-size:.79rem}\n}\n";
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const chapters=[];
+chapters.push(...[["Как читать журнал запросов", "Представь, что в 09:23 сайт перестал отвечать. В большом файле сначала нужен небольшой фрагмент вокруг сбоя. Начни с конца и посмотри на время. В Pulse за ним идут метод, путь, код HTTP и время обработки. В другом приложении порядок полей может отличаться.", "$ tail -n 2 access.log\n09:22:31 GET /health 503 3ms\n09:22:35 GET / 503 3ms", "Оба запроса завершились быстро, но получили код ~503~. Значение ~3ms~ говорит о длительности ответа. По нему нельзя судить об успехе. Если видишь только старые записи, проверь имя журнала и время последнего запроса.", "Что покажет ~tail -n 2~ в файле из 500 строк?", "Строки 499 и 500", "Строки 1 и 2", "Отсчёт идёт от конца файла. Первые две строки покажет ~head -n 2~."], ["Как отобрать ошибки по коду HTTP", "Код ~503~ означает временную недоступность сервиса. В логах цифры могут встретиться в пути, статусе и длительности запроса. Для точного поиска определи, в каком столбце записан статус. В Pulse четвёртое поле содержит именно его.", "$ grep 503 access.log\n09:01:10 GET /items/503 200 4ms\n09:01:12 GET /health 503 7ms", "Это пример двух совпадений, но сбой только один. В данном формате ~grep \" 503 \"~ требует пробелы по краям. Ещё точнее сработает ~awk '$4 == 503' access.log~. Пробелы в поисковой строке сохранятся благодаря кавычкам.", "В строке ~12:00:00 GET /503 200 9ms~ какой статус получил клиент?", "200", "503", "После метода и пути идёт статус. Число внутри адреса относится к запрошенному ресурсу."], ["Конвейер команд и подсчёт строк", "В оболочке программа читает стандартный ввод и пишет результат в стандартный вывод. Вертикальная черта соединяет эти потоки. Сначала выполни левую часть отдельно и убедись, что в выборку попали нужные записи. Потом добавь счётчик.", "$ grep \" 404 \" access.log | wc -l\n2", "Здесь ~wc -l~ считает переводы строк в отфильтрованных записях. В обычном журнале с переводом строки после каждой записи результат совпадёт с количеством запросов. Если после ~wc -l~ явно указать исходный файл, счётчик прочитает его целиком.", "Одна строка содержит слово ERROR дважды. Сколько строк выдаст обычный ~grep ERROR~ для неё?", "Одну", "Две", "Стандартный режим grep печатает каждую совпавшую строку один раз независимо от количества совпадений внутри неё."], ["Сохраняем результат в файл", "Оболочка открывает файл для записи ещё до запуска команды. Если родительского каталога нет, перенаправление прервётся с ошибкой. Поэтому сначала создают каталог, затем записывают результат и читают несколько строк для проверки.", "$ mkdir -p reports\n$ grep \" 404 \" access.log > reports/missing.log\n$ wc -l < reports/missing.log\n2", "В примере ~<~ передаёт файл на стандартный ввод счётчика. Будь внимателен с ~>~. Если имена файла на входе и на выходе совпадут, оболочка может очистить исходник ещё до чтения.", "В отчёте уже есть данные. Как дописать новую строку в конец?", "Использовать >>", "Использовать >", "Два знака включают добавление. Один знак открывает существующий файл с очисткой его содержимого."], ["Читаем права доступа Linux", "В первой колонке ~ls -l~ первый символ показывает тип объекта. Дальше идут три группы по три символа. В каждой позиции ~r~ означает чтение, ~w~ запись, ~x~ выполнение, а дефис обозначает отсутствие права. Для отчёта достаточно прав на чтение и запись.", "$ ls -l summary.log\n-rw-r----- 1 student team 320 Dec 21 09:20 summary.log", "Владелец student может читать и менять файл, группа team может читать, для остальных прав нет. Числовая запись получается из ~4+2~, ~4~ и ~0~. Для каталога право ~x~ означает возможность проходить через него по пути.", "Какой режим оставляет чтение и запись только владельцу?", "600", "640", "Первая цифра равна 6. Два нуля убирают права группы и остальных. При 640 у группы осталось бы чтение."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+chapters.push(...[["IP-адрес, интерфейс и префикс", "У компьютера может быть несколько сетевых интерфейсов, а у каждого из них несколько адресов. Выбери нужный интерфейс и найди строку ~inet~ для IPv4. Число после косой черты обозначает длину сетевого префикса в битах.", "$ ip addr show eth0\n2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 10.20.4.18/24 brd 10.20.4.255", "Префикс ~/24~ означает, что первые 24 бита задают сеть. Здесь это ~10.20.4.0/24~. Последний октет адреса узла равен 18. Значение ~brd~ обозначает широковещательный адрес сети.", "Какой адрес попадает в ту же сеть ~10.20.4.18/24~?", "10.20.4.37", "10.20.5.18", "При префиксе /24 у адресов одной сети совпадают три первых октета. Для других префиксов граница может проходить внутри октета."], ["Куда уходит пакет", "Таблица маршрутов связывает сети назначения с интерфейсом и, при необходимости, следующим узлом. В простой таблице Linux запись ~dev~ указывает интерфейс, а ~via~ задаёт адрес шлюза. Адрес конечного получателя при этом остаётся в IP-пакете.", "$ ip route\ndefault via 10.20.4.1 dev eth0\n10.20.4.0/24 dev eth0 scope link", "Узел ~10.20.4.35~ достижим напрямую через eth0. Для ~10.30.0.8~ здесь подходит только маршрут по умолчанию, поэтому пакет отправится через ~10.20.4.1~. Порядок вывода строк не определяет приоритет.", "Какой маршрут используется для ~10.20.4.99~ в этом примере?", "Прямой маршрут /24", "Маршрут default", "Совпадающий префикс /24 конкретнее, чем /0 у default. Таблица позволяет связаться с этим соседом напрямую."], ["От имени сервиса к адресу", "Когда приложение обращается к сервису по имени, сначала требуется найти его адрес. В Linux порядок источников может включать локальный файл ~/etc/hosts~ и DNS. Результат поиска зависит от настроек машины или контейнера, где работает клиент.", "$ getent hosts api.internal\n10.20.4.18    api.internal", "Имя удалось преобразовать в адрес. Следующие проверки относятся к маршруту, порту и протоколу приложения. Даже правильная DNS-запись ничего не говорит о состоянии процесса на другом конце.", "Почему ~getent hosts~ может вернуть адрес при отсутствии записи в DNS?", "Имя есть в /etc/hosts", "HTTP-сервер вернул код 200", "Системный поиск может взять соответствие из локального файла. HTTP-запрос выполняется на следующем этапе."], ["Как читать список слушающих портов", "TCP-сервер открывает сокет и ждёт соединений. В строке ~LISTEN~ интересны локальный адрес, номер порта и процесс. Если порт выглядит правильным, проверь ещё и адрес привязки. Один и тот же номер может использоваться на разных адресах.", "$ ss -ltn\nState   Recv-Q  Send-Q  Local Address:Port   Peer Address:Port\nLISTEN       0     128  127.0.0.1:8081       0.0.0.0:*\nLISTEN       0     128  0.0.0.0:8000         0.0.0.0:*", "Адрес ~127.0.0.1~ относится к локальному окружению. Запись ~0.0.0.0~ в колонке локального адреса означает все локальные IPv4-адреса. Доступ извне также зависит от маршрутов и правил сети.", "Какой порт привязан только к loopback в этом примере?", "8081", "8000", "У порта 8081 указан локальный адрес 127.0.0.1. Смотреть нужно именно на колонку Local Address."], ["Что говорит HTTP-ответ", "В запросе к API полезно различать транспортную ошибку, HTTP-статус и содержание ответа. Если curl получил статус, соединение с отвечающим узлом состоялось. За ответом может стоять приложение, прокси или балансировщик.", "$ curl -i http://api.internal:8000/health\nHTTP/1.1 503 Service Unavailable\nContent-Type: application/json\n\n{\"service\":\"pulse\",\"state\":\"maintenance\"}", "Пустая строка отделяет заголовки от тела. Здесь поле ~state~ указывает на режим обслуживания. Следующий шаг для Pulse — проверить конфигурацию. При ошибке разрешения имени строки HTTP-статуса вообще не было бы.", "Какой вывод следует из полученного ~503~?", "Узел ответил по HTTP", "Имя не удалось разрешить", "Код 503 уже является ответом HTTP. Он помогает сузить область поиска, но сам по себе не доказывает конкретную причину сбоя."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+chapters.push(...[["Три состояния файлов в Git", "Думай о файле в трёх версиях. Последний коммит хранит исходный снимок, индекс задаёт содержимое следующего, рабочая папка содержит текущие правки. Сравнение этих версий объясняет, почему один файл иногда появляется в двух разделах статуса сразу.", "$ git status --short\n M config.json\n?? notes.txt", "В коротком формате первая позиция отражает отличие индекса от последнего коммита, вторая — рабочего файла от индекса. Здесь перед ~M~ стоит пробел, значит правки ещё не подготовлены. Два вопросительных знака указывают на новый неотслеживаемый файл.", "Что означает ~MM config.json~ в обычной рабочей ветке?", "Файл подготовили и снова изменили", "У файла появилось две копии", "Первая M относится к индексу, вторая — к рабочей папке. Обычный коммит сохранит только подготовленную версию."], ["Ветка и текущая позиция HEAD", "Вместо копирования проекта Git создаёт новое имя для коммита. Обычно ~HEAD~ указывает на активную ветку. Когда в ней появится следующий коммит, её указатель переместится. Остальные ветки останутся на своих позициях.", "$ git switch -c fix/timeout\nSwitched to a new branch 'fix/timeout'\n$ git branch --show-current\nfix/timeout", "Сразу после создания ветки её история совпадает с исходной. Команда ~git switch fix/timeout~ пригодится при возвращении в существующую ветку. С ключом ~-c~ Git попытается создать её повторно.", "Создали ветку от main и сделали в ней коммит. Где окажется main?", "На прежнем коммите", "На новом коммите", "Пока ты работаешь в новой ветке, её коммиты сами по себе не передвигают main. Для переноса изменений можно выполнить слияние."], ["Что попадёт в коммит", "При добавлении файла Git запоминает его содержимое на этот момент. Если потом сохранить ещё одну правку, в индексе останется предыдущая версия. Полезная привычка перед коммитом — просмотреть именно подготовленные изменения.", "$ git diff --staged\n@@ -1,3 +1,3 @@\n {\n-  \"timeout\": 1\n+  \"timeout\": 5\n }", "Минус отмечает строку из старой версии, плюс — из подготовленной. Если в редакторе уже стоит 10, то ~git diff~ покажет отличие 10 от 5. Повторный ~git add~ обновит содержимое индекса.", "В индексе значение 5, в рабочем файле 10. Что сохранит обычный ~git commit -m \"Tune timeout\"~?", "5", "10", "Без дополнительных параметров коммит берёт снимок из индекса. Неподготовленные изменения остаются в рабочей папке."], ["Коммит и история изменений", "Коммит связывает снимок проекта с его историей. В нём есть ссылка на дерево файлов, данные об авторе, сообщение и обычно ссылка на родительский коммит. Короткий заголовок помогает найти нужное изменение при расследовании сбоя.", "$ git commit -m \"Increase API timeout\"\n[fix/timeout b31d8ac] Increase API timeout\n$ git log --oneline -2\nb31d8ac Increase API timeout\n15ec702 Initial commit", "В выводе видны ветка и сокращённый идентификатор. По нему можно открыть конкретный коммит через ~git show b31d8ac~. Чтобы передать локальные коммиты в удалённый репозиторий, потребуется отдельная отправка.", "После успешного локального коммита коллега уже увидит его в удалённой ветке?", "Только после отправки изменений", "Да, сразу после коммита", "Создание коммита происходит локально. Публикация ветки обычно выполняется командой ~git push~."], ["Направление слияния веток", "Сначала переключись в ветку, которая должна получить изменения. Затем передай ~git merge~ имя ветки с исправлением. В простом случае история исправления уже содержит все коммиты целевой ветки.", "$ git switch main\n$ git merge fix/timeout\nUpdating 15ec702..b31d8ac\nFast-forward", "После такого слияния обе ветки указывают на один коммит. Если разработка шла в обеих ветках, Git может создать коммит слияния. При пересекающихся несовместимых правках потребуется разрешить конфликт.", "В какой ветке нужно находиться, чтобы влить fix/timeout в main?", "main", "fix/timeout", "Слияние обновляет текущую ветку. В команде указывают источник изменений."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+chapters.push(...[["Образ, контейнер и его состояние", "Из одного образа можно запустить несколько контейнеров. Каждый получает своё имя, процессы и записываемый слой файловой системы. В обычном контейнере судьба основного процесса определяет, продолжает ли работать контейнер.", "$ docker ps -a\nCONTAINER ID   IMAGE          STATUS       NAMES\na851983b1c21   nginx:alpine   Up 2 mins    proxy\n3d0171bc65fd   pulse:v0       Exited (1)   api", "Контейнер proxy работает. Контейнер api завершился с кодом 1. Код подсказывает, что завершение было неуспешным, но для выяснения причины понадобятся логи. В запущенном состоянии приложение тоже может отвечать с ошибками.", "Почему api мог отсутствовать в выводе обычного ~docker ps~?", "Контейнер остановился", "У контейнера есть имя", "По умолчанию список показывает работающие контейнеры. Флаг ~-a~ добавляет и остановленные экземпляры, которые ещё существуют."], ["Как искать причину остановки", "Контейнерные приложения часто пишут события в стандартный вывод и поток ошибок. Docker собирает их через настроенный драйвер логирования. Если приложение пишет только в собственный файл, этот текст может не появиться в ~docker logs~.", "$ docker logs --tail 3 api\nReading /app/config.json\nTraceback (most recent call last):\nFileNotFoundError: /app/config.json", "Последняя строка называет тип сбоя и путь. Проверь, копируется ли нужный файл при сборке и не закрывает ли его подключённый том. Перезапуск прежнего экземпляра с тем же набором файлов вряд ли изменит результат.", "На что указывает этот фрагмент?", "Приложение не нашло файл", "Порт хоста уже занят", "Здесь есть прямое сообщение об отсутствии файла конфигурации. Ошибку публикации порта обычно сообщает сам Docker при запуске."], ["Как Docker собирает образ", "Сборка использует Dockerfile и контекст — набор доступных ей файлов. В примере рабочий каталог внутри образа задан инструкцией ~WORKDIR~. Источники для ~COPY~ берутся относительно корня контекста, а относительный путь назначения зависит от рабочего каталога образа.", "FROM python:3.12-slim\nWORKDIR /app\nCOPY app.py config.json ./\nCMD [\"python\", \"app.py\"]", "При сборке командой ~docker build -t demo:v1 .~ последняя точка передаёт текущий каталог как контекст. Проверь, что оба файла лежат в нём и не исключены через ~.dockerignore~. Уже работающий контейнер продолжит использовать прежний образ.", "Что определяет точка в конце команды сборки?", "Каталог контекста", "Тег образа", "Тег задан в ~demo:v1~. Точка указывает, откуда сборщик получает доступные исходные файлы."], ["Как устроена публикация порта", "У хоста и контейнера обычно разные сетевые пространства. Порт приложения внутри контейнера может отличаться от порта, который использует клиент на хосте. Слева в привязке указывают сторону хоста, справа — порт сервиса внутри.", "$ docker run -d --name demo -p 127.0.0.1:9090:8000 demo:v1\n2c2e9dd62db8…\n$ curl http://127.0.0.1:9090/health\n{\"state\":\"ok\"}", "Браузер на хосте обращается к порту 9090. Внутри приложение должно принимать запросы на доступном контейнеру сетевом адресе и порту 8000. При привязке приложения только к loopback внутри контейнера запросы через такую публикацию обычно не дойдут.", "Какой порт указывает клиент на хосте в этом примере?", "9090", "8000", "Левая часть после адреса хоста задаёт порт публикации. Внутренний порт приложения остаётся 8000."], ["Сеть сервисов Docker Compose", "Compose описывает сервисы, тома и сети проекта. По умолчанию сервисы одного проекта подключаются к общей сети. Для взаимодействия между контейнерами удобно использовать имена сервисов, потому что после пересоздания контейнера его адрес может поменяться.", "services:\n  api:\n    image: pulse:v1\n  proxy:\n    image: nginx:alpine\n    ports:\n      - \"127.0.0.1:8080:80\"", "В конфигурации прокси можно указать адрес ~http://api:8000~. Сам фрагмент Compose ещё не настраивает пересылку запросов Nginx. На хосте опубликован порт прокси, а api доступен соседнему сервису напрямую по внутреннему порту.", "Куда ведёт ~localhost~ из контейнера proxy в такой сети?", "В сам контейнер proxy", "В контейнер api", "У каждого из этих контейнеров свой loopback. Чтобы достичь соседнего сервиса, используй его имя и фактический порт."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+chapters.push(...[["Из чего состоит пайплайн", "Пайплайн объединяет задания, связанные с конкретным запуском проверки или сборки. Этапы задают общий порядок. В простом пайплайне без специальных зависимостей задания одного этапа могут выполняться параллельно при наличии свободных исполнителей.", "stages: [test, package]\nunit_tests:\n  stage: test\n  image: python:3.12-slim\n  script:\n    - python3 -m unittest -v", "Верхний ключ ~unit_tests~ задаёт имя задания. Поле ~stage~ связывает его с этапом test. Для исполнителя с поддержкой контейнеров ~image~ задаёт среду. Команды для выполнения перечислены в ~script~. Пока здесь есть только одно задание.", "Сколько заданий определяет этот фрагмент?", "Одно", "Два", "Список stages называет два этапа. Для этапа package ещё не описано ни одного задания."], ["Как проверить конфигурацию до запуска", "Сначала GitLab разбирает YAML, затем проверяет допустимость ключей и связей между заданиями. Синтаксически корректный YAML может описывать невозможный пайплайн. Например, задание ссылается на отсутствующий этап.", "stages: [test, package]\narchive:\n  stage: build\n  script:\n    - tar -czf app.tar.gz app.py", "В списке stages нет build. Можно указать существующий этап package, если он соответствует цели. Параметр ~--dry-run~ у ~glab ci lint~ моделирует создание пайплайна. На этом шаге скрипты заданий ещё не выполняются.", "Что подтверждает успешная симуляция?", "Пайплайн можно сформировать в выбранном контексте", "Все тесты успешно прошли", "Проверка конфигурации не запускает команды из script. Для проверки кода нужны выполняющиеся задания."], ["Как читать статусы заданий", "GitLab Runner получает задание и выполняет его в настроенной среде. Статус ~pending~ говорит, что задание ждёт выполнения, ~running~ означает работу, ~failed~ сообщает о неудачной попытке. У пайплайна и каждого его задания разные идентификаторы.", "$ glab ci status\nPipeline #82 · main\n✗ test       #214    failed\n– package    #213    skipped", "В этой схеме упаковка идёт после обязательного теста. Статус ~skipped~ сообщает, что шаг был пропущен. Начни с журнала теста. В других проектах причиной пропуска могут быть условия запуска.", "Какой идентификатор нужен для журнала неудачного теста?", "214", "82", "Номер 82 относится ко всему пайплайну. Номер 214 идентифицирует конкретную попытку выполнения test."], ["Разбираем журнал упавшего задания", "Читай журнал по этапам, от подготовки исполнителя и образа до команд проекта. Последняя строка часто лишь подводит итог. Ищи первое конкретное сообщение об ошибке и проверь, какая операция выполнялась непосредственно перед ним.", "$ glab ci trace 214\nPulling docker image python:3.12-slim…\nERROR: registry connection timed out\nERROR: Job failed (system failure)", "Исполнитель ждал ответ от реестра, чтобы скачать образ. До запуска Python дело ещё не дошло. Имеет смысл проверить доступность реестра для runner и сопоставить время сбоя с другими заданиями.", "Что следует из показанного лога?", "Сбой произошёл при получении образа", "Тест обнаружил регрессию в коде", "В журнале есть тайм-аут обращения к реестру. Вывода тестов в нём нет, поэтому делать вывод об их результате рано."], ["Когда помогает повторная попытка", "Временный тайм-аут может исчезнуть после восстановления сервиса. Ошибка синтаксиса останется при каждом запуске того же кода. Перед повтором уточни, какие действия задание уже успело выполнить. Повтор публикации релиза может иметь последствия.", "$ glab ci retry 214\nRetried job test · new job #215\n$ glab ci status\n✓ test       #215    passed\n✓ package    #216    passed", "У новой попытки появился собственный идентификатор. Успех теста открыл путь к упаковке. Чтобы понять итог, проверь весь пайплайн и сохрани ссылку на исходное падение для диагностики.", "Что разумно сделать при повторяемой ошибке синтаксиса в тесте?", "Исправить код и создать новый коммит", "Снова перезапустить тот же тест", "Новая попытка на прежнем коде воспроизведёт ту же ошибку. Исправление должно попасть в проверяемую версию."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+chapters.push(...[["Как понять состояние Pod", "Контейнеры одного Pod используют общий сетевой адрес и могут обращаться друг к другу через localhost. Для поиска всех экземпляров приложения удобны метки. Имена Pod при замене меняются, а метку приложения задаёт шаблон.", "$ kubectl get pods -l app=pulse\nNAME       READY   STATUS    RESTARTS\npulse-a3   1/1     Running   0\npulse-b7   0/1     Running   0", "В колонке READY видна доля готовых контейнеров. Второй Pod запущен, но его контейнер пока не готов к трафику. Для обычного Service важна готовность. Ищи сообщения приложения и события проверок готовности.", "Какой Pod стоит проверить первым при жалобе на недоступность?", "pulse-b7", "pulse-a3", "Единственный контейнер в pulse-b7 пока не готов. Состояние Running само по себе не подтверждает готовность приложения."], ["Готовность и жизнеспособность", "Проверка жизнеспособности помогает решить, нужен ли контейнеру перезапуск. Проверка готовности определяет, можно ли направлять к Pod обычный трафик Service. Маршруты HTTP для них задаёт разработчик. В Pulse это ~/live~ и ~/health~.", "$ kubectl logs pulse-b7\nListening on port 8000\nGET /live 200\nGET /health 503 maintenance", "Приложение живо и отвечает, но находится в режиме обслуживания. При такой проверке готовности Pod может оставаться Running со значением ~0/1~. Если контейнер успел перезапуститься, для предыдущего экземпляра бывает полезен ~kubectl logs --previous~.", "Какую проверку в примере нужно изучить из-за ответа 503?", "Готовность по /health", "Жизнеспособность по /live", "Именно запрос к /health вернул ошибку. Неуспех проверки готовности сам по себе не требует перезапуска контейнера."], ["Как Service находит нужные Pod", "Service даёт клиентам стабильное имя и порт. Селектор сопоставляется с метками Pod в том же пространстве имён. Подходящие адреса описываются в EndpointSlice. Обычно трафик направляется на готовые адреса.", "$ kubectl describe service pulse\nSelector:    app=pulses\nPort:        80/TCP\nTargetPort:  8000/TCP\nEndpoints:   <none>", "Клиент обращается на порт 80, а приложение слушает 8000. Разные номера допустимы. Обрати внимание на лишнюю букву s в ~app=pulses~. Если у Pod метка ~app=pulse~, такой селектор их не выберет. Ещё проверь готовность и пространство имён.", "Что исправить в этом примере, если метка приложения верна?", "Значение селектора Service", "Сделать оба порта равными 80", "Селектор должен совпадать с меткой. Service умеет направлять трафик с одного порта на другой."], ["Желаемое и фактическое число реплик", "Deployment описывает, сколько экземпляров приложения нужно поддерживать и какой шаблон использовать. Контроллеры стремятся привести кластер к этому состоянию. После изменения числа реплик создание Pod, получение образа и подготовка приложения занимают время.", "$ kubectl scale deployment pulse --replicas=3\ndeployment.apps/pulse scaled\n$ kubectl get deployment pulse\nNAME    READY   UP-TO-DATE   AVAILABLE\npulse   2/3     3            2", "Запрос на изменение принят. Все три экземпляра соответствуют текущему шаблону, но готовы только два. Проверь состояние третьего Pod. Если включено автоматическое масштабирование, контроллер может снова изменить желаемое число.", "Сколько реплик уже готовы в приведённом выводе?", "Две", "Три", "В колонке READY слева указано количество готовых реплик, справа — желаемое. Подтверждение scaled ещё не означает завершения запуска."], ["Как проверить откат Deployment", "При изменении шаблона Pod, например версии образа, Deployment создаёт новую ревизию. Посмотри историю, выбери известную рабочую версию и после отката дождись завершения обновления. Перед настоящим изменением важно проверить кластер и пространство имён.", "$ kubectl rollout history deployment/pulse\nREVISION  CHANGE-CAUSE\n1         Release v1\n2         Release v2\n$ kubectl rollout undo deployment/pulse --to-revision=1\n$ kubectl rollout status deployment/pulse", "Откат возвращает шаблон Pod из доступной ревизии. Если приложение изменило схему базы данных, возврат образа не вернёт старую схему. После успешного rollout проверь ещё и пользовательский запрос к сервису.", "Какой объект восстанавливается при таком откате?", "Шаблон Pod в Deployment", "Данные в базе приложения", "Kubernetes разворачивает прежний шаблон. Состояние внешних хранилищ управляется отдельно, поэтому совместимость данных стоит проверить заранее."]]);
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
 
 const lab=document.createElement('div')
 lab.id='lab';lab.hidden=true;lab.innerHTML=window.pulseView;document.body.appendChild(lab)
@@ -1157,7 +1198,7 @@ function selectTab(name){
   el.classList.toggle('on',active);el.setAttribute('aria-selected',active);el.tabIndex=active?0:-1
  }
  $('#description').setAttribute('aria-labelledby',name)
- $('#description').innerHTML=rich(lesson[name])
+ $('#description').innerHTML=rich(lesson[name])+(name==='theory'?'<a class="readMore" href="#theory/'+(current+1)+'">'+icon('book',17)+'Читать полный разбор'+icon('arrow',17)+'</a>':'')
 }
 function hint(open){
  showHints=open
@@ -1223,7 +1264,7 @@ function check(){
  if(session.s.done){
    if(solved.size===30){popup('awards');return}
    const next=lessons.find(l=>l.id>current&&!solved.has(l.id))||lessons.find(l=>!solved.has(l.id))
-   openLesson(next.id);return
+   academy.go('practice/'+(next.id+1));return
  }
  if(cmd.value.trim())execute()
  const msg=verify(session.s)
@@ -1242,6 +1283,7 @@ function clear(){
 }
 function insert(text){
  if(modal.open)modal.close()
+ if($('#shell').hidden)academy.go('practice/'+(current+1))
  cmd.value=text
  $('#line').scrollIntoView({block:'nearest'})
  focusInput();cmd.setSelectionRange(text.length,text.length)
@@ -1285,7 +1327,7 @@ function commandKey(e){
  cmd.value=arr[historyIndex]??pending
  cmd.setSelectionRange(cmd.value.length,cmd.value.length)
 }
-const profileBlock=()=>'<div class="statbox"><span class="avatarBig">'+avatar+'</span><div><b>'+(solved.size===30?'Курс пройден':solved.size>=20?'Инженер DevOps':solved.size>=10?'Практикант':'Стажёр')+'</b><br>'+solved.size+' из 30 заданий · '+totalXP()+' XP</div></div><div class="track"><div style="width:'+solved.size*100/30+'%"></div></div>'
+const profileBlock=()=>'<div class="statbox"><span class="avatarBig">'+academy.face()+'</span><div><b>'+(solved.size===30?'Курс пройден':solved.size>=20?'Инженер DevOps':solved.size>=10?'Практикант':'Стажёр')+'</b><br>'+solved.size+' из 30 заданий · '+totalXP()+' XP</div></div><div class="track"><div style="width:'+solved.size*100/30+'%"></div></div>'
 const buttons=(ok,label,cancel='Отмена')=>'<div class="buttons"><button class="secondary" data-action="dismiss">'+cancel+'</button><button class="primary" data-action="'+ok+'">'+label+'</button></div>'
 function renderReference(group){
  refGroup=group
@@ -1302,18 +1344,15 @@ function popup(kind){
  menu(false)
  if(kind==='help'){
    title='Как пользоваться';ico='help'
-   markup='<p><a class="quicklink" href="#quick">Разминка из 30 карточек</a></p><p>Выбери задание в программе курса. У каждого задания своя учебная среда. Вкладка «Теория» объясняет команды, а «Подсказка» помогает сделать первый шаг.</p><h3>Терминал</h3><p>Нажми на строку после знака <code>$</code>, введи команду и нажми <kbd>Enter</kbd>. На телефоне нажми кнопку ввода справа. Для нескольких команд повтори это по очереди. В конце нажми «Проверить».</p><h3>Быстрые команды</h3><p><code>help</code> — список примеров для этого модуля.<br><kbd>↑</kbd> и <kbd>↓</kbd> — история команд.<br><kbd>Tab</kbd> — дополнить начало команды.<br><kbd>Ctrl + L</kbd> — очистить вывод.<br><kbd>Ctrl + Enter</kbd> — проверить решение.<br><kbd>Esc</kbd> — выйти из полноэкранного терминала.</p><h3>Границы симулятора</h3><p>Поддерживается часть команд Bash и инструментов курса. Адреса, контейнеры, пайплайны и кластер учебные. Команды обрабатываются в браузере. Не вводи пароли или рабочие данные.</p><h3>Прогресс</h3><p>Баллы начисляются за первое успешное решение. Результаты и команды сохраняются в этом браузере. Очистка данных сайта удалит их.</p>'
+   markup='<p><a class="quicklink" href="#quick">Разминка из 30 карточек</a></p><p>Выбери задание в программе курса. В разделе «Теория» есть примеры и вопросы для самопроверки. В профиле можно выбрать аватар и открыть закладки.</p><p>У каждого задания своя учебная среда. Вкладка «Теория» объясняет команды, а «Подсказка» помогает сделать первый шаг.</p><h3>Терминал</h3><p>Нажми на строку после знака <code>$</code>, введи команду и нажми <kbd>Enter</kbd>. На телефоне нажми кнопку ввода справа. Для нескольких команд повтори это по очереди. В конце нажми «Проверить».</p><h3>Быстрые команды</h3><p><code>help</code> — список примеров для этого модуля.<br><kbd>↑</kbd> и <kbd>↓</kbd> — история команд.<br><kbd>Tab</kbd> — дополнить начало команды.<br><kbd>Ctrl + L</kbd> — очистить вывод.<br><kbd>Ctrl + Enter</kbd> — проверить решение.<br><kbd>Esc</kbd> — выйти из полноэкранного терминала.</p><h3>Границы симулятора</h3><p>Поддерживается часть команд Bash и инструментов курса. Адреса, контейнеры, пайплайны и кластер учебные. Команды обрабатываются в браузере. Не вводи пароли или рабочие данные.</p><h3>Прогресс</h3><p>Баллы начисляются за первое успешное решение. Результаты и команды сохраняются в этом браузере. Очистка данных сайта удалит их.</p>'
  }else if(kind==='reference'){title='Справочник команд';ico='book';renderReference(lesson.group)}
  else if(kind==='awards'){
   title='Достижения';ico='cup'
   markup=profileBlock()+'<h3>Значки модулей</h3><p>Пройди все пять заданий модуля, чтобы получить его значок.</p>'+modules.map((m,i)=>'<div class="ach '+(totalIn(i)===5?'won':'')+'">'+tech(i,28)+'<div><strong>'+trophies[i]+'</strong><span>'+m+' · '+totalIn(i)+' из 5</span></div>'+icon(totalIn(i)===5?'cup':'badge',23)+'</div>').join('')+(solved.size===30?'<h3>Все 30 заданий выполнены!</h3><p>Для повторения выбери задание и нажми «Начать заново». Полученные баллы сохранятся.</p>':'')
- }else if(kind==='profile'){
-   title='Твой профиль';ico='person'
-   markup=profileBlock()+'<h3>Прогресс курса</h3><p>'+(storage?'Результаты сохраняются в этом браузере. Для повторной тренировки можно перезапустить отдельное задание.':'Хранилище браузера недоступно. Результаты сохраняются только до перезагрузки.')+'</p><div class="buttons"><button class="secondary" data-action="confirm-all">Сбросить прогресс</button><button class="primary" data-action="awards">Достижения</button></div>'
  }else if(kind==='restart'){
    title='Начать задание заново?';ico='rotate';markup='<p>Вернуть исходные файлы и очистить команды в задании «'+lesson.title+'»? Пройденные задания и баллы сохранятся.</p>'+buttons('redo','Начать заново')
  }else if(kind==='confirm-all'){
-   title='Сбросить весь прогресс?';ico='rotate';markup='<p>История терминала, результаты всех заданий, достижения и XP в этом браузере будут удалены. Отменить это действие нельзя.</p>'+buttons('reset','Сбросить всё')
+   title='Сбросить практику?';ico='rotate';markup='<p>Удалятся команды из терминала, решения 30 заданий, достижения и XP в этом браузере. Профиль, теория, закладки и разминка сохранятся. Отменить сброс нельзя.</p>'+buttons('reset','Сбросить практику')
  }else return
  $('#modalTitle').innerHTML=icon(ico,22)+title
  if(markup)body.innerHTML=markup
@@ -1329,8 +1368,8 @@ function handleAction(action){
   case 'reset':
    modal.close();solved.clear()
    for(let i=0;i<30;i++){delete ephemeral['task.'+i];try{localStorage.removeItem(PREFIX+'task.'+i)}catch{}}
-   save('completed',[]);openLesson(0,true);toast('Прогресс сброшен');break
-  case 'go-group':modal.close();openLesson(lessons.find(l=>l.group===refGroup&&!solved.has(l.id))?.id??refGroup*5);break
+   save('completed',[]);openLesson(0,true);academy.go('profile');toast('Практика сброшена');break
+  case 'go-group':modal.close();academy.go('practice/'+(academy.start(refGroup)+1));break
   default:popup(action)
  }
 }
@@ -1339,7 +1378,441 @@ function handleAction(action){
 </script>
 <script>
 'use strict';
-window.pulseFilesOK=window.pulseLoaded===15;
+Object.assign(paths,{
+ home:'<path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>',
+ arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+ next:'<path d="m9 6 6 6-6 6"/>',
+ edit:'<path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zm10-10 4 4M13 21h8"/>',
+ mark:'<path d="M6 3H18a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/>',
+ stack:'<path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/>'
+})
+const pictures=(()=>{
+ const art=[
+ ['Лиса','#3c3246','#ff803a','#ffb58c',pixel],
+ ['Кот','#383450','#aaa2fc','#fad0d3',[
+ '................','..OO........OO..','..OOO......OOO..','..OYOO....OOYO..','..OYYOOOOOOYYO..','..OOOOOOOOOOOO..','.OOOOOOOOOOOOOO.','.OOBBOOOOOOBBOO.','.OOBBOOYYOOBBOO.','.OOOOWWBBWWOOOO.','..OOWWWWWWWWOO..','...OOWWWWWWOO...','....OOOWWOOO....','...OOOOOOOOOO...','..OOOOWWW WOOOO..'.replace(' ',''),'..OOOOWWWWOOOO..']],
+ ['Лягушка','#183d3a','#67d795','#fa9d8e',[
+ '................','................','...OOO....OOO...','..OWWWO..OWWWO..','..OWBWO..OWBWO..','.OOWBWOOOO WBWOO.'.replace(' ',''),'.OOOOOOOOOOOOOO.','OOOOOOOOOOOOOOOO','OOYYOOOOOOOOYYOO','OOOOOBBBBBBOOOOO','.OOOWWWWWWWWOOO.','..OWWWWWWWWWWO..','....OOOOOOOO....','...OOOWWWWOOO...','..OOOWWWWWWOOO..','..OOOWWWWWWOOO..']],
+ ['Пингвин','#2b495e','#141829','#ffb03d',[
+ '................','......OOOO......','....OOOOOOOO....','...OOOOOOOOOO...','..OOOWWOOWWOOO..','..OOWWWWWWWWOO..','..OOWBBWWBBWOO..','..OOWBBWWBBWOO..','..OOWWYYYYWWOO..','..OOWWWYYWWWOO..','..OOWWWWWWWWOO..','..OOOWWWWWWOOO..','.OOOOWWWWWWOOOO.','.OOOWWWWWWWWOOO.','OOOOWWWWWWWWOOOO','OOOOWWWWWWWWOOOO']],
+ ['Робот','#22324a','#4caffc','#ffd777',[
+ '.......YY.......','.......YY.......','.......OO.......','...OOOOOOOOOO...','..OOOOOOOOOOOO..','..OBBBBBBBBBBO..','.YOBBWWBBWWBBOY.','.YOBBWWBBWWBBOY.','.YOBBBBBBBBBBOY.','..OOOOOOOOOOOO..','..OOOOOBBOOOOO..','...OOOOOOOOOO...','......BBBB......','...OOOOOOOOOO...','..OOOOWWOOOOOO..','..OOOOWWOOOOOO..']],
+ ['Медведь','#513539','#ce8666','#ffd5a1',[
+ '................','..OOO......OOO..','.OYYYO....OYYYO.','.OYYOOOOOOOOYYO.','.OOOOOOOOOOOOOO.','..OOOOOOOOOOOO..','.OOOOOOOOOOOOOO.','.OOOBBOOOOBBOOO.','.OOOBBYYYYBBOOO.','.OOOOYYBBYYOOOO.','..OOOYYYYYYOOO..','...OOOOOOOOOO...','....OOOOOOOO....','...OOOYYYYOOO...','..OOOYYYYYYOOO..','..OOOYYYYYYOOO..']]
+ ]
+ function face(index){
+  if(!index)return avatar
+  const [,bg,main,accent,map]=art[index],colors={O:main,Y:accent,W:'#fff2d6',B:'#191728'}
+  let paths={O:'',Y:'',W:'',B:''}
+  map.forEach((row,y)=>[...row].forEach((letter,x)=>{if(colors[letter])paths[letter]+='M'+x+' '+y+'h1v1h-1Z'}))
+  return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" style="background:'+bg+'">'+Object.keys(paths).map(k=>'<path d="'+paths[k]+'" fill="'+colors[k]+'"/>').join('')+'</svg>'
+ }
+ // Six original sprites, each drawn on a small integer grid.
+ function sprite(i){
+  const [ink,shade,mid,light,hi]=[
+   ['#191725','#904927','#fa9146','#ffc56f','#fff2c2'],
+   ['#141e38','#1c5792','#2b9bdf','#58dafe','#b1ffff'],
+   ['#241a25','#92363b','#f45240','#ff8664','#ffcb91'],
+   ['#0f1b33','#1958b7','#2387f1','#58c5ff','#bafafa'],
+   ['#272038','#ac3c30','#ff642e','#ffad45','#ffe390'],
+   ['#191731','#493bad','#716df3','#aaa3ff','#e1e2ff']
+  ][i]
+  let out=''
+  function box(x,y,w,h,c){out+=`<path fill="${c}" d="M${x} ${y}h${w}v${h}h-${w}Z"/>`}
+  function line(x,y,x2,y2,c,t=1){
+    const steps=Math.max(1,Math.abs(x2-x),Math.abs(y2-y))
+    for(let n=0;n<=steps;n++)box(Math.round(x+(x2-x)*n/steps),Math.round(y+(y2-y)*n/steps),t,t,c)
+  }
+  function gem(x,y,r){
+    box(x-r,y-r+1,r*2+1,r*2-1,shade);box(x-r+1,y-r,r*2-1,r*2+1,mid)
+    box(x-r+1,y-r+1,2*r-1,r*2-1,light);box(x-r+2,y-r+2,2*r-3,r*2-3,ink)
+    box(x-1,y-1,2,2,hi)
+  }
+  out+='<g opacity=".65">'
+  for(const [x,y,t] of [[6,17,1],[9,9,3],[7,32,1],[37,5,1],[44,12,1],[43,28,3],[38,34,1],[14,4,1],[3,23,1]]){box(x,y,t,1,light);if(t>1)box(x+1,y-1,1,3,light)}
+  out+='</g>'
+  if(i===0){
+   box(21,27,9,6,shade);box(23,29,6,3,mid);box(16,32,19,2,light);box(14,34,23,1,shade)
+   box(11,10,29,17,shade);box(12,9,27,19,mid);box(11,8,28,18,light);box(12,7,26,2,hi);box(13,10,24,14,ink)
+   for(let j=12;j<24;j+=2)box(14,j,22,1,'#2d2429')
+   line(17,13,20,16,mid,2);line(20,16,17,19,mid,2);box(24,19,7,2,hi);box(34,25,3,1,ink)
+  }else if(i===1){
+   for(let y=-13;y<=13;y++){
+    let w=Math.round(Math.sqrt(169-y*y)),v=Math.round(w*.48)
+    box(25-w,20+y,w*2+1,1,ink)
+    ;[-w,w,-v,v].forEach(x=>box(25+x,20+y,2,1,x>0?mid:light))
+    if([0,-7,7,-13,13].includes(y))box(25-w,20+y,w*2+1,1,light)
+   }
+   line(9,27,34,9,hi);line(34,9,40,9,hi);line(40,9,41,12,hi)
+   line(41,12,17,30,light);line(17,30,9,30,light);box(9,27,1,3,hi)
+   gem(36,9,3);gem(13,29,3)
+  }else if(i===2){
+   box(16,8,3,23,mid);box(17,8,1,23,light)
+   line(19,24,34,15,shade,3);line(19,23,34,14,mid,2);box(34,9,3,7,mid)
+   gem(17,9,4);gem(17,30,4);gem(35,10,4)
+  }else if(i===3){
+   for(const [x,y] of [[22,6],[12,13],[22,13],[32,13],[12,20],[22,20],[32,20]]){
+    box(x,y,9,6,mid);box(x,y,9,1,light);for(let n=1;n<9;n+=2)box(x+n,y+2,1,4,shade)
+   }
+   box(8,27,36,2,hi);box(10,29,32,2,mid);box(13,31,26,2,shade);box(19,33,12,1,shade);box(16,29,3,1,hi)
+  }else if(i===4){
+   for(let y=0;y<21;y++){
+    const r=Math.min(6,Math.floor((y+1)*.65))
+    box(25-r,4+y,r*2+1,1,y<7?mid:'#ffe3c3')
+    box(25+Math.floor(r*.5),4+y,Math.ceil(r*.5)+1,1,y<7?shade:'#c68973')
+    if(y>=14){box(19-(y-14),4+y,y-13,1,mid);box(31,4+y,y-13,1,shade)}
+   }
+   box(19,25,13,2,shade);box(21,27,9,2,mid);box(22,29,7,2,light);box(24,31,3,3,hi);box(25,34,1,2,hi)
+   gem(25,15,3);box(24,14,3,3,'#63dcff')
+  }else{
+   const ring=[[25,7],[37,14],[37,26],[25,33],[13,26],[13,14]]
+   ring.forEach(([x,y],j)=>{line(x,y,...ring[(j+1)%6],light);line(x,y,25,20,mid,2)})
+   ring.forEach(([x,y])=>gem(x,y,3));gem(25,20,5);box(24,19,3,3,light)
+  }
+  return `<svg aria-hidden="true" class="sprite" viewBox="0 0 50 40" shape-rendering="crispEdges">${out}</svg>`
+ }
+ return {face,art,sprites:modules.map((m,i)=>sprite(i))}
+})()
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const academy=(()=>{
+ const hub=$('#hub'),shell=$('#shell')
+ const topics=['Разбери логи и настрой права доступа к файлам.','Проверь IP-адреса, маршруты, порты и ответы HTTP.','Создай ветку, проверь изменения и выполни слияние.','Собери образ и запусти приложение в контейнере.','Найди причину сбоя и восстанови пайплайн.','Проверь состояние Pod и откати обновление.']
+ const colors=['#ffa453','#48c9ff','#ff614f','#348dfd','#ff844e','#9886ff']
+ const num=n=>String(n+1).padStart(2,'0')
+ function items(key){
+   const ids=readSaved(key,[])
+   return new Set(Array.isArray(ids)?ids.filter(i=>Number.isInteger(i)&&lessons[i]):[])
+ }
+ const books=items('bookmarks'),seen=items('studied'),quizzes=items('quizzes')
+ const initial=readSaved('student',{})||{}
+ const user={
+  name:typeof initial.name==='string'?initial.name.trim().slice(0,32):'',
+  image:Number.isInteger(initial.image)&&pictures.art[initial.image]?initial.image:0
+ }
+ const face=()=>pictures.face(user.image)
+ const started=()=>solved.size>0||current!==0||session.s.history.length>0||cmd.value!==''
+ const currentReading=()=>{const id=readSaved('article',-1);return Number.isInteger(id)&&lessons[id]?id:null}
+ const countQuick=()=>{try{const q=JSON.parse(localStorage.getItem('pulse-quick-v1'));return lessons.filter(l=>q&&q.done&&q.done[l.id]).length}catch{return 0}}
+ const start=(group=-1)=>{
+   const list=group===-1?lessons:lessons.filter(l=>l.group===group)
+   if(list.includes(lesson)&&(!solved.has(current)||!session.s.done))return current
+   const target=list.find(l=>l.id>current&&!solved.has(l.id))||list.find(l=>!solved.has(l.id))
+   return target?target.id:list[0].id
+ }
+ const progress=(value,total=30)=>`<div class="track" role="progressbar" aria-label="Выполнено заданий" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="${total}"><div style="width:${value*100/total}%"></div></div>`
+ const link=(to,caption,ico='arrow',cls='primary')=>`<a href="#${to}" class="${cls}">${caption}${ico?icon(ico,18):''}</a>`
+ const practice=(id=start(),caption='')=>link('practice/'+(id+1),caption||(solved.size===30?'Повторить курс':started()?'Продолжить':'Начать практику'))
+ const goBook=id=>link('theory/'+(id+1),chapters[id][0],'next','bookmarkRow')
+ function home(){
+  const target=start(),last=currentReading(),complete=solved.size===30
+  const heading=complete?'Курс пройден!':'От Linux до Kubernetes'
+  const text=complete?'Ты выполнил все 30 заданий. Возвращайся к любому модулю и повторяй команды в своём темпе.':started()?'Следующее задание в модуле «'+modules[lessons[target].group]+'» — «'+lessons[target].title+'». '+(storage?'Прогресс сохранён в этом браузере.':'Сохранение недоступно до перезагрузки.'):'Сервис Pulse возвращает ошибку 503. Найди причину в логах и пройди весь путь до релиза в Kubernetes.'
+  hub.innerHTML=`<section class="banner">
+   <canvas id="sunset" width="528" height="104" aria-hidden="true"></canvas>
+   <div class="coverText">
+    <div class="eyebrow"><span class="spark"></span>Практический курс DevOps</div>
+    <h1>${heading}</h1><p>${escape(text)}</p>
+    <div class="linkRow">${practice(target)}${link('theory',icon('book',18)+'Изучить теорию','','secondary')}</div>
+   </div>
+  </section>
+  <div class="sectionTitle"><h2>Программа курса</h2>
+   <a class="overall" href="#profile">${progress(solved.size)}<span><b>${solved.size}</b> из 30 заданий</span>${icon('next',16)}</a>
+  </div>
+  <div class="tiles">${modules.map((m,i)=>{
+    const solvedHere=totalIn(i)
+    return `<section class="tile" style="--tone:${colors[i]}">
+     ${pictures.sprites[i]}<div class="moduleNo">Модуль ${num(i)}${solvedHere===5?icon('checkcircle',15):''}</div>
+     <h3><a href="#practice/${start(i)+1}">${m}</a></h3>
+     <p>${topics[i]}</p>
+     <div class="tileFoot"><a href="#theory/m${i+1}" aria-label="Теория · ${m}">${icon('book',16)} Теория</a>
+      <span>${icon('lab',16)} ${solvedHere}/5 заданий</span>
+      <i>${icon('arrow',18)}</i>
+     </div>
+    </section>`
+   }).join('')}</div>
+   <div class="resources">
+    <a class="quicklink" href="#quick">${icon('bolt',21)}<span><b>Разминка</b>${countQuick()} из 30 карточек</span>${icon('next',18)}</a>
+    <a href="#theory/${(last===null?target:last)+1}">${icon('book',21)}<span><b>${last===null?'Первый разбор':'Продолжить чтение'}</b>${chapters[last===null?target:last][0]}</span>${icon('next',18)}</a>
+    <button data-action="reference">${icon('file',21)}<span><b>Справочник</b>Команды и примеры</span>${icon('next',18)}</button>
+   </div>`
+  draw($('#sunset'),0)
+  return 'Главная'
+ }
+ function go(path){
+  const hash='#'+path
+  if(hash!==location.hash){
+    try{history.pushState(null,'',hash)}catch{location.hash=hash;return}
+  }
+  render()
+ }
+ let previous=''
+ function render(){
+  const hash=location.hash
+  previous=hash
+  const [,page='home',part='']=hash.match(/^#(home|practice|theory|profile)(?:\/(m?[0-9]{1,2}|saved|unread))?$/)||[]
+  const id=Number(part)-1
+  const focusPage=page==='practice'
+  menu(false)
+  if(document.body.classList.contains('expanded'))zoom(false)
+  if(modal.open)modal.close()
+  if(!shell.hidden)keep()
+  shell.hidden=!focusPage;hub.hidden=focusPage
+  document.body.dataset.page=page
+  for(const button of $$('#top [data-route]')){
+    const selected=button.dataset.route===page
+    button.classList.toggle('current',selected)
+    if(selected)button.setAttribute('aria-current','page')
+    else button.removeAttribute('aria-current')
+  }
+  $('#avatar').innerHTML=face()
+  let label=''
+  if(focusPage){
+    hub.innerHTML=''
+    const n=lessons[id]?id:current
+    if(n!==current)openLesson(n)
+    else{
+      if(part)selectTab('task')
+      head();draw($('#vista'),lesson.group)
+      requestAnimationFrame(()=>{centerCurrent();term.scrollTop=term.scrollHeight})
+      if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)focusInput()
+    }
+    label=lessons[n].title
+  }else if(page==='profile')label=studentPage.show()
+  else if(page==='theory')label=reader.show(part)
+  else label=home()
+  document.title=label+' · DevOps Academy'
+  window.scrollTo(0,0)
+ }
+ function init(){
+   document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return
+    const a=event.target.closest('[data-route],#lab a[href^="#"]')
+    if(!a||a.classList.contains('quicklink'))return
+    event.preventDefault();go(a.dataset.route||a.hash.slice(1))
+   })
+   const changed=()=>{if(previous!==location.hash)render()}
+   window.addEventListener('popstate',changed)
+   window.addEventListener('hashchange',changed)
+   window.addEventListener('pageshow',e=>{if(e.persisted&&!hub.hidden)render()})
+   render()
+ }
+ return {hub,books,seen,quizzes,user,progress,start,practice,num,face,go,init,render,countQuick,goBook,link,colors}
+})()
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const studentPage=(()=>{
+ const {hub,user,face,progress,books,seen,quizzes,practice,start,countQuick,goBook,link}=academy
+ function editProfile(){
+  $('#modalTitle').innerHTML=icon('person',22)+'Редактировать профиль'
+  body.innerHTML=`<form id="editStudent">
+   <label for="studentName">Как тебя называть?</label>
+   <input id="studentName" autocomplete="off" type="text" maxlength="32" placeholder="Ученик" value="${escape(user.name)}">
+   <fieldset><legend>Выбери аватар</legend>
+   <div class="faces">${pictures.art.map(([name],i)=>`<label title="${name}"><input type="radio" name="studentFace" value="${i}" aria-label="${name}" ${user.image===i?'checked':''}><span>${pictures.face(i)}</span></label>`).join('')}</div>
+   </fieldset>
+   <p class="storageNote">${storage?'Имя и аватар сохраняются только в этом браузере.':'Изменения будут видны до перезагрузки страницы.'}</p>
+   <div class="buttons"><button type="button" class="secondary" data-action="dismiss">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form>`
+  $('#editStudent').onsubmit=e=>{
+   e.preventDefault()
+   user.name=$('#studentName').value.trim()
+   user.image=Number(e.currentTarget.elements.studentFace.value)
+   save('student',user)
+   modal.close();academy.render()
+   toast(storage?'Профиль сохранён':'Профиль обновлён до перезагрузки')
+   $('#editProfile').focus({preventScroll:true})
+  }
+  if(modal.showModal)modal.showModal();else modal.setAttribute('open','')
+  modal.scrollTop=0
+ }
+ const rank=()=>solved.size===30?'Курс пройден':solved.size>=20?'Инженер DevOps':solved.size>=10?'Практикант':'Стажёр'
+ function show(){
+  const target=start(),badges=modules.reduce((n,_,i)=>n+Number(totalIn(i)===5),0)
+  const metrics=[
+    ['lab',solved.size,'Задания','practice'],
+    ['book',seen.size,'Прочитано','theory'],
+    ['checkcircle',quizzes.size,'Самопроверка','theory'],
+    ['bolt',countQuick(),'Карточки','quick.html']
+  ]
+  hub.innerHTML=`<section class="identity">
+    <div class="portrait">${face()}</div><div class="userInfo">
+     <div class="overline">Мой профиль</div>
+     <h1>${escape(user.name||'Ученик')}</h1>
+     <div class="rank">${rank()}<span>${icon('bolt',16)}${totalXP()} XP</span></div>
+    </div>
+    <button id="editProfile" class="secondary">${icon('edit',17)}Редактировать</button>
+   </section>
+   <div class="metrics">${metrics.map(([ico,value,label,route])=>`<a ${ico==='bolt'?'class="quicklink" href="#quick"':'href="#'+route+'"'}><div>${icon(ico,18)}${label}</div><b>${value}<small> / 30</small></b></a>`).join('')}</div>
+   <div class="pGrid">
+   <section class="pBlock"><div class="blockHeading"><h2>Прогресс по модулям</h2><strong>${Math.round(100*solved.size/30)}%</strong></div>
+    ${modules.map((m,i)=>`<a class="modRow" href="#practice/${start(i)+1}">
+     ${tech(i,26)}<div><div><b>${m}</b><span>${totalIn(i)} из 5</span></div>${progress(totalIn(i),5)}</div>${icon('next',16)}</a>`).join('')}
+   </section>
+   <div class="pStack">
+    <section class="pBlock resume">
+     <div class="overline">${solved.size===30?'Для повторения':'К практике'}</div>
+     <h2>${lessons[target].title}</h2><p>${modules[lessons[target].group]} · Задание ${target%5+1} из 5 · ${lessons[target].min} мин</p>
+     ${practice(target)}
+    </section>
+    <section class="pBlock">
+      <div class="blockHeading"><h2>Достижения</h2><span>${badges} из 6</span></div>
+      <button class="badges" aria-label="Все достижения" data-action="awards">${modules.map((m,i)=>`<span class="${totalIn(i)===5?'earned':''}" title="${trophies[i]} · ${totalIn(i)} из 5">${tech(i,28)}</span>`).join('')}</button>
+      <button class="textAction" data-action="awards">Все достижения ${icon('next',16)}</button>
+    </section>
+    <section class="pBlock bookmarks"><div class="blockHeading"><h2>Закладки</h2><span>${books.size}</span></div>
+    ${books.size?[...books].reverse().slice(0,3).map(goBook).join(''):'<p>Нажми на значок закладки в разборе, чтобы вернуться к нему позже.</p>'}
+    ${link(books.size?'theory/saved':'theory',books.size?'Все закладки':'Открыть теорию','next','textAction')}
+    </section>
+   </div></div>
+   <div class="localBox"><span>${icon('info',19)}${storage?'Профиль и прогресс хранятся в этом браузере. При очистке данных сайта они удалятся.':'Браузер запретил сохранение. Прогресс доступен только до перезагрузки.'}</span>
+   <button data-action="confirm-all">Сбросить практику</button></div>`
+  $('#editProfile').onclick=editProfile
+  return 'Мой профиль'
+ }
+ return {show}
+})()
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+const reader=(()=>{
+ const {hub,books,seen,quizzes,practice,num,link}=academy
+ const route=id=>'theory/'+(id+1)
+ const topic=i=>'theory/m'+(i+1)
+ const mark=(id,inIndex=false)=>`<button class="markBtn" data-bookmark="${id}" aria-pressed="${books.has(id)}" aria-label="${books.has(id)?'Удалить из закладок':'Добавить в закладки'}" title="${books.has(id)?'Удалить из закладок':'Добавить в закладки'}">${icon('mark',19)}${inIndex?'':(books.has(id)?'В закладках':'В закладки')}</button>`
+ function toggle(set,key,id){
+  if(set.has(id))set.delete(id);else set.add(id)
+  save(key,[...set])
+ }
+ let query='',lastFilter=''
+ function hits(l){
+   const parts=query.toLowerCase().trim().split(/\s+/)
+   const source=[modules[l.group],l.title,l.theory,l.answer,...chapters[l.id]].join(' ').toLowerCase()
+   return parts.every(word=>source.includes(word))
+ }
+ function catalogue(part){
+  const filter=/^m[1-6]$|^(saved|unread)$/.test(part)?part:''
+  if(lastFilter!==filter)query=''
+  lastFilter=filter
+  const filterLink=(key,label)=>`<a href="#theory${key?'/'+key:''}" ${key===filter?'aria-current="page"':''}>${label}</a>`
+  hub.innerHTML=`<div class="libraryTop">
+    <div><h1>Теория</h1><p>30 разборов с примерами и самопроверкой</p></div>
+    <div class="readCount">${icon('checkcircle',18)}Прочитано ${seen.size} из 30</div>
+   </div>
+   <div class="findBar"><label>${icon('search',20)}<input type="search" aria-label="Поиск по теории" placeholder="Найти тему или команду" autocomplete="off" value="${escape(query)}"></label>
+     ${filterLink('unread','Не прочитано')+filterLink('saved',icon('mark',17)+'Закладки <span id="numSaved">'+books.size+'</span>')}
+   </div>
+   <nav class="categories" aria-label="Модули теории">${filterLink('','Все темы')+modules.map((m,i)=>filterLink('m'+(i+1),tech(i,17)+m)).join('')}</nav>
+   <div id="readingList"></div>`
+  function fill(){
+   const visible=lessons.filter(l=>(!filter||filter==='saved'&&books.has(l.id)||filter==='unread'&&!seen.has(l.id)||filter==='m'+(l.group+1))&&hits(l))
+   $('#numSaved').textContent=books.size
+   const list=$('#readingList')
+   list.innerHTML=modules.map((name,i)=>{
+     const subset=visible.filter(l=>l.group===i)
+     if(!subset.length)return ''
+     const done=lessons.filter(l=>l.group===i&&seen.has(l.id)).length
+     return `<section class="chapterBlock">
+      <div class="blockHeading"><h2>${tech(i,25)}${name}</h2><span>${done} из 5</span></div>
+      ${subset.map(({id})=>`<div class="chapterLine"><a href="#${route(id)}"><i class="${seen.has(id)?'read':''}" title="${seen.has(id)?'Прочитано':'Не прочитано'}">${seen.has(id)?icon('checkcircle',17):num(id%5)}</i>${chapters[id][0]}</a>${mark(id,true)}</div>`).join('')}</section>`
+   }).join('')||`<div class="emptyState">${icon('book',32)}<h2>${filter==='saved'&&!books.size?'Пока нет закладок':filter==='unread'&&seen.size===30?'Все разборы прочитаны':'Ничего не найдено'}</h2><button class="textAction" id="resetSearch">Показать все темы</button></div>`
+   list.classList.toggle('single',list.children.length===1)
+   if($('#resetSearch'))$('#resetSearch').onclick=()=>{query='';academy.go('theory')}
+  }
+  $('.findBar input').oninput=e=>{query=e.target.value;fill()}
+  $('#readingList').onclick=e=>{
+    const button=e.target.closest('[data-bookmark]')
+    if(!button)return
+    const id=+button.dataset.bookmark
+    toggle(books,'bookmarks',id);fill()
+    const active=$('[data-bookmark="'+id+'"]')
+    if(active)active.focus({preventScroll:true})
+  }
+  fill()
+  return 'Теория'
+ }
+ function article(id){
+  const [title,context,example,reading,question,correct,other,why]=chapters[id]
+  const l=lessons[id],g=l.group
+  save('article',id)
+  const numRight=Number(Math.random()<.5)
+  const choices=numRight?[other,correct]:[correct,other]
+  const readButton=()=>`<button id="readIt" aria-pressed="${seen.has(id)}" class="secondary">${icon(seen.has(id)?'checkcircle':'check',18)}${seen.has(id)?'Прочитано':'Отметить прочитанным'}</button>`
+  const answerStatus=()=>quizzes.has(id)?icon('checkcircle',17)+'Пройдено':''
+  hub.innerHTML=`<div id="readerRoot">
+    <div class="crumbRow">${link('theory'+(lastFilter?'/'+lastFilter:''),icon('left',17)+'К списку тем','','textAction')}<span>${mark(id)}</span></div>
+    <div class="readerCols">
+     <article>
+      <div class="moduleNo">${modules[g]} <span>·</span> Тема ${id%5+1} из 5</div>
+      <h1>${title}</h1>
+      <p>${rich(l.theory)}</p>
+      <p>${rich(context)}</p>
+      <h2>Разберём пример</h2>
+      <pre><code>${example.split('\n').map(line=>line.startsWith('$ ')?'<strong>'+escape(line)+'</strong>':escape(line)).join('\n')}</code></pre>
+      <p>${rich(reading)}</p>
+      <section id="quiz">
+       <div class="quizLabel">${icon('light',18)} Самопроверка <span id="passed">${answerStatus()}</span></div>
+       <h3>${rich(question)}</h3>
+       ${choices.map((text,k)=>`<button data-choice="${k}"><i>${k===0?'А':'Б'}</i>${escape(text)}</button>`).join('')}
+       <div role="status" id="explanation" hidden></div>
+      </section>
+      <div class="readerFoot"><span>${readButton()}</span>${practice(id,'К заданию')}</div>
+      <nav class="prevNext" aria-label="Соседние темы">
+       ${id?link(route(id-1),icon('left',16)+'Предыдущая','','textAction'):'<span></span>'}
+       ${id<29?link(route(id+1),'Следующая тема','arrow','textAction'):link('profile','К результатам','arrow','textAction')}
+      </nav>
+     </article>
+     <aside class="contents"><div class="blockHeading"><h2>${tech(g,24)}${modules[g]}</h2></div>
+     ${lessons.filter(n=>n.group===g).map(n=>`<a href="#${route(n.id)}" ${n.id===id?'aria-current="page"':''}><i data-read="${n.id}">${seen.has(n.id)?icon('checkcircle',16):num(n.id%5)}</i>${chapters[n.id][0]}</a>`).join('')}
+     <div class="practiceTease"><small>Практика по теме</small><b>${l.title}</b>${link('practice/'+(id+1),'В терминал','arrow','textAction')}</div></aside>
+    </div>
+   </div>`
+  $('#readerRoot').onclick=e=>{
+    const button=e.target.closest('button')
+    if(!button)return
+    if(button.dataset.bookmark!==undefined){
+      toggle(books,'bookmarks',id);button.outerHTML=mark(id)
+      $('.crumbRow button').focus({preventScroll:true})
+    }
+    if(button.id==='readIt'){
+      toggle(seen,'studied',id)
+      button.outerHTML=readButton()
+      $('[data-read="'+id+'"]').innerHTML=seen.has(id)?icon('checkcircle',16):num(id%5)
+      $('#readIt').focus({preventScroll:true})
+    }
+    if(button.dataset.choice!==undefined){
+      const win=+button.dataset.choice===numRight,box=$('#explanation')
+      if(win){
+        quizzes.add(id);save('quizzes',[...quizzes])
+        $('#passed').innerHTML=answerStatus()
+      }
+      for(const b of $$('#quiz button')){
+        b.className=b===button?(win?'right':'miss'):''
+        b.setAttribute('aria-pressed',String(b===button))
+      }
+      box.hidden=false
+      box.innerHTML=(win?'<b>Верно.</b> ':'<b>Попробуй ещё раз.</b> ')+rich(why)
+    }
+  }
+  return title
+ }
+ function show(part){return lessons[Number(part)-1]?article(Number(part)-1):catalogue(part)}
+ return {show}
+})()
+
+;window.pulseLoaded++;
+</script>
+<script>
+'use strict';
+window.pulseFilesOK=window.pulseLoaded===27;
 if(window.pulseFilesOK)window.pulseReady(function(){
  const css=document.createElement('style');css.textContent=window.pulseStyles;document.head.appendChild(css)
  const box=$('#q'),oldStyle=$('#mini')
@@ -1359,7 +1832,7 @@ document.addEventListener('click',e=>{
   $('#group'+n).hidden=!open
   if(open)$('#group'+n).scrollIntoView({block:'nearest'})
  }
- if(d.lesson!==undefined)openLesson(+d.lesson)
+ if(d.lesson!==undefined)academy.go('practice/'+(+d.lesson+1))
  if(d.step!==undefined)insert(lesson.answer.split('\n')[+d.step])
  if(d.example!==undefined)insert(reference[refGroup][+d.example][0])
  if(d.ref!==undefined)renderReference(+d.ref)
@@ -1387,6 +1860,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('pagehide',keep)
 if(document.fonts)document.fonts.ready.then(()=>{term.scrollTop=term.scrollHeight})
 openLesson(current,false,true)
+academy.init()
 if(typeof ResizeObserver==='function'){
  let bannerWidth=0
  const observer=new ResizeObserver(([entry])=>{
@@ -1403,8 +1877,8 @@ if(!storage)toast('Сохранение недоступно. Используй
   e.preventDefault();modal.close();keep()
   lab.hidden=true;css.disabled=true;oldStyle.disabled=false;box.hidden=false
   const back=$('#openLab')
-  back.textContent='К терминалу →';back.href='#';$('#info').textContent='Разминка · Ответы проверяются на этом устройстве'
-  back.onclick=function(ev){ev.preventDefault();box.hidden=true;oldStyle.disabled=true;css.disabled=false;lab.hidden=false;window.scrollTo(0,0);focusInput()}
+  back.textContent='К курсу →';back.href='#';$('#info').textContent='Разминка · Ответы проверяются на этом устройстве'
+  back.onclick=function(ev){ev.preventDefault();box.hidden=true;oldStyle.disabled=true;css.disabled=false;lab.hidden=false;academy.render()}
   window.scrollTo(0,0)
  })
  }catch(e){css.remove();lab.hidden=true;oldStyle.disabled=false;box.hidden=false;throw e}

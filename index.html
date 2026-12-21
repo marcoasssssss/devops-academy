@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#111216"><title>Команды · DevOps Academy</title>
+<meta name="theme-color" content="#111216"><title>DevOps Academy · От Linux до Kubernetes</title>
 <link rel="icon" href="data:,">
 <style id="mini">
 body{margin:0;background:#101115;color:#f5f5f8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
@@ -95,7 +95,7 @@ word.oninput=function(){msg.textContent='';msg.style.color=''};
 show(i);
 var used=false,ready=false,link=$('openLab'),notice=$('info');
 link.href="quick.html";link.textContent='Только карточки →';
-notice.textContent='Пока открывается терминал, можно пройти разминку.';
+notice.textContent='Пока загружается курс, можно пройти разминку.';
 function keepQuick(){used=true}
 root.addEventListener('pointerdown',keepQuick);root.addEventListener('keydown',keepQuick);word.addEventListener('focus',keepQuick);
 var retry=function(){link.textContent='Повторить загрузку'; link.href='./';notice.textContent='Терминал пока недоступен. Все 30 карточек работают.'};
@@ -103,10 +103,10 @@ setTimeout(function(){if(!ready){used=true;retry()}},7500);
 window.pulseReady=function(start){
  ready=true;
  function enter(e){if(e)e.preventDefault();try{start()}catch(err){link.onclick=null;retry();console.error(err)}}
- if(!used)enter();else{link.href='./';link.textContent='Открыть терминал →';link.onclick=enter;notice.textContent='Терминал готов. Можно закончить разминку.'}
+ if(!used)enter();else{link.href='./';link.textContent='Открыть курс →';link.onclick=enter;notice.textContent='Курс готов. Можно закончить разминку.'}
 };
 window.pulseLoaded=0;
 })();
 </script>
-<script defer src="layout1.js"></script><script defer src="layout2.js"></script><script defer src="layout3.js"></script><script defer src="interface.js"></script><script defer src="basics.js"></script><script defer src="tools.js"></script><script defer src="operations.js"></script><script defer src="commands.js"></script><script defer src="landscape.js"></script><script defer src="shell.js"></script><script defer src="linux.js"></script><script defer src="platform.js"></script><script defer src="evaluate.js"></script><script defer src="practice.js"></script><script defer src="dialogs.js"></script><script defer src="start.js"></script>
+<script defer src="layout1.js?v=2"></script><script defer src="layout2.js?v=2"></script><script defer src="layout3.js?v=2"></script><script defer src="interface.js?v=2"></script><script defer src="basics.js?v=2"></script><script defer src="tools.js?v=2"></script><script defer src="operations.js?v=2"></script><script defer src="commands.js?v=2"></script><script defer src="landscape.js?v=2"></script><script defer src="shell.js?v=2"></script><script defer src="linux.js?v=2"></script><script defer src="platform.js?v=2"></script><script defer src="evaluate.js?v=2"></script><script defer src="design1.js?v=2"></script><script defer src="design2.js?v=2"></script><script defer src="chapter1.js?v=2"></script><script defer src="chapter2.js?v=2"></script><script defer src="chapter3.js?v=2"></script><script defer src="chapter4.js?v=2"></script><script defer src="chapter5.js?v=2"></script><script defer src="chapter6.js?v=2"></script><script defer src="practice.js?v=2"></script><script defer src="dialogs.js?v=2"></script><script defer src="pictures.js?v=2"></script><script defer src="hub.js?v=2"></script><script defer src="profile.js?v=2"></script><script defer src="reader.js?v=2"></script><script defer src="start.js?v=2"></script>
 </body></html>

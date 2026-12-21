@@ -1,5 +1,5 @@
 'use strict';
-window.pulseFilesOK=window.pulseLoaded===15;
+window.pulseFilesOK=window.pulseLoaded===27;
 if(window.pulseFilesOK)window.pulseReady(function(){
  const css=document.createElement('style');css.textContent=window.pulseStyles;document.head.appendChild(css)
  const box=$('#q'),oldStyle=$('#mini')
@@ -19,7 +19,7 @@ document.addEventListener('click',e=>{
   $('#group'+n).hidden=!open
   if(open)$('#group'+n).scrollIntoView({block:'nearest'})
  }
- if(d.lesson!==undefined)openLesson(+d.lesson)
+ if(d.lesson!==undefined)academy.go('practice/'+(+d.lesson+1))
  if(d.step!==undefined)insert(lesson.answer.split('\n')[+d.step])
  if(d.example!==undefined)insert(reference[refGroup][+d.example][0])
  if(d.ref!==undefined)renderReference(+d.ref)
@@ -47,6 +47,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('pagehide',keep)
 if(document.fonts)document.fonts.ready.then(()=>{term.scrollTop=term.scrollHeight})
 openLesson(current,false,true)
+academy.init()
 if(typeof ResizeObserver==='function'){
  let bannerWidth=0
  const observer=new ResizeObserver(([entry])=>{
