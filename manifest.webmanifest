@@ -1,0 +1,7 @@
+{
+  "name":"DevOps Academy · Карточки и теория","short_name":"DevOps",
+  "lang":"ru","description":"Карточки по Linux, сетям, Git, Docker, GitLab и Kubernetes",
+  "display":"standalone","id":"./pocket.html","start_url":"./pocket.html","scope":"./",
+  "theme_color":"#101827","background_color":"#101827",
+  "icons":[{"src":"./icon-192.png","type":"image/png","sizes":"192x192"},{"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}]
+}

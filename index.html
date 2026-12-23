@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#111216"><title>DevOps Academy · От Linux до Kubernetes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#101827"><title>DevOps Academy · От Linux до Kubernetes</title>
 <link rel="icon" href="data:,">
 <style id="mini">
-body{margin:0;background:#101115;color:#f5f5f8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+body{margin:0;background:#0a101d;color:#f5f5f8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 #q{max-width:680px;margin:auto;padding:5vh 18px}
 #q header,#q footer,#q nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 #q strong{font-size:20px;letter-spacing:-.7px}
-#q b{font:800 17px monospace;border-radius:8px;padding:6px;color:#16161a;background:#ff8954}
+#q b{font:800 17px monospace;border-radius:8px;padding:6px;color:#16161a;background:#3069f6}
 #q form{background:#191a21;border:1px solid #34353d;padding:clamp(16px,4vw,36px);margin:5vh 0 15px;border-radius:18px}
 #q small,#q output,#q button{font-size:15px}
 #q small,#q footer{color:#bbbcca}
@@ -16,14 +16,18 @@ body{margin:0;background:#101115;color:#f5f5f8;font:16px/1.5 system-ui,sans-seri
 #q select,#q button{font:inherit;border:0;border-radius:9px;padding:10px 14px;background:#30313a;cursor:pointer}
 #q a,#q code{color:#ffac82}
 #q code{display:block;border-radius:10px;background:#0b0c10;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.5}
-#q input{padding:7px 4px;max-width:95%;font:16px monospace;border:1px solid #ff8954;background:#211e20;border-radius:6px;text-align:center;color:white}
+#q input{padding:7px 4px;max-width:95%;font:16px monospace;border:1px solid #3069f6;background:#211e20;border-radius:6px;text-align:center;color:white}
 #q output{display:block;min-height:1.6em;margin:12px 0;color:#ffcb98;overflow-wrap:anywhere}
-#q button[type=submit]{background:#ff8954;font-weight:650;color:#19181d}
-#q footer{font-size:14px}#q progress{width:100%;height:7px;accent-color:#ff8954}
+#q button[type=submit]{background:#3069f6;font-weight:650;color:#ffffff}
+#q footer{font-size:14px}#q progress{width:100%;height:7px;accent-color:#3069f6}
 #q a{font-size:14px;text-decoration:none;padding:7px 0}
+
+#q b{color:#fff}#q a,#q code{color:#abc8ff}#q form{background:#131e2f;border-color:#26344a}#q input,#q code{background:#0b1528;color:#e3edff}#q button,#q select{background:#22334c}#q output{color:#afc9ff}
+html[data-mode=light] body{background:#f4f7fc;color:#142340;color-scheme:light}html[data-mode=light] #q form{background:white;border-color:#dde5f1}html[data-mode=light] #q :is(small,footer){color:#546782}html[data-mode=light] #q :is(a,output){color:#2158d6}html[data-mode=light] #q :is(button:not([type=submit]),select){background:#e2edff;color:#1945a1}
+#q #qMode{color:inherit;border:1px solid #7d8ca766;border-radius:20px;padding:5px 13px;background:transparent;font-size:14px}
 </style></head>
 <body><div id="q">
-<header><strong><b>&gt;_</b> DevOps Academy</strong><a id="openLab" href="./">К терминалу →</a></header>
+<header><strong><b>&gt;_</b> DevOps Academy</strong><button id="qMode" aria-label="Сменить тему">Тема</button><a id="openLab" href="./">К терминалу →</a></header>
 <form id="drill" autocomplete="off">
 <nav><select id="topic" aria-label="Тема"></select><small id="score">Разминка · 30 карточек</small></nav>
 <progress id="bar" max="30" value="0" aria-label="Выполнено"></progress>
@@ -89,10 +93,14 @@ $('drill').onsubmit=function(e){
  if(!x||!alt.some(function(a){return a&&(a===x||n[0]+a+n[2]===x)})){msg.textContent='Проверь пропуск и регистр букв.';word.select();return}
  good=true;done[i]=1;count();word.readOnly=true;go.textContent='Дальше →';
  word.value=alt.find(function(a){return a&&(a===x||n[0]+a+n[2]===x)})||n[1];
- msg.textContent=($('bar').value==30?'Все 30 решены! ':'Верно! ')+n[0]+word.value.trim()+n[2];msg.style.color='#81e6b3'
+ msg.textContent=($('bar').value==30?'Все 30 решены! ':'Верно! ')+n[0]+word.value.trim()+n[2];msg.style.color=document.documentElement.dataset.mode==='light'?'#087448':'#81e6b3'
 };
 word.oninput=function(){msg.textContent='';msg.style.color=''};
 show(i);
+var quickKey='devops-cloud-mode'
+function setQuick(mode){document.documentElement.dataset.mode=mode}
+try{setQuick(localStorage.getItem(quickKey)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}
+$('qMode').onclick=function(){var mode=document.documentElement.dataset.mode==='dark'?'light':'dark';setQuick(mode);try{localStorage.setItem(quickKey,mode)}catch(e){}}
 var used=false,ready=false,link=$('openLab'),notice=$('info');
 link.href="quick.html";link.textContent='Только карточки →';
 notice.textContent='Пока загружается курс, можно пройти разминку.';
@@ -108,5 +116,5 @@ window.pulseReady=function(start){
 window.pulseLoaded=0;
 })();
 </script>
-<script defer src="layout1.js?v=2"></script><script defer src="layout2.js?v=2"></script><script defer src="layout3.js?v=2"></script><script defer src="interface.js?v=2"></script><script defer src="basics.js?v=2"></script><script defer src="tools.js?v=2"></script><script defer src="operations.js?v=2"></script><script defer src="commands.js?v=2"></script><script defer src="landscape.js?v=2"></script><script defer src="shell.js?v=2"></script><script defer src="linux.js?v=2"></script><script defer src="platform.js?v=2"></script><script defer src="evaluate.js?v=2"></script><script defer src="design1.js?v=2"></script><script defer src="design2.js?v=2"></script><script defer src="chapter1.js?v=2"></script><script defer src="chapter2.js?v=2"></script><script defer src="chapter3.js?v=2"></script><script defer src="chapter4.js?v=2"></script><script defer src="chapter5.js?v=2"></script><script defer src="chapter6.js?v=2"></script><script defer src="practice.js?v=2"></script><script defer src="dialogs.js?v=2"></script><script defer src="pictures.js?v=2"></script><script defer src="hub.js?v=2"></script><script defer src="profile.js?v=2"></script><script defer src="reader.js?v=2"></script><script defer src="start.js?v=2"></script>
+<script defer src="academy-v3.js?v=3"></script>
 </body></html>
